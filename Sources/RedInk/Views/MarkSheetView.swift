@@ -319,22 +319,24 @@ private struct SelfAssessBar: View {
     let chosen: Bool
     let selfAssess: (Bool) -> Void
 
+    /// The two decisions come first: on a phone, a sentence, a spacer and two pills
+    /// in one row is 30pt short of fitting. The reason the machine abstained is
+    /// already the line above this one, so nothing is lost by dropping it here.
     var body: some View {
-        HStack(spacing: Spacing.m) {
-            if verdict == .selfAssessed {
-                Text(chosen ? "You gave yourself this mark" : "You withdrew this mark")
-                    .font(PaperType.body)
-                    .foregroundStyle(Ink.pencil)
-            } else {
-                Text("Can't verify this — you decide")
-                    .font(PaperType.body)
-                    .foregroundStyle(Ink.unresolved)
-            }
-            Spacer()
+        HStack(spacing: Spacing.s) {
             Button("I got it") { selfAssess(true) }
                 .buttonStyle(TickButton(tone: .awarded, on: chosen && verdict != .unclear))
             Button("I didn't") { selfAssess(false) }
                 .buttonStyle(TickButton(tone: .notAwarded, on: !chosen && verdict != .unclear))
+
+            if verdict == .selfAssessed {
+                Text(chosen ? "You gave yourself this mark" : "You withdrew this mark")
+                    .font(PaperType.marginal)
+                    .tracking(PaperType.marginalTracking)
+                    .foregroundStyle(Ink.pencil)
+            }
+
+            Spacer(minLength: 0)
         }
         .padding(.vertical, 8)
         .padding(.bottom, 6)
