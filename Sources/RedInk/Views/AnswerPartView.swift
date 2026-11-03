@@ -18,6 +18,14 @@ struct PartContext {
     let part: QuestionPart
 }
 
+/// Which surface the student asked to write on. The two are different instruments —
+/// one is the answer, one is ink — so full page has to be told which one to clear
+/// everything else away for.
+enum FocusSurface {
+    case answer
+    case ink
+}
+
 struct AnswerPartView: View {
     @Environment(Desk.self) private var desk
 
@@ -29,6 +37,7 @@ struct AnswerPartView: View {
     @State private var mode: CaptureMode = .both
     @State private var sheet: MarkResult?
     @State private var isWide = false
+    @State private var focus: FocusSurface?
     @Environment(\.scenePhase) private var scenePhase
 
     private var context: PartContext? {
@@ -40,18 +49,40 @@ struct AnswerPartView: View {
     var body: some View {
         Group {
             if let context {
-                content(context)
+                if let focus {
+                    focusPage(context, focus)
+                } else {
+                    page(context)
+                }
             } else {
                 ContentUnavailableCompat(text: "This part is no longer in the paper.")
             }
         }
         .navigationTitle(context.map { "Q\($0.question.number)\($0.part.label)" } ?? "")
         .navigationBarTitleDisplayMode(.inline)
+        // Full page means the page: the bar at the top and the shelf at the bottom
+        // both take height the Pencil could use.
+        .toolbar(focus == nil ? .visible : .hidden, for: .navigationBar)
+        .toolbar(focus == nil ? .visible : .hidden, for: .tabBar)
         // Strokes save on every pen lift, so a crash costs one line of ink. The text
         // answer used to cost everything typed since the page was left — backgrounding
         // is the last moment before iOS takes the app away.
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { saveDraft() }
+        }
+        .onAppear { answer = desk.results.draft(for: partID, in: paperID) }
+        .onDisappear(perform: saveDraft)
+        .onChange(of: partID) { _, _ in
+            answer = desk.results.draft(for: partID, in: paperID)
+            inkedThisSession = false
+            focus = nil
+        }
+        .sheet(item: $sheet) { result in
+            if let context {
+                MarkSheetView(openedResult: result, part: context.part)
+                    .presentationDetents([.medium, .large])
+                    .presentationDragIndicator(.hidden)
+            }
         }
     }
 
@@ -68,7 +99,7 @@ struct AnswerPartView: View {
     }
 
     @ViewBuilder
-    private func content(_ context: PartContext) -> some View {
+    private func page(_ context: PartContext) -> some View {
         let marked = desk.results.result(for: partID, in: paperID)
 
         ScrollView {
@@ -94,16 +125,74 @@ struct AnswerPartView: View {
         }
         .background(Ink.paper)
         .readWidth { width in isWide = width >= 760 }
-        .onAppear { answer = desk.results.draft(for: partID, in: paperID) }
-        .onDisappear(perform: saveDraft)
-        .onChange(of: partID) { _, _ in
-            answer = desk.results.draft(for: partID, in: paperID)
-            inkedThisSession = false
+    }
+
+    /// Full page: the phone becomes the paper. Everything that is not the surface the
+    /// student chose is off the screen, and the strip that replaces the nav bar keeps
+    /// only what a hand reaches for mid-answer — Mark, and the way back.
+    @ViewBuilder
+    private func focusPage(_ context: PartContext, _ surface: FocusSurface) -> some View {
+        let marked = desk.results.result(for: partID, in: paperID)
+        let drawn = context.part.answerKind == .drawing
+
+        VStack(spacing: 0) {
+            HStack(spacing: Spacing.s) {
+                Text("Q\(context.question.number)\(context.part.label)")
+                    .font(PaperType.figuresLarge)
+                    .foregroundStyle(Ink.inkBlue)
+                MarksAvailable(marks: context.part.marks)
+                MarginalLabel(text: stripName(context.part, surface))
+                Spacer(minLength: Spacing.s)
+
+                Button(action: { submit(context) }) {
+                    Text(marked == nil ? "Mark" : "Again")
+                        .opacity(canMark(context) ? 1 : 0.4)
+                }
+                .buttonStyle(StripButton(tone: Ink.inkBlue))
+                .disabled(!canMark(context))
+                .accessibilityHint(canMark(context) ? "Marks this part against the scheme"
+                                                    : "Write something first")
+
+                Button { focus = nil } label: {
+                    Image(systemName: "arrow.down.right.and.arrow.up.left")
+                        .font(.system(size: 15, weight: .medium))
+                }
+                .buttonStyle(StripButton(tone: Ink.pencil))
+                .accessibilityLabel("Leave full page")
+            }
+            .padding(.horizontal, Spacing.page)
+            .padding(.vertical, 7)
+
+            Rule()
+
+            switch surface {
+            case .answer:
+                ScribbleField(text: $answer,
+                              prompt: drawn ? "Anything to add beside the drawing"
+                                            : "Write or dictate with the Pencil",
+                              onCommit: { desk.results.setDraft(answer, for: partID, in: paperID) },
+                              fills: true)
+                    .padding(.horizontal, Spacing.page)
+                    .padding(.top, Spacing.m)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Ink.paperRaised.opacity(0.35))
+
+            case .ink:
+                AnswerCanvasView(partID: partID,
+                                 initialDrawing: desk.drawings.drawing(for: partID),
+                                 onInkChanged: { newDrawing in
+                    desk.drawings.save(newDrawing, for: partID)
+                    inkedThisSession = !newDrawing.strokes.isEmpty
+                }, edgeToEdge: true)
+            }
         }
-        .sheet(item: $sheet) { result in
-            MarkSheetView(openedResult: result, part: context.part)
-                .presentationDetents([.medium, .large])
-                .presentationDragIndicator(.hidden)
+        .background(Ink.paper)
+    }
+
+    private func stripName(_ part: QuestionPart, _ surface: FocusSurface) -> String {
+        switch surface {
+        case .answer: return part.answerKind == .drawing ? "Notes" : "Your answer"
+        case .ink: return part.answerKind == .drawing ? "Your drawing" : "Working"
         }
     }
 
@@ -138,6 +227,14 @@ struct AnswerPartView: View {
                 .pickerStyle(.menu)
                 .font(PaperType.body)
                 .foregroundStyle(Ink.pencil)
+
+                // A drawn part is answered in ink; its text box is a note, and a
+                // full page of notes is not something to offer.
+                if !drawn {
+                    Button { focus = .answer } label: { Text("Full page") }
+                        .buttonStyle(StripButton(tone: Ink.pencil))
+                        .accessibilityLabel("Write the answer on a full page")
+                }
             }
 
             ScribbleField(text: $answer,
@@ -163,7 +260,13 @@ struct AnswerPartView: View {
     private func inkSurface(_ part: QuestionPart) -> some View {
         let drawn = part.answerKind == .drawing
         return VStack(alignment: .leading, spacing: Spacing.s) {
-            MarginalLabel(text: drawn ? "Your drawing" : "Working")
+            HStack {
+                MarginalLabel(text: drawn ? "Your drawing" : "Working")
+                Spacer()
+                Button { focus = .ink } label: { Text("Full page") }
+                    .buttonStyle(StripButton(tone: Ink.pencil))
+                    .accessibilityLabel("Write on a full page")
+            }
 
             AnswerCanvasView(partID: partID, initialDrawing: desk.drawings.drawing(for: partID)) { newDrawing in
                 desk.drawings.save(newDrawing, for: partID)
@@ -200,6 +303,27 @@ struct AnswerPartView: View {
                 Spacer()
             }
         }
+    }
+}
+
+/// The strip's button. Squared and hairline like everything else on the desk, but
+/// sized for the top of a page where a thumb arrives, not for a footer.
+private struct StripButton: ButtonStyle {
+    var tone: Color = Ink.graphite
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(PaperType.marginal)
+            .tracking(PaperType.marginalTracking)
+            .foregroundStyle(tone)
+            .padding(.horizontal, 9)
+            .padding(.vertical, 7)
+            .background(
+                RoundedRectangle(cornerRadius: 4, style: .continuous)
+                    .strokeBorder(Ink.hairline, lineWidth: 0.5)
+            )
+            .opacity(configuration.isPressed ? 0.6 : 1)
+            .contentShape(Rectangle())
     }
 }
 

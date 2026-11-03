@@ -9,6 +9,9 @@ struct ScribbleField: View {
     @Binding var text: String
     var prompt: String
     var onCommit: () -> Void = {}
+    /// On the full page the box *is* the page: it takes the height it is offered and
+    /// scrolls its own text, instead of growing down the document line by line.
+    var fills: Bool = false
 
     @Environment(\.isEnabled) private var isEnabled
 
@@ -23,7 +26,7 @@ struct ScribbleField: View {
                     .allowsHitTesting(false)
             }
 
-            AnswerText(text: $text, editable: isEnabled, onCommit: onCommit)
+            AnswerText(text: $text, editable: isEnabled, onCommit: onCommit, fills: fills)
         }
     }
 }
@@ -32,11 +35,12 @@ private struct AnswerText: UIViewRepresentable {
     @Binding var text: String
     let editable: Bool
     let onCommit: () -> Void
+    let fills: Bool
 
     func makeUIView(context: Context) -> UITextView {
         let view = UITextView()
         view.delegate = context.coordinator
-        view.isScrollEnabled = false
+        view.isScrollEnabled = fills
         // No container inset, so the prompt overlay lines up exactly and the answer
         // starts where the box starts.
         view.textContainerInset = .zero
@@ -67,6 +71,7 @@ private struct AnswerText: UIViewRepresentable {
         // Pencil, and this is where that becomes real.
         uiView.isEditable = editable
         uiView.isSelectable = editable
+        uiView.isScrollEnabled = fills
     }
 
     /// The height is measured from the text at the width SwiftUI proposes, rather than
@@ -74,6 +79,9 @@ private struct AnswerText: UIViewRepresentable {
     /// instead of hiding everything after the second line.
     func sizeThatFits(_ proposal: ProposedViewSize, uiView: UITextView, context: Context) -> CGSize? {
         guard let width = proposal.width, width.isFinite, width > 1 else { return nil }
+        if fills, let height = proposal.height, height.isFinite, height > 1 {
+            return CGSize(width: width, height: height)
+        }
         // A text view with scrolling off measures against its own container, so the
         // container has to see the proposed width before the text does.
         uiView.frame.size.width = width

@@ -10,6 +10,9 @@ struct AnswerCanvasView: View {
     let partID: UUID
     let initialDrawing: PKDrawing
     var onInkChanged: (PKDrawing) -> Void
+    /// On the full page the ink runs to the edge of the phone, so the card's rounded
+    /// border would be drawing a frame inside a frame.
+    var edgeToEdge: Bool = false
 
     @AppStorage("redink.pencilOnly") private var pencilOnly: Bool = true
     @State private var canvasView = PKCanvasView()
@@ -76,11 +79,13 @@ struct AnswerCanvasView: View {
                                 onDrawingChanged: handleDrawing,
                                 onScrollChanged: { _ in })
                 .background(DotGrid().opacity(colorScheme == .dark ? 0.25 : 0.5))
-                .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 4, style: .continuous)
-                        .strokeBorder(Ink.hairline, lineWidth: 0.5)
-                )
+                .clipShape(RoundedRectangle(cornerRadius: edgeToEdge ? 0 : 4, style: .continuous))
+                .overlay {
+                    if !edgeToEdge {
+                        RoundedRectangle(cornerRadius: 4, style: .continuous)
+                            .strokeBorder(Ink.hairline, lineWidth: 0.5)
+                    }
+                }
 
             toolbar
         }
