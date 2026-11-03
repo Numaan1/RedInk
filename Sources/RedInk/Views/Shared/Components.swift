@@ -187,6 +187,13 @@ extension View {
     func onPaper() -> some View { modifier(HideListChrome()) }
 }
 
+extension View {
+    /// Hiding the table's chrome is not enough: iOS still paints each row with
+    /// `systemBackground`, which is pure black in dark mode and shows at the sides
+    /// of any row that insets its own card. Clear lets the paper behind show.
+    func paperRow() -> some View { listRowBackground(Color.clear) }
+}
+
 private struct WidthKey: PreferenceKey {
     static var defaultValue: CGFloat = 0
     static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }

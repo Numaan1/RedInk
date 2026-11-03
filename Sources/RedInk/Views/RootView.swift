@@ -13,7 +13,7 @@ struct RootView: View {
                 .tabItem { Label("Marked", systemImage: "checklist") }
 
             TopicDashboardView()
-                .tabItem { Label("Topics", systemImage: "chart.bar.horizontal") }
+                .tabItem { Label("Topics", systemImage: "chart.bar.fill") }
         }
         .tint(Ink.inkBlue)
         .onAppear { desk.start() }

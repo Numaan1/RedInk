@@ -22,6 +22,7 @@ struct PaperShelf: View {
                     }
                     .listRowInsets(EdgeInsets(top: 7, leading: Spacing.page, bottom: 7, trailing: Spacing.page))
                     .listRowSeparator(.hidden)
+                    .paperRow()
                     .swipeActions {
                         Button("Re-mark") { desk.reMark(loaded) }
                             .tint(Ink.inkBlue)
@@ -115,7 +116,10 @@ private struct PaperTile: View {
                 if progress.markedPartCount > 0 {
                     Tally(earned: progress.earnedSoFar,
                           available: paper.totalMarks,
-                          provisional: progress.unresolvedCount > 0,
+                          // Parts still unattempted mean there is no final score yet,
+                          // so the paper is not entitled to the red of a refusal.
+                          provisional: progress.unresolvedCount > 0
+                              || progress.markedPartCount < paper.allParts.count,
                           font: PaperType.tallySmall)
                 }
             }
@@ -200,6 +204,7 @@ private struct ImportTile: View {
         .buttonStyle(.plain)
         .listRowInsets(EdgeInsets(top: 7, leading: Spacing.page, bottom: 7, trailing: Spacing.page))
         .listRowSeparator(.hidden)
+        .paperRow()
     }
 }
 
@@ -231,5 +236,6 @@ private struct QuarantineNotice: View {
         .clipShape(RoundedRectangle(cornerRadius: 5))
         .listRowInsets(EdgeInsets(top: 7, leading: Spacing.page, bottom: 7, trailing: Spacing.page))
         .listRowSeparator(.hidden)
+        .paperRow()
     }
 }

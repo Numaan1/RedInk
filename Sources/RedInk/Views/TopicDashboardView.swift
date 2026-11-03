@@ -37,6 +37,7 @@ struct TopicDashboardView: View {
                             .padding(.bottom, 6)
                         }
                         .listRowSeparator(.hidden)
+                        .paperRow()
                     }
                     .listStyle(.plain)
                     .onPaper()

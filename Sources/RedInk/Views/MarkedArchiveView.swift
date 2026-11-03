@@ -18,6 +18,7 @@ struct MarkedArchiveView: View {
                                            image: desk.drawings.thumbnailImage(named: attempt.thumbnail))
                             }
                             .listRowSeparator(.hidden)
+                            .paperRow()
                         }
                     }
                     .listStyle(.plain)
@@ -133,6 +134,7 @@ private struct AttemptDetailView: View {
             } footer: {
                 Text("\(attempt.marks)/\(attempt.available) awarded when this was saved · \(attempt.paperLabel)")
             }
+            .paperRow()
 
             ForEach(attempt.results) { result in
                 Section {
@@ -175,6 +177,7 @@ private struct AttemptDetailView: View {
                     }
                     .padding(.bottom, 2)
                 }
+                .paperRow()
             }
         }
         .listStyle(.plain)

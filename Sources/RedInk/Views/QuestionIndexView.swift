@@ -20,8 +20,10 @@ struct QuestionIndexView: View {
         List {
             if !loaded.isTrustworthy {
                 TrustWarning(errors: loaded.errors)
+                    .paperRow()
             } else if !loaded.warnings.isEmpty {
                 TrustWarning(warnings: loaded.warnings)
+                    .paperRow()
             }
 
             ForEach(paper.questions) { question in
@@ -37,6 +39,7 @@ struct QuestionIndexView: View {
                 } header: {
                     QuestionHeader(question: question)
                 }
+                .paperRow()
             }
 
             NavigationLink(value: PaperRoute.results(paper.id)) {
@@ -47,12 +50,16 @@ struct QuestionIndexView: View {
                     Spacer()
                     Tally(earned: progress.earnedSoFar,
                           available: paper.totalMarks,
-                          provisional: progress.unresolvedCount > 0,
+                          // Nothing has been marked yet, so this is not a final
+                          // score and must not take the red of a refusal.
+                          provisional: progress.unresolvedCount > 0
+                              || progress.markedPartCount < paper.allParts.count,
                           font: PaperType.tallySmall)
                 }
                 .padding(.vertical, 4)
             }
             .listRowSeparator(.hidden)
+            .paperRow()
         }
         .listStyle(.plain)
         .onPaper()
