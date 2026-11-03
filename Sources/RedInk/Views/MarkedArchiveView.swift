@@ -1,0 +1,205 @@
+import SwiftUI
+import RedInkCore
+
+struct MarkedArchiveView: View {
+    @Environment(Desk.self) private var desk
+
+    private var entries: [(attempt: Attempt, paper: LoadedPaper)] {
+        desk.results.allAttempts().compactMap { attempt, paperID in
+            guard let loaded = desk.paper(paperID) else { return nil }
+            return (attempt, loaded)
+        }
+    }
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if entries.isEmpty {
+                    EmptyDesk(text: "Nothing saved yet. Mark a whole paper and press Save this sitting — the page you wrote comes back here.")
+                } else {
+                    List {
+                        ForEach(entries, id: \.attempt.id) { entry in
+                            NavigationLink(value: entry.attempt.id) {
+                                AttemptRow(attempt: entry.attempt, paper: entry.paper.paper,
+                                           image: desk.drawings.thumbnailImage(named: entry.attempt.thumbnail))
+                            }
+                            .listRowSeparator(.hidden)
+                        }
+                    }
+                    .listStyle(.plain)
+                    .onPaper()
+                    .navigationDestination(for: UUID.self) { id in
+                        if let entry = entries.first(where: { $0.attempt.id == id }) {
+                            AttemptDetailView(attempt: entry.attempt, loaded: entry.paper)
+                        }
+                    }
+                }
+            }
+            .navigationTitle("Marked")
+        }
+    }
+}
+
+private struct AttemptRow: View {
+    let attempt: Attempt
+    let paper: WrittenPaper
+    let image: UIImage?
+
+    var body: some View {
+        HStack(alignment: .top, spacing: Spacing.m) {
+            Thumbnail(image: image)
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(paper.title)
+                    .font(PaperType.stemSecondary)
+                    .foregroundStyle(Ink.graphite)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("\(paper.syllabus)/\(paper.component) · \(attempt.date.shortStamp)")
+                    .font(PaperType.marginal)
+                    .tracking(PaperType.marginalTracking)
+                    .foregroundStyle(Ink.pencil)
+                if attempt.unresolved > 0 {
+                    Text("\(attempt.unresolved) row(s) left undecided")
+                        .font(PaperType.body)
+                        .foregroundStyle(Ink.unresolved)
+                }
+            }
+
+            Spacer()
+
+            Text("\(attempt.marks)/\(attempt.available)")
+                .font(PaperType.figuresLarge)
+                .foregroundStyle(attempt.marks == attempt.available ? Ink.awarded : Ink.graphite)
+        }
+        .padding(.vertical, 6)
+    }
+}
+
+/// Your own handwriting, small, next to the number it earned. The point is to
+/// recognise the page, not to read it.
+private struct Thumbnail: View {
+    let image: UIImage?
+
+    var body: some View {
+        Group {
+            if let image {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFit()
+                    .padding(3)
+            } else {
+                ZStack {
+                    DotPaperPlaceholder()
+                    Image(systemName: "pencil.and.outline")
+                        .font(.system(size: 13))
+                        .foregroundStyle(Ink.hairline)
+                }
+            }
+        }
+        .frame(width: 44, height: 58)
+        .background(Ink.paperRaised)
+        .clipShape(RoundedRectangle(cornerRadius: 3))
+        .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(Ink.hairline, lineWidth: 0.5))
+        .accessibilityHidden(image == nil)
+    }
+}
+
+private struct DotPaperPlaceholder: View {
+    var body: some View {
+        Canvas { context, size in
+            var y: CGFloat = 8
+            while y < size.height {
+                var x: CGFloat = 6
+                while x < size.width {
+                    context.fill(Path(ellipseIn: CGRect(x: x, y: y, width: 1, height: 1)), with: .color(Ink.hairline))
+                    x += 9
+                }
+                y += 9
+            }
+        }
+        .allowsHitTesting(false)
+    }
+}
+
+private struct AttemptDetailView: View {
+    let attempt: Attempt
+    let loaded: LoadedPaper
+
+    var body: some View {
+        List {
+            Section {
+                Text(loaded.paper.title)
+                    .font(PaperType.stemSecondary)
+                    .foregroundStyle(Ink.graphite)
+                    .listRowSeparator(.hidden)
+            } footer: {
+                Text("\(attempt.marks)/\(attempt.available) awarded when this was saved · \(loaded.paper.syllabus)/\(loaded.paper.component)")
+            }
+
+            ForEach(attempt.results) { result in
+                Section {
+                    ForEach(result.pointResults) { point in
+                        HStack(alignment: .top, spacing: Spacing.m) {
+                            VerdictMark(verdict: point.verdict, size: 15)
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text("\(result.questionNumber)\(result.partLabel) · \(point.code)")
+                                    .font(PaperType.marginal)
+                                    .tracking(PaperType.marginalTracking)
+                                    .foregroundStyle(Ink.pencil)
+                                Text(point.statement)
+                                    .font(PaperType.stemSecondary)
+                                    .foregroundStyle(Ink.graphite)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            Spacer(minLength: 4)
+                            Text("\(point.awarded)")
+                                .font(PaperType.figures)
+                                .foregroundStyle(point.awarded > 0 ? Ink.awarded : Ink.pencil)
+                        }
+                        .padding(.vertical, 3)
+                    }
+                    if let advice = result.advice.first {
+                        Text(advice)
+                            .font(PaperType.body)
+                            .italic()
+                            .foregroundStyle(Ink.pencil)
+                    }
+                } header: {
+                    HStack {
+                        Text("Q\(result.questionNumber)\(result.partLabel)")
+                            .font(PaperType.figures)
+                        Spacer()
+                        Text("\(result.awarded)/\(result.marksAvailable)")
+                            .font(PaperType.figures)
+                            .foregroundStyle(result.awarded == result.marksAvailable ? Ink.awarded : Ink.notAwarded)
+                    }
+                    .padding(.bottom, 2)
+                }
+            }
+        }
+        .listStyle(.plain)
+        .onPaper()
+        .navigationTitle(attempt.date.shortStamp)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+struct EmptyDesk: View {
+    let text: String
+
+    var body: some View {
+        VStack(spacing: Spacing.m) {
+            Image(systemName: "tray")
+                .font(.system(size: 26, weight: .regular))
+                .foregroundStyle(Ink.hairline)
+            Text(text)
+                .font(PaperType.stem)
+                .foregroundStyle(Ink.pencil)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, Spacing.xl)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Ink.paper)
+    }
+}

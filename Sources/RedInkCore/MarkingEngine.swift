@@ -132,11 +132,11 @@ public struct MarkingEngine {
 
     private func makeResult(_ mp: MarkingPoint) -> Verdict {
         { verdict, awarded, evidence, reason, abstain in
-            MarkingPointResult(markingPointID: mp.id, code: mp.code, statement: mp.statement,
+            MarkingPointResult(markingPointID: mp.id, code: mp.code, statement: mp.statement.displayable,
                                marks: mp.marks, awarded: awarded, verdict: verdict,
                                topic: mp.topic, gradingMode: mp.gradingMode,
-                               evidence: evidence?.displayable, reason: reason,
-                               abstainReason: abstain, msRowText: mp.msRowText, notes: mp.notes)
+                               evidence: evidence?.displayable, reason: reason?.displayable,
+                               abstainReason: abstain?.displayable, msRowText: mp.msRowText, notes: mp.notes)
         }
     }
 
@@ -208,7 +208,7 @@ public struct MarkingEngine {
 
         var bestFound: [String] = []
         var bestMissing: [String] = []
-        var sawAnyMatch = mp.requiresAll && earnedCount > 0
+        let sawAnyMatch = mp.requiresAll && earnedCount > 0
         for match in matches {
             if case .partial(let found, let missing) = match, found.count > bestFound.count {
                 bestFound = found
