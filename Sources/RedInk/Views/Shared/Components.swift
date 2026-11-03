@@ -79,6 +79,18 @@ enum VerdictStyle {
         case .notAttempted: return "Blank"
         }
     }
+
+    /// Red is the pen on a refused mark, not a shading for "not perfect". A part
+    /// still waiting on the student's own tick has not been refused either, and
+    /// colouring it as one is the fastest way to teach them to stop trusting
+    /// the colour. So: green full, grey undecided, red blank-and-refused, graphite
+    /// for everything in between.
+    static func tallyColor(earned: Int, available: Int, provisional: Bool) -> Color {
+        if provisional { return Ink.unresolved }
+        if earned == available { return Ink.awarded }
+        if earned == 0 { return Ink.notAwarded }
+        return Ink.graphite
+    }
 }
 
 /// The teacher's mark in the margin: a glyph drawn thin, never a filled tile.
@@ -105,7 +117,8 @@ struct Tally: View {
 
     var body: some View {
         (Text("\(earned)")
-            .foregroundStyle(provisional ? Ink.unresolved : (earned == available ? Ink.awarded : Ink.graphite))
+            .foregroundStyle(VerdictStyle.tallyColor(earned: earned, available: available,
+                                                     provisional: provisional))
          + Text("/\(available)")
             .foregroundStyle(Ink.pencil))
             .font(font)
@@ -163,6 +176,10 @@ private struct HideListChrome: ViewModifier {
         content
             .scrollContentBackground(.hidden)
             .background(Ink.paper)
+            // The desk is paper all the way down; a translucent bar floating over
+            // the page is the one thing that would make this look like a stock app.
+            .toolbarBackground(Ink.paper, for: .tabBar)
+            .toolbarBackground(.visible, for: .tabBar)
     }
 }
 

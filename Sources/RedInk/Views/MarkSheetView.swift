@@ -36,9 +36,9 @@ struct MarkSheetView: View {
         .background(Ink.paper)
         .onAppear {
             withAnimation(reduceMotion ? nil : .easeOut(duration: 0.32)) { revealed = true }
-            if stats.displayedEarned == result.marksAvailable, result.marksAvailable > 0 {
+            if result.awarded == result.marksAvailable, result.marksAvailable > 0 {
                 celebrate = true
-            } else if stats.displayedEarned == 0, stats.unclearCount == 0 {
+            } else if result.awarded == 0, stats.unclearCount == 0 {
                 shortfall = true
             }
         }
@@ -50,7 +50,7 @@ struct MarkSheetView: View {
         HStack(alignment: .bottom, spacing: Spacing.m) {
             VStack(alignment: .leading, spacing: 2) {
                 MarginalLabel(text: "Q\(result.questionNumber)\(result.partLabel)")
-                Tally(earned: stats.displayedEarned, available: result.marksAvailable,
+                Tally(earned: result.awarded, available: result.marksAvailable,
                       provisional: stats.isProvisional)
             }
 
@@ -59,7 +59,7 @@ struct MarkSheetView: View {
             VStack(alignment: .trailing, spacing: 4) {
                 if stats.isProvisional {
                     Chip(text: "\(stats.unclearCount) to decide", tone: .unresolved)
-                } else if stats.displayedEarned == result.marksAvailable {
+                } else if result.awarded == result.marksAvailable {
                     Chip(text: "Full marks", tone: .awarded)
                 }
                 Text("\(stats.autoEarned) verified")
@@ -90,6 +90,12 @@ struct MarkSheetView: View {
                                     selfAssess: { earned in assess(point, earned: earned) })
                     Rule(inset: Spacing.page)
                 }
+
+                TotalLine(earned: result.awarded, available: result.marksAvailable,
+                          provisional: stats.isProvisional,
+                          revealed: revealed,
+                          index: result.pointResults.count,
+                          reduceMotion: reduceMotion)
 
                 if !result.advice.isEmpty {
                     AdviceBlock(lines: result.advice)
@@ -167,6 +173,11 @@ private struct MarkingPointRow: View {
                 .frame(width: Spacing.verdictColumn, alignment: .trailing)
             }
             .padding(.vertical, 11)
+            // The teacher's column rule, at the left edge of the mark column. On the
+            // row rather than the column, so it survives a three-line statement.
+            .overlay(alignment: .trailing) {
+                MarginRule().padding(.trailing, Spacing.verdictColumn)
+            }
             .padding(.trailing, Spacing.s)
             .overlay(alignment: .leading) {
                 Rectangle()
@@ -191,6 +202,57 @@ private struct MarkingPointRow: View {
         .opacity(revealed ? 1 : 0)
         .offset(y: revealed ? 0 : 8)
         .animation(reduceMotion ? nil : .easeOut(duration: 0.25).delay(Double(index) * 0.045), value: revealed)
+    }
+}
+
+/// The teacher's mark column, ruled the same way on every line so the eye reads a
+/// column of marks rather than a scatter of badges.
+private struct MarginRule: View {
+    var body: some View {
+        Ink.marginRule
+            .frame(width: 0.5)
+            .accessibilityHidden(true)
+    }
+}
+
+/// The column closes with the total for the part, under its own rule, the way a
+/// marked script is summed up at the foot of the page.
+private struct TotalLine: View {
+    let earned: Int
+    let available: Int
+    let provisional: Bool
+    let revealed: Bool
+    let index: Int
+    let reduceMotion: Bool
+
+    var body: some View {
+        HStack(alignment: .bottom, spacing: Spacing.m) {
+            MarginalLabel(text: provisional ? "Provisional total" : "Total for this part")
+            Spacer(minLength: Spacing.s)
+
+            VStack(alignment: .trailing, spacing: 3) {
+                Ink.hairline.frame(width: Spacing.verdictColumn - 12, height: 0.5)
+                Text("\(earned)/\(available)")
+                    .font(PaperType.figuresLarge)
+                    .monospacedDigit()
+                    .foregroundStyle(colour)
+            }
+            .frame(width: Spacing.verdictColumn, alignment: .trailing)
+        }
+        .padding(.vertical, Spacing.m)
+        .overlay(alignment: .trailing) {
+            MarginRule().padding(.trailing, Spacing.verdictColumn)
+        }
+        .padding(.trailing, Spacing.s)
+        .padding(.leading, 2)
+        .padding(.horizontal, Spacing.page)
+        .opacity(revealed ? 1 : 0)
+        .accessibilityElement(children: .combine)
+        .animation(reduceMotion ? nil : .easeOut(duration: 0.25).delay(Double(index) * 0.045), value: revealed)
+    }
+
+    private var colour: Color {
+        VerdictStyle.tallyColor(earned: earned, available: available, provisional: provisional)
     }
 }
 

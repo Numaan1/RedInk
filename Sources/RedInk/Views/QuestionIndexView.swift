@@ -133,7 +133,7 @@ private struct PartRow: View {
                 Text("\(result.awarded)/\(result.marksAvailable)")
                     .font(PaperType.figures)
                     .monospacedDigit()
-                    .foregroundStyle(result.awarded == result.marksAvailable ? Ink.awarded : Ink.notAwarded)
+                    .foregroundStyle(headlineColor)
             } else {
                 Text("\(part.marks)")
                     .font(PaperType.figures)
@@ -146,6 +146,12 @@ private struct PartRow: View {
             RoundedRectangle(cornerRadius: 4)
                 .fill(Ink.paperRaised.opacity(result == nil ? 0 : 1))
         )
+    }
+
+    private var headlineColor: Color {
+        guard let result else { return Ink.pencil }
+        return VerdictStyle.tallyColor(earned: result.awarded, available: result.marksAvailable,
+                                       provisional: result.stats.isProvisional)
     }
 }
 

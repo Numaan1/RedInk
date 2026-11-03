@@ -78,13 +78,15 @@ struct PaperResultsView: View {
         }
     }
 
+    /// The marks table, in the order a mark scheme gives it: part, what it asked,
+    /// what it paid, what is still the student's to decide.
     private var marksTable: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: Spacing.m) {
                 MarginalLabel(text: "Part").frame(width: 54, alignment: .leading)
-                MarginalLabel(text: "Marks").frame(maxWidth: .infinity, alignment: .trailing)
+                MarginalLabel(text: "Question").frame(maxWidth: .infinity, alignment: .trailing)
                 MarginalLabel(text: "Got").frame(width: 40, alignment: .trailing)
-                MarginalLabel(text: "Decide").frame(width: 46, alignment: .trailing)
+                MarginalLabel(text: "To tick").frame(width: 46, alignment: .trailing)
             }
             .padding(.vertical, 6)
             Rule()
@@ -131,8 +133,8 @@ struct PaperResultsView: View {
 
         private var colour: Color {
             guard let result else { return Ink.hairline }
-            if result.stats.isProvisional { return Ink.unresolved }
-            return result.awarded == result.marksAvailable ? Ink.awarded : Ink.notAwarded
+            return VerdictStyle.tallyColor(earned: result.awarded, available: result.marksAvailable,
+                                           provisional: result.stats.isProvisional)
         }
     }
 

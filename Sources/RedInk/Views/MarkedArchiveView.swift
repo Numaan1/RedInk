@@ -67,7 +67,8 @@ private struct AttemptRow: View {
 
             Text("\(attempt.marks)/\(attempt.available)")
                 .font(PaperType.figuresLarge)
-                .foregroundStyle(attempt.marks == attempt.available ? Ink.awarded : Ink.graphite)
+                .foregroundStyle(VerdictStyle.tallyColor(earned: attempt.marks, available: attempt.available,
+                                                         provisional: attempt.unresolved > 0))
         }
         .padding(.vertical, 6)
     }
@@ -168,7 +169,9 @@ private struct AttemptDetailView: View {
                         Spacer()
                         Text("\(result.awarded)/\(result.marksAvailable)")
                             .font(PaperType.figures)
-                            .foregroundStyle(result.awarded == result.marksAvailable ? Ink.awarded : Ink.notAwarded)
+                            .foregroundStyle(VerdictStyle.tallyColor(earned: result.awarded,
+                                                                     available: result.marksAvailable,
+                                                                     provisional: result.stats.isProvisional))
                     }
                     .padding(.bottom, 2)
                 }

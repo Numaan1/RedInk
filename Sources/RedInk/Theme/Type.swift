@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Type carries the personality here: the question is set like a printed paper,
 /// the marks are set like a teacher's tally, and everything else stays quiet.
@@ -27,6 +28,20 @@ enum PaperType {
 
     /// The student's own words, quoted back to them.
     static let quote = Font.system(size: 15, weight: .regular, design: .serif).italic()
+
+    /// The answer box's prompt. Italic is used for two things only — a quote and an
+    /// invitation to write — and never for chrome.
+    static let prompt = Font.system(size: 15.5, weight: .regular, design: .serif).italic()
+}
+
+/// The same decision as the serif above, for the UIKit surface that holds the
+/// Pencil. An answer set in the same face as the question stem reads as one
+/// document; a different serif reads as a paste-in.
+enum DeskFont {
+    static let answer: UIFont = {
+        let base = UIFontDescriptor.preferredFontDescriptor(withTextStyle: .body)
+        return UIFont(descriptor: base.withDesign(.serif) ?? base, size: 16.5)
+    }()
 }
 
 enum Spacing {

@@ -1,72 +1,115 @@
 import SwiftUI
-import PencilKit
 
-/// The graded answer box. UIKit's text field is wrapped rather than using
-/// SwiftUI's `TextField` because Scribble is a UIKit text-control feature: a
-/// pencil writing inside this field transcribes as it goes, and the result stays
-/// editable before submit.
-struct ScribbleField: UIViewRepresentable {
+/// The graded answer box. UIKit's text view is wrapped rather than using SwiftUI's
+/// `TextEditor` because Scribble is a UIKit text-control feature: a Pencil writing
+/// inside this field transcribes as it goes, and the result stays editable before
+/// submit. It is multi-line because a Paper 4 answer is a paragraph — "state what
+/// you observe, then explain it" does not fit on one line.
+struct ScribbleField: View {
     @Binding var text: String
     var prompt: String
-    var autofocus: Bool = false
     var onCommit: () -> Void = {}
 
-    func makeUIView(context: Context) -> UITextField {
-        let field = UITextField()
-        field.delegate = context.coordinator
-        field.isUserInteractionEnabled = true
-        field.allowsEditingTextAttributes = false
-        field.borderStyle = .none
-        field.clearButtonMode = .never
-        field.autocorrectionType = .no
-        field.autocapitalizationType = .none
-        field.spellCheckingType = .no
-        field.tintColor = UIColor(red: 0.12, green: 0.23, blue: 0.58, alpha: 1)
+    @Environment(\.isEnabled) private var isEnabled
 
-        field.attributedPlaceholder = NSAttributedString(
-            string: prompt,
-            attributes: [
-                .foregroundColor: UIColor.secondaryLabel,
-                .font: UIFont(name: "Georgia-Italic", size: 15.5) ?? .preferredFont(forTextStyle: .body),
-            ]
-        )
-        field.font = UIFont(name: "Georgia", size: 16.5) ?? .preferredFont(forTextStyle: .body)
-        field.text = text
-        field.addTarget(context.coordinator, action: #selector(Coordinator.edited(_:)), for: .editingChanged)
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            // Underneath the text view, which is transparent, so the caret blinks on
+            // top of the prompt rather than vanishing behind it.
+            if text.isEmpty {
+                Text(prompt)
+                    .font(PaperType.prompt)
+                    .foregroundStyle(Ink.pencil)
+                    .allowsHitTesting(false)
+            }
 
-        if autofocus { field.becomeFirstResponder() }
-        return field
+            AnswerText(text: $text, editable: isEnabled, onCommit: onCommit)
+        }
+    }
+}
+
+private struct AnswerText: UIViewRepresentable {
+    @Binding var text: String
+    let editable: Bool
+    let onCommit: () -> Void
+
+    func makeUIView(context: Context) -> UITextView {
+        let view = UITextView()
+        view.delegate = context.coordinator
+        view.isScrollEnabled = false
+        // No container inset, so the prompt overlay lines up exactly and the answer
+        // starts where the box starts.
+        view.textContainerInset = .zero
+        view.textContainer.lineFragmentPadding = 0
+        view.backgroundColor = .clear
+        view.font = DeskFont.answer
+        view.textColor = InkUI.graphite
+        view.tintColor = InkUI.inkBlue
+        view.allowsEditingTextAttributes = false
+        view.autocorrectionType = .no
+        view.autocapitalizationType = .none
+        view.spellCheckingType = .no
+        view.smartDashesType = .no
+        view.smartQuotesType = .no
+        // Return inserts a newline here, so dismissal needs its own key.
+        view.inputAccessoryView = Self.doneBar(target: context.coordinator,
+                                               action: #selector(Coordinator.finish))
+        view.text = text
+        return view
     }
 
-    func updateUIView(_ uiView: UITextField, context: Context) {
-        context.coordinator.onCommit = onCommit
-        if uiView.text != text {
-            uiView.text = text
-        }
+    func updateUIView(_ uiView: UITextView, context: Context) {
+        context.coordinator.parent = self
+        context.coordinator.owner = uiView
+        if uiView.text != text { uiView.text = text }
+        // A UIView does not feel SwiftUI's `.disabled`; the mode picker routes the
+        // Pencil, and this is where that becomes real.
+        uiView.isEditable = editable
+        uiView.isSelectable = editable
+    }
+
+    /// The height is measured from the text at the width SwiftUI proposes, rather than
+    /// left to the text view's intrinsic size. The answer box then grows down the page
+    /// instead of hiding everything after the second line.
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: UITextView, context: Context) -> CGSize? {
+        guard let width = proposal.width, width.isFinite, width > 1 else { return nil }
+        // A text view with scrolling off measures against its own container, so the
+        // container has to see the proposed width before the text does.
+        uiView.frame.size.width = width
+        let measured = uiView.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude)).height
+        guard measured.isFinite, measured > 0 else { return CGSize(width: width, height: 1) }
+        return CGSize(width: width, height: measured)
     }
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
-    final class Coordinator: NSObject, UITextFieldDelegate {
-        var parent: ScribbleField
-        var onCommit: () -> Void
-        init(_ parent: ScribbleField) {
-            self.parent = parent
-            onCommit = parent.onCommit
+    private static func doneBar(target: Coordinator, action: Selector) -> UIToolbar {
+        let bar = UIToolbar()
+        bar.items = [
+            UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil),
+            UIBarButtonItem(barButtonSystemItem: .done, target: target, action: action),
+        ]
+        bar.sizeToFit()
+        return bar
+    }
+
+    final class Coordinator: NSObject, UITextViewDelegate {
+        var parent: AnswerText
+        weak var owner: UITextView?
+
+        init(_ parent: AnswerText) { self.parent = parent }
+
+        func textViewDidChange(_ textView: UITextView) {
+            parent.text = textView.text
         }
 
-        @objc func edited(_ field: UITextField) {
-            parent.text = field.text ?? ""
+        func textViewDidEndEditing(_ textView: UITextView) {
+            parent.text = textView.text
+            parent.onCommit()
         }
 
-        func textFieldDidEndEditing(_ field: UITextField) {
-            parent.text = field.text ?? ""
-        }
-
-        func textFieldShouldReturn(_ field: UITextField) -> Bool {
-            field.resignFirstResponder()
-            onCommit()
-            return true
+        @objc func finish() {
+            owner?.resignFirstResponder()
         }
     }
 }

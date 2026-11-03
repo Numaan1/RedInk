@@ -35,11 +35,15 @@ struct AnswerCanvasView: View {
         case graphite, blue, red
         var id: String { rawValue }
 
+        /// PencilKit bakes the colour into every stroke, so this cannot hand over a
+        /// dynamic colour and hope: the appearance is resolved out loud, and the
+        /// tool is rebuilt when it changes. Light-mode navy on a dark page is
+        /// invisible, which is worse than no pen at all.
         func uiColor(for scheme: ColorScheme) -> UIColor {
             switch self {
-            case .graphite: return scheme == .dark ? UIColor(white: 0.92, alpha: 1) : UIColor(white: 0.11, alpha: 1)
-            case .blue: return UIColor(red: 0.12, green: 0.23, blue: 0.58, alpha: 1)
-            case .red: return UIColor(red: 0.70, green: 0.22, blue: 0.18, alpha: 1)
+            case .graphite: return InkUI.resolved(InkUI.graphite, for: scheme)
+            case .blue: return InkUI.resolved(InkUI.inkBlue, for: scheme)
+            case .red: return InkUI.resolved(InkUI.notAwarded, for: scheme)
             }
         }
 

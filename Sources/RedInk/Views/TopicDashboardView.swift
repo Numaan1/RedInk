@@ -185,9 +185,6 @@ private enum Advice {
         if accuracy >= 0.8 {
             return "This one is holding. Keep it warm with the odd question rather than a whole session."
         }
-        if entry.verifiedPossible == 0 {
-            return "Nothing here has been machine-verified yet, so this bar is your own judgement, not the app's."
-        }
         return nil
     }
 
