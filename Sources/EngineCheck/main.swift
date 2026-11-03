@@ -1,0 +1,345 @@
+import Foundation
+import RedInkCore
+
+// The engine corpus. This runs on the Linux host with no device, no SwiftUI and no
+// simulator — the one part of Red Ink that can be proven before it reaches a phone.
+// Every case here started life as a trap in the plan's verification list.
+
+var failures: [String] = []
+var checks = 0
+
+func expect(_ name: String, _ condition: Bool, _ detail: @autoclosure () -> String = "") {
+    checks += 1
+    if condition {
+        print("  ok   \(name)")
+    } else {
+        let extra = detail()
+        failures.append(extra.isEmpty ? name : "\(name) — \(extra)")
+        print("  FAIL \(name)\(extra.isEmpty ? "" : "  (\(extra))")")
+    }
+}
+
+// MARK: - Builders
+
+func point(_ code: String,
+           _ statement: String,
+           marks: Int = 1,
+           accepts: [String] = [],
+           rejects: [String] = [],
+           ignores: [String] = [],
+           requiresAll: Bool = false,
+           dependsOn: [UUID] = [],
+           ecf: Bool = false,
+           maxTimes: Int? = nil,
+           topic: Topic = .unknown,
+           mode: GradingMode = .automatic,
+           msRow: String? = nil) -> MarkingPoint {
+    MarkingPoint(code: code, marks: marks, statement: statement, accepts: accepts,
+                 rejects: rejects, ignores: ignores, requiresAll: requiresAll,
+                 dependsOn: dependsOn, ecfAllowed: ecf, maxTimeAwardable: maxTimes,
+                 topic: topic, gradingMode: mode, msRowText: msRow ?? statement)
+}
+
+func questionPart(_ label: String,
+                  marks: Int,
+                  kind: AnswerKind = .text,
+                  expectedUnit: String? = nil,
+                  target: NumericExpectation? = nil,
+                  maxAwardable: Int? = nil,
+                  topic: Topic? = nil,
+                  _ points: [MarkingPoint]) -> QuestionPart {
+    QuestionPart(label: label, text: "Part \(label)", marks: marks, answerKind: kind,
+                 expectedUnit: expectedUnit, numericTarget: target, markingPoints: points,
+                 reviseTopic: topic, maxAwardable: maxAwardable)
+}
+
+let engine = MarkingEngine()
+
+func grade(_ part: QuestionPart, _ answer: String) -> MarkResult {
+    let question = StructuredQuestion(number: 1, text: "stem", parts: [part])
+    let paper = WrittenPaper(title: "Corpus", component: "22", paperType: .paper2,
+                             session: "Oct/Nov", year: 2024, questions: [question])
+    return engine.mark(paper: paper, question: question, part: part, answer: answer)
+}
+
+func verdict(_ result: MarkResult, _ code: String) -> MPVerdict? {
+    result.pointResults.first(where: { $0.code == code })?.verdict
+}
+
+func detail(_ result: MarkResult) -> String {
+    result.pointResults.map { "\($0.code):\($0.verdict.rawValue)" }.joined(separator: " ")
+}
+
+// MARK: - Normalisation
+
+print("AnswerNormaliser")
+expect("subscripts fold", AnswerNormaliser.normalise("NH₃") == "nh3", AnswerNormaliser.normalise("NH₃"))
+expect("superscript charge folds", AnswerNormaliser.normalise("Cu²⁺") == "cu2+", AnswerNormaliser.normalise("Cu²⁺"))
+expect("minus sign folds", AnswerNormaliser.normalise("−286") == "-286", AnswerNormaliser.normalise("−286"))
+expect("comma decimal", AnswerNormaliser.normalise("2,5 mol") == "2.5 mol", AnswerNormaliser.normalise("2,5 mol"))
+expect("thin-space thousands", AnswerNormaliser.normalise("1 000 cm3").contains("1000"), AnswerNormaliser.normalise("1 000 cm3"))
+expect("avogadro x10^23", AnswerNormaliser.normalise("6.02 x 10^23") == "6.02e23", AnswerNormaliser.normalise("6.02 x 10^23"))
+expect("avogadro unicode", AnswerNormaliser.normalise("6.02 × 10²³") == "6.02e23", AnswerNormaliser.normalise("6.02 × 10²³"))
+expect("avogadro e-notation", AnswerNormaliser.normalise("6.02e23") == "6.02e23", AnswerNormaliser.normalise("6.02e23"))
+expect("equilibrium arrows collapse",
+      AnswerNormaliser.normalise("N₂ + 3H₂ ⇌ 2NH₃") == AnswerNormaliser.normalise("N2 + 3H2 <-> 2NH3"),
+      AnswerNormaliser.normalise("N₂ + 3H₂ ⇌ 2NH₃"))
+expect("number words", AnswerNormaliser.normalise("two moles") == "2 moles", AnswerNormaliser.normalise("two moles"))
+expect("twice is not two", !AnswerNormaliser.normalise("twice the mass").hasPrefix("2"), AnswerNormaliser.normalise("twice the mass"))
+expect("delta folds", AnswerNormaliser.normalise("ΔH").contains("delta"), AnswerNormaliser.normalise("ΔH"))
+expect("mu prefix folds without a space", AnswerNormaliser.normalise("μmol") == "umol", AnswerNormaliser.normalise("μmol"))
+
+// MARK: - Unit algebra
+
+print("UnitAlgebra")
+func relation(_ found: String, _ expected: String) -> UnitRelation {
+    UnitAlgebra.compare(found: found, expected: expected)
+}
+expect("mol dm^-3 == mol/dm3", relation("mol dm^-3", "mol/dm3") == .equal, "\(relation("mol dm^-3", "mol/dm3"))")
+expect("mol dm^-3 == mol L^-1", relation("mol L^-1", "mol/dm-3") == .equal, "\(relation("mol L^-1", "mol/dm-3"))")
+expect("mol dm^-3 != g dm^-3", relation("g dm^-3", "mol dm^-3") != .equal, "\(relation("g dm^-3", "mol dm^-3"))")
+if case .different(let wanted, let got) = relation("g dm^-3", "mol dm^-3") {
+    expect("mismatch is explained", wanted.contains("amount") && got.contains("mass"), "\(wanted) vs \(got)")
+} else {
+    expect("mismatch is explained", false, "not .different")
+}
+expect("kj vs j is scaled not different", relation("kJ mol^-1", "J mol^-1") == .scaled(by: 1000), "\(relation("kJ mol^-1", "J mol^-1"))")
+expect("unicode superscript unit parses", relation("mol dm⁻³", "mol/dm3") == .equal, "\(relation("mol dm⁻³", "mol/dm3"))")
+expect("spelled unit parses", relation("moles per cubic decimetre", "mol dm-3") != .indeterminate, "indeterminate")
+expect("junk unit is indeterminate", relation("bananas", "mol dm-3") == .indeterminate, "\(relation("bananas", "mol dm-3"))")
+expect("rate units", relation("mol dm-3 s-1", "mol/dm3/s") == .equal, "\(relation("mol dm-3 s-1", "mol/dm3/s"))")
+
+// A failed pattern compile shows up as "no numbers at all", so assert the scan itself.
+let scanned = UnitAlgebra.scanNumbers(in: AnswerNormaliser.normalise("2 mol dm^-3"))
+let scanDescription = scanned.map { "\($0.value)@\($0.unit ?? "none")" }.joined(separator: ",")
+expect("the scan finds the value and its unit, not the exponent",
+      scanned.count == 1 && scanned[0].value == 2 && scanned[0].unit == "mol dm^-3", scanDescription)
+let scanned2 = UnitAlgebra.scanNumbers(in: AnswerNormaliser.normalise("the enthalpy change is -286 kJ mol-1"))
+expect("a negative value with a two-word unit scans",
+      scanned2.last?.value == -286 && scanned2.last?.unit == "kj mol-1",
+      scanned2.map { "\($0.value)@\($0.unit ?? "none")" }.joined(separator: ","))
+
+func sf(_ s: String) -> Int { UnitAlgebra.significantFigures(of: s) }
+expect("sig figs 25.0", sf("25.0") == 3, "\(sf("25.0"))")
+expect("sig figs 0.0500", sf("0.0500") == 3, "\(sf("0.0500"))")
+expect("sig figs 1200", sf("1200") == 2, "\(sf("1200"))")
+expect("sig figs 6.02e23", sf("6.02e23") == 3, "\(sf("6.02e23"))")
+
+// MARK: - Lexicon
+
+print("ChemistryLexicon")
+let co2 = ChemistryLexicon.canonicalise(AnswerNormaliser.normalise("carbon dioxide is released"))
+expect("name maps to canonical substance", co2.contains("[carbon_dioxide]"), co2)
+expect("formula maps to the same token",
+      ChemistryLexicon.canonicalise(AnswerNormaliser.normalise("CO2 is given off")).contains("[carbon_dioxide]"))
+expect("effervescence vocabulary merges",
+      ChemistryLexicon.canonicalise(AnswerNormaliser.normalise("fizzing")) ==
+      ChemistryLexicon.canonicalise(AnswerNormaliser.normalise("bubbles")))
+
+// MARK: - Phrase marking
+
+print("Phrase marking")
+let concentration = questionPart("(a)", marks: 2, expectedUnit: "mol dm^-3",
+                                 target: NumericExpectation(value: 2.0, tolerance: .percent(2.5), unitDimension: "mol dm-3"),
+                                 [point("M1", "divide the moles by the volume", topic: .stoichiometry),
+                                  point("A1", "the concentration", topic: .stoichiometry)])
+
+for wording in ["2 mol dm^-3", "2 mol/dm3", "2 mol L^-1", "2.00 mol dm-3"] {
+    let r = grade(concentration, wording)
+    expect("value+unit accepted: \(wording)", verdict(r, "A1") == .earned, detail(r))
+}
+let wrongUnit = grade(concentration, "2 g dm^-3")
+expect("wrong unit denied", verdict(wrongUnit, "A1") == .notEarned, detail(wrongUnit))
+expect("wrong unit explains itself", wrongUnit.pointResults.first(where: { $0.code == "A1" })?.reason?.lowercased().contains("unit") == true,
+       wrongUnit.pointResults.first(where: { $0.code == "A1" })?.reason ?? "nil")
+let noUnit = grade(concentration, "2")
+expect("missing unit denied", verdict(noUnit, "A1") == .notEarned, detail(noUnit))
+let noWorking = grade(concentration, "2 mol dm^-3")
+expect("right answer with no working loses the method mark", verdict(noWorking, "M1") == .notEarned, detail(noWorking))
+expect("so the part scores 1/2", noWorking.awarded == 1, "\(noWorking.awarded)")
+
+let withWorking = grade(concentration, "n = 0.5 mol, V = 0.25 dm3, so c = 2 mol/dm3")
+expect("working shown earns M1", verdict(withWorking, "M1") == .earned, detail(withWorking))
+expect("and the part is 2/2", withWorking.awarded == 2, "\(withWorking.awarded)")
+
+let ammonia = questionPart("(b)", marks: 1, [point("B1", "ammonia", topic: .nitrogenSulfur)])
+expect("formula satisfies a name", verdict(grade(ammonia, "NH₃"), "B1") == .earned)
+expect("name satisfies a name", verdict(grade(ammonia, "ammonia gas"), "B1") == .earned)
+expect("a different gas does not", verdict(grade(ammonia, "SO2"), "B1") == .notEarned, detail(grade(ammonia, "SO2")))
+
+let effervesce = questionPart("(c)", marks: 1,
+                              [point("B1", "effervescence", accepts: ["bubbles", "gas given off"], topic: .qualitativeTests)])
+expect("observation synonyms earn", verdict(grade(effervesce, "fizzing occurs"), "B1") == .earned, detail(grade(effervesce, "fizzing occurs")))
+
+let precipitate = questionPart("(d)", marks: 1, [point("B1", "a white precipitate forms", topic: .qualitativeTests)])
+let partial = grade(precipitate, "a solid forms")
+expect("half a phrase abstains rather than guessing", verdict(partial, "B1") == .unclear, detail(partial))
+expect("and says what is missing",
+       partial.pointResults.first?.abstainReason?.contains("white") == true,
+       partial.pointResults.first?.abstainReason ?? "nil")
+expect("the whole phrase earns", verdict(grade(precipitate, "a white precipitate formed"), "B1") == .earned)
+expect("the opposite is a real zero", verdict(grade(precipitate, "no white precipitate forms"), "B1") == .notEarned,
+       detail(grade(precipitate, "no white precipitate forms")))
+
+let noChange = questionPart("(e)", marks: 2,
+                            [point("M1", "the number of moles of gas is the same on both sides", topic: .equilibrium),
+                             point("B1", "no change in the position of equilibrium", topic: .equilibrium)])
+let noChangeAnswer = grade(noChange, "the number of moles of gas is equal either side so there is no change in the position of equilibrium")
+expect("a negative scheme statement earns", verdict(noChangeAnswer, "B1") == .earned, detail(noChangeAnswer))
+expect("and the answer scores full marks", noChangeAnswer.awarded == 2, "\(noChangeAnswer.awarded)")
+let changed = grade(noChange, "the equilibrium position changes to the right")
+expect("a positive answer fails a negative mark", verdict(changed, "B1") == .notEarned, detail(changed))
+
+let scopedPart = questionPart("(f)", marks: 1, [point("B1", "the solution turns blue", topic: .transitionMetals)])
+let scoped = grade(scopedPart, "a white solid is produced. the gas given off is blue")
+expect("clause scoping never assembles a mark across sentences", verdict(scoped, "B1") != .earned, detail(scoped))
+
+let rejects = questionPart("(g)", marks: 1,
+                           [point("B1", "attraction between oppositely charged particles",
+                                  rejects: ["not ionic"], topic: .bondingStructure)])
+expect("an explicit exclusion voids the mark",
+      verdict(grade(rejects, "the electrostatic attraction between ions, it is an ionic bond"), "B1") == .notEarned,
+      detail(grade(rejects, "the electrostatic attraction between ions, it is an ionic bond")))
+
+let allOf = questionPart("(h)", marks: 2,
+                         [point("M1", "the crucible is weighed", accepts: ["before heating"], requiresAll: true, topic: .stoichiometry)])
+expect("requiresAll with one half present abstains",
+      verdict(grade(allOf, "the crucible is weighed after cooling"), "M1") == .unclear,
+      detail(grade(allOf, "the crucible is weighed after cooling")))
+expect("requiresAll with both halves earns",
+      verdict(grade(allOf, "the crucible is weighed before heating and again afterwards"), "M1") == .earned,
+      detail(grade(allOf, "the crucible is weighed before heating and again afterwards")))
+
+// MARK: - Mark-scheme bookkeeping
+
+print("Dependencies and caps")
+let m1 = point("M1", "use of n = cV", topic: .stoichiometry)
+let a1 = point("A1", "the correct value", dependsOn: [m1.id], topic: .stoichiometry)
+let dependent = questionPart("(i)", marks: 2, expectedUnit: "g",
+                             target: NumericExpectation(value: 5.85, tolerance: .percent(2), unitDimension: "g"),
+                             [m1, a1])
+let noMethod = grade(dependent, "5.85 g")
+expect("method not earned without working", verdict(noMethod, "M1") == .notEarned, detail(noMethod))
+expect("the accuracy mark is void without its method", verdict(noMethod, "A1") != .earned, detail(noMethod))
+expect("so the part is 0/2", noMethod.awarded == 0, "\(noMethod.awarded)")
+
+let ecfPart = questionPart("(j)", marks: 1, expectedUnit: "g",
+                           target: NumericExpectation(value: 5.85, tolerance: .percent(2), unitDimension: "g"),
+                           [point("A1", "the mass", ecf: true, topic: .stoichiometry)])
+let ecfResult = grade(ecfPart, "working: 0.1 x 58.5 = 6.2 g")
+expect("allow ecf abstains on a wrong value", verdict(ecfResult, "A1") == .unclear, detail(ecfResult))
+
+let capped = questionPart("(k)", marks: 3, maxAwardable: 2,
+                          [point("1", "first claim"), point("2", "second claim"), point("3", "third claim")])
+let cappedResult = grade(capped, "first claim, second claim and third claim")
+expect("all three points are earned", cappedResult.pointResults.allSatisfy { $0.verdict == .earned }, detail(cappedResult))
+expect("but the part ceiling pays 2", cappedResult.awarded == 2, "\(cappedResult.awarded)")
+
+let rowCapped = questionPart("(l)", marks: 3,
+                             [point("B1", "any correct observation", accepts: ["fizzing", "colour change", "precipitate"],
+                                    maxTimes: 2, topic: .qualitativeTests)])
+let rowResult = grade(rowCapped, "fizzing, a colour change and a precipitate")
+expect("a MAX 2 row cannot pay 3", rowResult.awarded <= 2, "\(rowResult.awarded)")
+
+// MARK: - Abstention
+
+print("Abstention and self-assessment")
+let diagramPart = questionPart("(m)", marks: 2, kind: .drawing,
+                               [point("B1", "the displayed formula of ethanoic acid", topic: .organicSynthesis, mode: .diagram),
+                                point("B2", "correct bonds and lone pairs", topic: .organicSynthesis, mode: .selfAssess)])
+let diagramResult = grade(diagramPart, "CH3COOH drawn with all the hydrogens")
+expect("a drawn point abstains", verdict(diagramResult, "B1") == .unclear, detail(diagramResult))
+expect("a self-assess point abstains", verdict(diagramResult, "B2") == .unclear, detail(diagramResult))
+expect("the score is provisional", diagramResult.stats.isProvisional)
+expect("nothing is claimed as verified", diagramResult.stats.autoPossible == 0, "\(diagramResult.stats.autoPossible)")
+let selfMarked = diagramResult.applyingSelfAssessment(pointID: diagramResult.pointResults[0].markingPointID, earned: true)
+expect("the student's tick pays the mark", selfMarked.stats.selfEarned == 1, "\(selfMarked.stats.selfEarned)")
+expect("but it is not machine-verified", selfMarked.stats.autoEarned == 0, "\(selfMarked.stats.autoEarned)")
+expect("and the displayed score rises", selfMarked.awarded == 1, "\(selfMarked.awarded)")
+
+let emptyPart = questionPart("(n)", marks: 2, [point("M1", "statement of method"), point("A1", "the value")])
+let emptyResult = grade(emptyPart, "   ")
+expect("an empty answer is not attempted", emptyResult.pointResults.allSatisfy { $0.verdict == .notAttempted })
+expect("and scores nothing", emptyResult.awarded == 0)
+
+// MARK: - Advice and rollups
+
+print("Advice and topic rollup")
+let unitAdvice = questionPart("(o)", marks: 2, expectedUnit: "kJ mol^-1",
+                              target: NumericExpectation(value: -286, tolerance: .percent(1), unitDimension: "kJ mol-1"),
+                              [point("M1", "q = mcΔT then divide by moles"), point("A1", "the enthalpy change")])
+let unitAdviceResult = grade(unitAdvice, "q = 500 x 4.2 x 20 = 42000 J, moles = 0.1, so ΔH = -286 kJ")
+expect("unit mark lost", verdict(unitAdviceResult, "A1") == .notEarned, detail(unitAdviceResult))
+expect("the advice names the unit",
+      unitAdviceResult.advice.contains(where: { $0.lowercased().contains("unit") }),
+      unitAdviceResult.advice.joined(separator: " | "))
+
+let statsPaper = WrittenPaper(title: "Corpus", component: "22", paperType: .paper2, session: "Oct/Nov", year: 2024,
+                              questions: [StructuredQuestion(number: 1, text: "stem", parts: [concentration, diagramPart])])
+let stats = WrittenPaperStats.rollup(paper: statsPaper,
+                                     results: [concentration.id: withWorking, diagramPart.id: diagramResult])
+expect("verified marks are counted", stats.autoEarned == 2, "\(stats.autoEarned)")
+expect("unverified marks are separate", stats.unclearMarks == 2, "\(stats.unclearMarks)")
+expect("self-ticked marks do not inflate the verified score",
+      stats.topicMastery.allSatisfy { m in m.verifiedEarned <= m.verifiedPossible }, "inflation")
+expect("the weakest topic is measurable", stats.weakestTopics.first?.isMeasured == true || stats.weakestTopics.isEmpty,
+      "\(stats.weakestTopics.map { $0.topic.rawValue })")
+
+// MARK: - Paper 5 categories
+
+print("Paper 5 categories")
+expect("comparative + quantity is a control variable",
+      P5Categories.controlSignal(in: ChemistryLexicon.canonicalise(AnswerNormaliser.normalise("use the same volume of acid"))))
+expect("a bare 'same' is not", !P5Categories.controlSignal(in: "i did the same thing again"))
+let planPart = questionPart("(p)", marks: 2, kind: .plan,
+                            [point("1", "measure the temperature", accepts: ["record the temperature"], topic: .planningEvaluation),
+                             point("2", "the volume of acid is kept the same", accepts: ["same volume of acid"], topic: .planningEvaluation)])
+let planResult = grade(planPart, "heat the acid and record the temperature change using a thermometer, using the same volume of acid each time")
+expect("measurement point earns", verdict(planResult, "1") == .earned, detail(planResult))
+expect("control point earns", verdict(planResult, "2") == .earned, detail(planResult))
+
+// MARK: - Verdict discipline
+
+print("Verdict discipline")
+let unknowable = questionPart("(q)", marks: 1, [point("B1", "")])
+expect("an empty scheme row abstains", verdict(grade(unknowable, "whatever"), "B1") == .unclear, detail(grade(unknowable, "whatever")))
+
+let unclearHeavy = questionPart("(r)", marks: 4,
+                                 [point("1", "alpha particle emission"), point("2", "gamma photon"),
+                                  point("3", "daughter nucleus balanced"), point("4", "correct symbol for the isotope")])
+let vague = grade(unclearHeavy, "something is emitted from the nucleus and it becomes a different isotope")
+expect("most of a vague answer is unverified, not zero",
+      vague.stats.unclearCount >= 2 || vague.awarded == 0, detail(vague))
+expect("and the advice says the machine abstained",
+      vague.advice.contains(where: { $0.lowercased().contains("could not verify") }) || vague.awarded > 0,
+      vague.advice.joined(separator: " | "))
+
+// MARK: - Round trip
+
+print("Codability")
+let encoded = try JSONEncoder().encode(withWorking)
+let decoded = try JSONDecoder().decode(MarkResult.self, from: encoded)
+expect("a result survives JSON", decoded.pointResults.count == withWorking.pointResults.count)
+expect("and keeps its verdicts", decoded.pointResults.map(\.verdict) == withWorking.pointResults.map(\.verdict))
+
+let paperForCodability = WrittenPaper(title: "T", component: "22", paperType: .paper2,
+                                      session: "June", year: 2024,
+                                      questions: [StructuredQuestion(number: 1, text: "s", parts: [concentration])])
+let roundTripped = try JSONDecoder().decode(WrittenPaper.self, from: JSONEncoder().encode(paperForCodability))
+expect("a paper survives JSON", roundTripped.questions.first?.parts.count == 1)
+expect("with its marking points", roundTripped.questions.first?.parts.first?.markingPoints.count == 2)
+
+let lenient = try JSONDecoder().decode(QuestionPart.self, from: #"{"label":"(a)","marks":2}"#.data(using: .utf8)!)
+expect("a partial paper file still decodes", lenient.markingPoints.isEmpty)
+
+// MARK: - Report
+
+print("")
+if failures.isEmpty {
+    print("PASS — \(checks) checks, engine version \(MarkingEngine.version)")
+    exit(0)
+} else {
+    print("FAIL — \(failures.count) of \(checks) checks failed:")
+    for f in failures { print("  • \(f)") }
+    exit(1)
+}

@@ -1,0 +1,80 @@
+{
+  "title": "9702/22 Oct-Nov 2023 (starter)",
+  "syllabus": "9702",
+  "component": "22",
+  "paperType": "2",
+  "session": "Oct/Nov",
+  "year": 2023,
+  "schemaVersion": 1,
+  "isBundled": true,
+  "questions": [
+    {
+      "number": 1,
+      "text": "Hydrogen and iodine react to form hydrogen iodide.",
+      "section": "structured",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Predict and explain the effect on the position of equilibrium of increasing the pressure.",
+          "marks": 2,
+          "answerKind": "text",
+          "reviseTopic": "equilibrium_kc_kp",
+          "markingPoints": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "statement": "the number of moles of gas is the same on both sides",
+              "accepts": ["equal moles of gas either side", "2 moles of gas on each side"],
+              "topic": "equilibrium_kc_kp",
+              "gradingMode": "automatic",
+              "msRowText": "M1 no change / equal moles of gas on both sides"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "statement": "no change in the position of equilibrium",
+              "dependsOn": [],
+              "topic": "equilibrium_kc_kp",
+              "gradingMode": "automatic",
+              "msRowText": "B1 no change in position (of equilibrium)"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "text": "Calculate the concentration of HI at equilibrium.",
+          "marks": 2,
+          "answerKind": "numeric",
+          "expectedUnit": "mol dm^-3",
+          "numericTarget": {
+            "value": 0.08,
+            "tolerance": { "percent": 2.5 },
+            "unitDimension": "mol dm-3",
+            "minSigFigs": 2
+          },
+          "reviseTopic": "equilibrium_kc_kp",
+          "markingPoints": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "statement": "use of moles divided by volume",
+              "accepts": ["divide the amount by the volume"],
+              "topic": "stoichiometry",
+              "gradingMode": "automatic",
+              "msRowText": "M1 correct use of concentration = amount/volume"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "statement": "the equilibrium concentration",
+              "dependsOn": ["00000000-0000-0000-0000-000000000000"],
+              "topic": "stoichiometry",
+              "gradingMode": "automatic",
+              "msRowText": "A1 0.08 mol dm-3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
