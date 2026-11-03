@@ -43,6 +43,7 @@ private struct AnswerText: UIViewRepresentable {
         view.textContainer.lineFragmentPadding = 0
         view.backgroundColor = .clear
         view.font = DeskFont.answer
+        view.adjustsFontForContentSizeCategory = true
         view.textColor = InkUI.graphite
         view.tintColor = InkUI.inkBlue
         view.allowsEditingTextAttributes = false

@@ -26,7 +26,10 @@ enum Hex {
     // Verdicts only
     static let awarded: Pair = (light: 0x2F6B4F, dark: 0x6FBB96)
     static let notAwarded: Pair = (light: 0xB3392F, dark: 0xE0776B)
-    static let unresolved: Pair = (light: 0x8A867C, dark: 0x7E7A70)
+
+    /// "Still the student's to decide" is grey, but it is grey with words next to
+    /// it at reading size, so it has to clear the same contrast bar as the ink.
+    static let unresolved: Pair = (light: 0x6E6A60, dark: 0xA8A296)
 
     /// The vertical rule a teacher draws down the margin of a marked script.
     static let marginRule: Pair = (light: 0xC9BFA8, dark: 0x4A473F)
