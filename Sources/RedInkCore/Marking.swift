@@ -244,10 +244,14 @@ public struct MarkResult: Identifiable, Codable, Sendable {
 
     /// The student's answer to a `?` row. Records the decision without pretending
     /// the machine verified it.
-    public func applyingSelfAssessment(pointID: UUID, earned: Bool) -> MarkResult {
+    ///
+    /// Keyed on the marking point's id, not the result row's: the row's own id is
+    /// minted fresh on every mark, so it is the point — the thing being decided —
+    /// that has a stable name.
+    public func applyingSelfAssessment(markingPointID: UUID, earned: Bool) -> MarkResult {
         var copy = self
         copy.pointResults = copy.pointResults.map { r in
-            guard r.markingPointID == pointID, r.verdict == .unclear else { return r }
+            guard r.markingPointID == markingPointID, r.verdict == .unclear else { return r }
             var m = r
             m.verdict = .selfAssessed
             m.awarded = earned ? r.marks : 0

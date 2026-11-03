@@ -1,6 +1,7 @@
 import SwiftUI
 import PencilKit
 import RedInkCore
+import RedInkDesk
 
 /// Where the Pencil goes. The canvas and the text field both want the pen, and
 /// which one wins is a device question, not a code question — so the student says.
@@ -278,13 +279,5 @@ private struct PreviousMark: View {
     private var headline: MPVerdict {
         if result.stats.isProvisional { return .unclear }
         return result.awarded == result.marksAvailable ? .earned : .notEarned
-    }
-}
-
-extension Date {
-    var shortStamp: String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "d MMM, HH:mm"
-        return formatter.string(from: self)
     }
 }

@@ -1,5 +1,6 @@
 import SwiftUI
 import RedInkCore
+import RedInkDesk
 
 struct TopicDashboardView: View {
     @Environment(Desk.self) private var desk

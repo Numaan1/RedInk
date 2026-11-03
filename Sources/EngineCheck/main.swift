@@ -265,7 +265,7 @@ expect("a drawn point abstains", verdict(diagramResult, "B1") == .unclear, detai
 expect("a self-assess point abstains", verdict(diagramResult, "B2") == .unclear, detail(diagramResult))
 expect("the score is provisional", diagramResult.stats.isProvisional)
 expect("nothing is claimed as verified", diagramResult.stats.autoPossible == 0, "\(diagramResult.stats.autoPossible)")
-let selfMarked = diagramResult.applyingSelfAssessment(pointID: diagramResult.pointResults[0].markingPointID, earned: true)
+let selfMarked = diagramResult.applyingSelfAssessment(markingPointID: diagramResult.pointResults[0].markingPointID, earned: true)
 expect("the student's tick pays the mark", selfMarked.stats.selfEarned == 1, "\(selfMarked.stats.selfEarned)")
 expect("but it is not machine-verified", selfMarked.stats.autoEarned == 0, "\(selfMarked.stats.autoEarned)")
 expect("and the displayed score rises", selfMarked.awarded == 1, "\(selfMarked.awarded)")
@@ -369,7 +369,7 @@ print("Demo paper")
 let demoURL = URL(fileURLWithPath: #filePath)
     .deletingLastPathComponent()
     .deletingLastPathComponent()
-    .appendingPathComponent("RedInk/Content/demo_paper.json")
+    .appendingPathComponent("RedInkDesk/Content/demo_paper.json")
 var demoPaper: WrittenPaper?
 do {
     let data = try Data(contentsOf: demoURL)

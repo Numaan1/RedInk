@@ -1,15 +1,9 @@
 import SwiftUI
 import RedInkCore
+import RedInkDesk
 
 struct MarkedArchiveView: View {
     @Environment(Desk.self) private var desk
-
-    private var entries: [(attempt: Attempt, paper: LoadedPaper)] {
-        desk.results.allAttempts().compactMap { attempt, paperID in
-            guard let loaded = desk.paper(paperID) else { return nil }
-            return (attempt, loaded)
-        }
-    }
 
     var body: some View {
         NavigationStack {
@@ -18,10 +12,10 @@ struct MarkedArchiveView: View {
                     EmptyDesk(text: "Nothing saved yet. Mark a whole paper and press Save this sitting — the page you wrote comes back here.")
                 } else {
                     List {
-                        ForEach(entries, id: \.attempt.id) { entry in
-                            NavigationLink(value: entry.attempt.id) {
-                                AttemptRow(attempt: entry.attempt, paper: entry.paper.paper,
-                                           image: desk.drawings.thumbnailImage(named: entry.attempt.thumbnail))
+                        ForEach(entries) { attempt in
+                            NavigationLink(value: attempt.id) {
+                                AttemptRow(attempt: attempt,
+                                           image: desk.drawings.thumbnailImage(named: attempt.thumbnail))
                             }
                             .listRowSeparator(.hidden)
                         }
@@ -29,8 +23,8 @@ struct MarkedArchiveView: View {
                     .listStyle(.plain)
                     .onPaper()
                     .navigationDestination(for: UUID.self) { id in
-                        if let entry = entries.first(where: { $0.attempt.id == id }) {
-                            AttemptDetailView(attempt: entry.attempt, loaded: entry.paper)
+                        if let attempt = entries.first(where: { $0.id == id }) {
+                            AttemptDetailView(attempt: attempt)
                         }
                     }
                 }
@@ -38,11 +32,14 @@ struct MarkedArchiveView: View {
             .navigationTitle("Marked")
         }
     }
+
+    /// Each sitting carries its own marks and its own paper's name, so a saved
+    /// attempt reads the same whether or not the file is still on the shelf.
+    private var entries: [Attempt] { desk.results.allAttempts() }
 }
 
 private struct AttemptRow: View {
     let attempt: Attempt
-    let paper: WrittenPaper
     let image: UIImage?
 
     var body: some View {
@@ -50,12 +47,12 @@ private struct AttemptRow: View {
             Thumbnail(image: image)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(paper.title)
+                Text(attempt.paperTitle)
                     .font(PaperType.stemSecondary)
                     .foregroundStyle(Ink.graphite)
                     .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
-                Text("\(paper.syllabus)/\(paper.component) · \(attempt.date.shortStamp)")
+                Text(attempt.revisionLabel)
                     .font(PaperType.marginal)
                     .tracking(PaperType.marginalTracking)
                     .foregroundStyle(Ink.pencil)
@@ -124,17 +121,16 @@ private struct DotPaperPlaceholder: View {
 
 private struct AttemptDetailView: View {
     let attempt: Attempt
-    let loaded: LoadedPaper
 
     var body: some View {
         List {
             Section {
-                Text(loaded.paper.title)
+                Text(attempt.paperTitle)
                     .font(PaperType.stemSecondary)
                     .foregroundStyle(Ink.graphite)
                     .listRowSeparator(.hidden)
             } footer: {
-                Text("\(attempt.marks)/\(attempt.available) awarded when this was saved · \(loaded.paper.syllabus)/\(loaded.paper.component)")
+                Text("\(attempt.marks)/\(attempt.available) awarded when this was saved · \(attempt.paperLabel)")
             }
 
             ForEach(attempt.results) { result in

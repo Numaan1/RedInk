@@ -1,5 +1,6 @@
 import SwiftUI
 import RedInkCore
+import RedInkDesk
 
 /// The paper as a marks table — the front page of a mark scheme, not a scoreboard.
 struct PaperResultsView: View {
@@ -14,14 +15,13 @@ struct PaperResultsView: View {
     private var stats: WrittenPaperStats { desk.stats(for: loaded) }
 
     private var footline: String {
-        let saved = progress.attempts.count
-        if saved == 0 {
+        let saved = desk.results.attempts(for: paper.id)
+        if saved.isEmpty {
             return progress.markedPartCount == 0
                 ? "Nothing marked yet"
                 : "\(progress.markedPartCount) of \(paper.allParts.count) parts marked, not saved"
         }
-        let when = progress.attempts.last.map { $0.date.shortStamp } ?? ""
-        return "\(saved) sitting\(saved == 1 ? "" : "s") saved · latest \(when)"
+        return "\(saved.count) sitting\(saved.count == 1 ? "" : "s") saved · latest \(saved.first.map { $0.date.shortStamp } ?? "")"
     }
 
     var body: some View {
@@ -222,7 +222,6 @@ struct PaperResultsView: View {
             .map(\.id)
             .first { desk.drawings.hasInk(for: $0) }
         let thumb = inked.flatMap { desk.drawings.thumbnail(for: $0, name: "\(UUID().uuidString).png") }
-        desk.results.sealAttempt(in: paper.id, available: paper.totalMarks, thumbnail: thumb)
-        justSealed = true
+        justSealed = desk.results.sealAttempt(for: paper, thumbnail: thumb)
     }
 }

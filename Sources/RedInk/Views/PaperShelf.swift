@@ -1,11 +1,13 @@
 import SwiftUI
 import UniformTypeIdentifiers
 import RedInkCore
+import RedInkDesk
 
 struct PaperShelf: View {
     @Environment(Desk.self) private var desk
     @State private var showImporter = false
     @State private var importMessage: String?
+    @State private var pendingDelete: LoadedPaper?
 
     var body: some View {
         NavigationStack {
@@ -24,7 +26,7 @@ struct PaperShelf: View {
                         Button("Re-mark") { desk.reMark(loaded) }
                             .tint(Ink.inkBlue)
                         if !loaded.paper.isBundled {
-                            Button("Delete", role: .destructive) { desk.papers.delete(loaded) }
+                            Button("Delete", role: .destructive) { pendingDelete = loaded }
                         }
                     }
                 }
@@ -70,6 +72,20 @@ struct PaperShelf: View {
                 Text(importMessage ?? "")
             }
             .refreshable { desk.reload() }
+            .confirmationDialog("Delete this paper from the shelf?",
+                                isPresented: Binding(
+                                    get: { pendingDelete != nil },
+                                    set: { if !$0 { pendingDelete = nil } }
+                                ),
+                                titleVisibility: .visible) {
+                Button("Delete \(pendingDelete?.paper.title ?? "")", role: .destructive) {
+                    if let pendingDelete { desk.papers.delete(pendingDelete) }
+                    pendingDelete = nil
+                }
+                Button("Keep it", role: .cancel) { pendingDelete = nil }
+            } message: {
+                Text("The marks you saved for it stay on the desk.")
+            }
         }
     }
 }

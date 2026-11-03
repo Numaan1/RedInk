@@ -1,37 +1,40 @@
 import Foundation
+import Observation
 import RedInkCore
 
 /// A paper as the desk holds it: the marked content plus where it came from.
-struct LoadedPaper: Identifiable, Hashable {
-    let paper: WrittenPaper
-    let url: URL
-    var issues: [PaperIssue]
+package struct LoadedPaper: Identifiable, Hashable {
+    package let paper: WrittenPaper
+    package let url: URL
+    package var issues: [PaperIssue]
 
-    var id: UUID { paper.id }
+    package var id: UUID { paper.id }
 
-    var isTrustworthy: Bool { !PaperValidator.hasErrors(issues) }
-    var errors: [PaperIssue] { issues.filter { $0.severity == .error } }
-    var warnings: [PaperIssue] { issues.filter { $0.severity == .warning } }
+    package var isTrustworthy: Bool { !PaperValidator.hasErrors(issues) }
+    package var errors: [PaperIssue] { issues.filter { $0.severity == .error } }
+    package var warnings: [PaperIssue] { issues.filter { $0.severity == .warning } }
 }
 
 /// Papers the app refused to read, kept so the user can fix the file instead of
 /// losing it.
-struct QuarantinedPaper: Identifiable, Hashable {
-    var id: String { name }
-    let name: String
-    let url: URL
-    let reason: String
+package struct QuarantinedPaper: Identifiable, Hashable {
+    package var id: String { name }
+    package let name: String
+    package let url: URL
+    package let reason: String
 }
 
 @Observable
-final class PaperStore {
-    private(set) var papers: [LoadedPaper] = []
-    private(set) var quarantined: [QuarantinedPaper] = []
-    private(set) var lastRefreshError: String?
+package final class PaperStore {
+    package private(set) var papers: [LoadedPaper] = []
+    package private(set) var quarantined: [QuarantinedPaper] = []
+    package private(set) var lastRefreshError: String?
 
     private let decoder = JSONDecoder()
 
-    func refresh() {
+    package init() {}
+
+    package func refresh() {
         DeskPaths.ensureFolders()
         seedBundledPaperIfNeeded()
 
@@ -65,12 +68,16 @@ final class PaperStore {
         try? data.write(to: target, options: .atomic)
     }
 
-    func importPaper(from source: URL) -> String? {
+    package func importPaper(from source: URL) -> String? {
         DeskPaths.ensureFolders()
+        #if canImport(Darwin)
+        // Files the student picks in the importer arrive permission-gated; on the
+        // host runner there is no gate, so the call is only made where it exists.
         guard source.startAccessingSecurityScopedResource() else {
             return "That file is outside the app's reach. Copy it into Files first."
         }
         defer { source.stopAccessingSecurityScopedResource() }
+        #endif
 
         let data: Data
         do {
@@ -100,10 +107,12 @@ final class PaperStore {
         if PaperValidator.hasErrors(issues) {
             return "Added \(paper.title) with \(issues.filter { $0.severity == .error }.count) problem(s) — read them before you trust the marks."
         }
-        return nil
+        return "Added \(paper.title) — \(paper.questions.count) questions, \(paper.totalMarks) marks."
     }
 
-    func delete(_ paper: LoadedPaper) {
+    /// Removes the file from the shelf. What was marked stays on the desk: a saved
+    /// sitting is the student's work, not a copy of the paper.
+    package func delete(_ paper: LoadedPaper) {
         try? FileManager.default.removeItem(at: paper.url)
         refresh()
     }

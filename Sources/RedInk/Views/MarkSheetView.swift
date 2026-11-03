@@ -1,5 +1,6 @@
 import SwiftUI
 import RedInkCore
+import RedInkDesk
 
 /// The reward screen. One row per marking point, in the scheme's own words, with
 /// the mark written in the margin the way a teacher writes it.
@@ -109,7 +110,7 @@ struct MarkSheetView: View {
     }
 
     private func assess(_ point: MarkingPointResult, earned: Bool) {
-        desk.selfAssess(pointID: point.id, earned: earned, in: result)
+        desk.selfAssess(markingPointID: point.markingPointID, earned: earned, in: result)
     }
 }
 

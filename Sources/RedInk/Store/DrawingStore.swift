@@ -1,5 +1,6 @@
 import Foundation
 import PencilKit
+import RedInkDesk
 
 /// One file per drawing. A long-form canvas is a megabyte of strokes, and
 /// re-encoding every stroke into one shared blob on each pen lift is how the

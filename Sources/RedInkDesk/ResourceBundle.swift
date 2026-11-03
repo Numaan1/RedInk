@@ -5,7 +5,7 @@ import Foundation
 /// Under xtool the resources live in `Bundle.module`; a plain Xcode app target keeps
 /// them in `Bundle.main`. This is the only place either is allowed to be named.
 #if SWIFT_PACKAGE
-public let resourceBundle: Bundle = .module
+package let resourceBundle: Bundle = .module
 #else
-public let resourceBundle: Bundle = .main
+package let resourceBundle: Bundle = .main
 #endif

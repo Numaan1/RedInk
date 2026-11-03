@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import RedInkCore
+import RedInkDesk
 
 /// The desk: the papers, the ink, and the marks given so far. One object owns the
 /// three stores so a view can never read one without the others.
@@ -39,8 +40,8 @@ final class Desk {
     /// Applied when the student ticks an `unclear` row themselves. The mark is
     /// theirs, but it is recorded as theirs, so a topic bar never claims the
     /// machine verified it.
-    func selfAssess(pointID: UUID, earned: Bool, in result: MarkResult) {
-        let updated = result.applyingSelfAssessment(pointID: pointID, earned: earned)
+    func selfAssess(markingPointID: UUID, earned: Bool, in result: MarkResult) {
+        let updated = result.applyingSelfAssessment(markingPointID: markingPointID, earned: earned)
         results.record(updated)
     }
 
