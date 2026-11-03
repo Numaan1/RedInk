@@ -24,17 +24,16 @@ public struct MarkingEngine {
                      source: MarkingSource = .practice,
                      now: Date = Date()) -> MarkResult {
         let trimmed = answer.trimmingCharacters(in: .whitespacesAndNewlines)
-
-        let results: [MarkingPointResult]
+        let context: Context
         if trimmed.isEmpty {
-            results = part.markingPoints.map { empty($0) }
+            context = Context(normalised: "", canonical: "", numbers: [])
         } else {
             let normalised = AnswerNormaliser.normalise(trimmed)
             let canonical = ChemistryLexicon.canonicalise(normalised)
             let numbers = UnitAlgebra.scanNumbers(in: normalised)
-            let context = Context(normalised: normalised, canonical: canonical, numbers: numbers)
-            results = decideAll(in: part, context: context)
+            context = Context(normalised: normalised, canonical: canonical, numbers: numbers)
         }
+        let results = decideAll(in: part, context: context, answered: !trimmed.isEmpty)
 
         var mark = MarkResult(paperID: paper.id,
                               questionNumber: question.number,
@@ -86,12 +85,22 @@ public struct MarkingEngine {
 
     // MARK: - Deciding the points
 
-    private func decideAll(in part: QuestionPart, context: Context) -> [MarkingPointResult] {
+    /// `answered: false` is not the same question as "did this wording appear".
+    /// A point the machine never reads — a drawing, a judgement call — cannot be
+    /// judged from an empty text box, because the student may have answered it in
+    /// ink that the engine cannot see. Those rows abstain and stay tickable;
+    /// worded points are a genuine "nothing was written for this part".
+    private func decideAll(in part: QuestionPart, context: Context, answered: Bool = true) -> [MarkingPointResult] {
         var decided: [UUID: MarkingPointResult] = [:]
         var ordered: [MarkingPointResult] = []
 
         for mp in part.markingPoints {
-            var result = decide(mp, part: part, context: context, decided: decided)
+            var result: MarkingPointResult
+            if !answered && mp.gradingMode == .automatic {
+                result = empty(mp)
+            } else {
+                result = decide(mp, part: part, context: context, decided: decided)
+            }
 
             // "A1 void unless M1 earned": enforced after the point has been judged
             // on its own wording, because the dependency is the scheme's claim.

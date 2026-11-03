@@ -270,6 +270,15 @@ expect("the student's tick pays the mark", selfMarked.stats.selfEarned == 1, "\(
 expect("but it is not machine-verified", selfMarked.stats.autoEarned == 0, "\(selfMarked.stats.autoEarned)")
 expect("and the displayed score rises", selfMarked.awarded == 1, "\(selfMarked.awarded)")
 
+// The student may have answered a drawn part in ink, which the engine cannot see, so
+// an empty text box must not turn into a claimed zero for those rows.
+let blankDrawing = grade(diagramPart, "")
+expect("a drawn part with no text still abstains", verdict(blankDrawing, "B1") == .unclear, detail(blankDrawing))
+expect("and stays tickable", blankDrawing.pointResults.allSatisfy { $0.verdict == .unclear }, detail(blankDrawing))
+let replayed = blankDrawing.applyingSelfAssessment(markingPointID: diagramPart.markingPoints[1].id, earned: true)
+expect("a tick can be re-made on a fresh mark of the same part", replayed.stats.selfEarned == 1,
+       "\(replayed.stats.selfEarned)")
+
 let emptyPart = questionPart("(n)", marks: 2, [point("M1", "statement of method"), point("A1", "the value")])
 let emptyResult = grade(emptyPart, "   ")
 expect("an empty answer is not attempted", emptyResult.pointResults.allSatisfy { $0.verdict == .notAttempted })
@@ -433,9 +442,12 @@ if let paper = demoPaper {
            "\(row(2, "(a)", 0)?.reason ?? "nil")")
     expect("an expression the words cannot settle is left to the student, not called a zero",
            row(1, "(a)", 0)?.verdict == .unclear, "\(row(1, "(a)", 0)?.verdict.rawValue ?? "nil")")
-    expect("a blank part is reported as not attempted",
-           demo(2, "(b)")?.pointResults.allSatisfy { $0.verdict == .notAttempted } == true,
+    expect("a blank drawn part is left for the student, not called a machine zero",
+           demo(2, "(b)")?.pointResults.allSatisfy { $0.verdict == .unclear } == true,
            "\(demo(2, "(b)")?.pointResults.map { $0.verdict.rawValue } ?? [])")
+    expect("and says so in words the student can act on",
+           demo(2, "(b)")?.pointResults.allSatisfy { ($0.abstainReason ?? "").contains("Drawn") } == true,
+           "\(demo(2, "(b)")?.pointResults.first?.abstainReason ?? "nil")")
     let allTexts = resultsByPart.values.flatMap { r in r.pointResults.flatMap { [$0.reason, $0.abstainReason] } }
         .compactMap { $0 }
     expect("no verdict line leaks the dimension algebra at the student",

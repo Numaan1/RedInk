@@ -63,19 +63,23 @@ guard let demo = shelf.papers.first else {
 }
 let paper = demo.paper
 
-func part(_ label: String) -> (StructuredQuestion, QuestionPart)? {
+/// Two parts can share a label across questions, so the finder takes a predicate and
+/// the call sites name what they actually want.
+func part(_ matches: (StructuredQuestion, QuestionPart) -> Bool) -> (StructuredQuestion, QuestionPart)? {
     for question in paper.questions {
-        for candidate in question.parts where candidate.label == label {
+        for candidate in question.parts where matches(question, candidate) {
             return (question, candidate)
         }
     }
     return nil
 }
 
+let calculation = part { _, p in p.label == "(b)" && p.answerKind != .drawing }
+let drawnFixture = part { _, p in p.answerKind == .drawing }
+
 // MARK: - A mark that comes back after the app is closed
 
 let results = ResultStore()
-let calculation = part("(b)")
 var firstMark: MarkResult?
 if let (question, target) = calculation {
     let answer = "50 = [HI]^2 / (0.20 x 0.10), [HI] = 1.0 mol dm-3"
@@ -154,7 +158,7 @@ if let (question, target) = calculation {
 
 // MARK: - The mark the student gives themselves
 
-if let (question, target) = part("(a)") {
+if let (question, target) = part({ _, p in p.label == "(a)" }) {
     let undecided = engine.mark(paper: paper, question: question, part: target,
                                 answer: "Kc = [HI]^2 / [H2][I2]")
     let firstUnclear = undecided.pointResults.first { $0.verdict == .unclear }
@@ -182,6 +186,31 @@ if let (question, target) = part("(a)") {
     }
 } else {
     expect("the demo paper has an expression to leave undecided", false, "no part (a)")
+}
+
+// The Paper 4/5 case: the answer is a drawing, so the text box is empty and every
+// row is the student's to decide. Their decision has to survive the app closing.
+if let (question, drawn) = drawnFixture {
+    let blankDrawn = engine.mark(paper: paper, question: question, part: drawn, answer: "")
+    expect("a blank drawn part is left for the student rather than called a zero",
+           blankDrawn.pointResults.allSatisfy { $0.verdict == .unclear },
+           "\(blankDrawn.pointResults.map { "\($0.code):\($0.verdict)" })")
+
+    results.record(blankDrawn)
+    let theirOwn = blankDrawn.applyingSelfAssessment(markingPointID: blankDrawn.pointResults[0].markingPointID,
+                                                    earned: true)
+    results.record(theirOwn)
+
+    let afterDrawing = ResultStore()
+    afterDrawing.load(paperID: paper.id)
+    let storedDrawn = afterDrawing.result(for: drawn.id, in: paper.id)
+    expect("the tick on the drawing is still there after reopening",
+           storedDrawn?.pointResults.first?.verdict == .selfAssessed,
+           "\(storedDrawn?.pointResults.map { "\($0.code):\($0.verdict)" } ?? [])")
+    expect("and the other row is still waiting for them",
+           storedDrawn?.stats.unclearCount == 1, "\(storedDrawn?.stats.unclearCount ?? -1) left")
+} else {
+    expect("the demo paper has a part answered in ink", false, "no drawing part")
 }
 
 // MARK: - Papers the app will not pretend to understand

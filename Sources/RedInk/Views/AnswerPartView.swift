@@ -50,10 +50,14 @@ struct AnswerPartView: View {
 
     /// The first stroke on a fresh page cannot re-enter this body on its own, so the
     /// canvas reports it. Everything else is read from the store.
-    private var isAnswered: Bool {
-        answer.trimmingCharacters(in: .whitespaces).isEmpty == false
-            || inkedThisSession
-            || desk.drawings.hasInk(for: partID)
+    private var hasInk: Bool { inkedThisSession || desk.drawings.hasInk(for: partID) }
+    private var hasText: Bool { !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+
+    /// A drawn part is answered in ink, so ink is enough to mark it. Everywhere else
+    /// the ink is working, and marking an empty answer only teaches the student that
+    /// the app is unfair.
+    private func canMark(_ context: PartContext) -> Bool {
+        context.part.answerKind == .drawing ? (hasInk || hasText) : hasText
     }
 
     @ViewBuilder
@@ -64,17 +68,17 @@ struct AnswerPartView: View {
             VStack(alignment: .leading, spacing: Spacing.l) {
                 QuestionCard(part: context.part, question: context.question)
 
-                capture
+                capture(context.part)
 
                 if let marked {
                     PreviousMark(result: marked) { sheet = marked }
                 }
 
                 Button(action: { submit(context) }) {
-                    Text(marked == nil ? "Mark this answer" : "Mark it again")
+                    Text(marked == nil ? markLabel(context.part) : "Mark it again")
                 }
                 .buttonStyle(InkButtonStyle(emphasis: marked == nil ? .primary : .quiet))
-                .disabled(!isAnswered)
+                .disabled(!canMark(context))
 
                 footer(context.part)
             }
@@ -83,8 +87,11 @@ struct AnswerPartView: View {
         }
         .background(Ink.paper)
         .readWidth { width in isWide = width >= 760 }
-        .onAppear {
+        .onAppear { answer = desk.results.draft(for: partID, in: paperID) }
+        .onDisappear(perform: saveDraft)
+        .onChange(of: partID) { _, _ in
             answer = desk.results.draft(for: partID, in: paperID)
+            inkedThisSession = false
         }
         .sheet(item: $sheet) { result in
             MarkSheetView(openedResult: result, part: context.part)
@@ -93,25 +100,30 @@ struct AnswerPartView: View {
         }
     }
 
+    private func markLabel(_ part: QuestionPart) -> String {
+        part.answerKind == .drawing ? "Mark my drawing" : "Mark this answer"
+    }
+
     @ViewBuilder
-    private var capture: some View {
+    private func capture(_ part: QuestionPart) -> some View {
         if isWide {
             HStack(alignment: .top, spacing: Spacing.l) {
-                answerSurface.frame(maxWidth: .infinity)
-                inkSurface.frame(maxWidth: .infinity)
+                answerSurface(part).frame(maxWidth: .infinity)
+                inkSurface(part).frame(maxWidth: .infinity)
             }
         } else {
             VStack(spacing: Spacing.l) {
-                answerSurface
-                inkSurface
+                answerSurface(part)
+                inkSurface(part)
             }
         }
     }
 
-    private var answerSurface: some View {
-        VStack(alignment: .leading, spacing: Spacing.s) {
+    private func answerSurface(_ part: QuestionPart) -> some View {
+        let drawn = part.answerKind == .drawing
+        return VStack(alignment: .leading, spacing: Spacing.s) {
             HStack {
-                MarginalLabel(text: "Your answer")
+                MarginalLabel(text: drawn ? "Notes" : "Your answer")
                 Spacer()
                 Picker("Pencil", selection: $mode) {
                     ForEach(CaptureMode.allCases) { Text($0.rawValue).tag($0) }
@@ -122,9 +134,9 @@ struct AnswerPartView: View {
             }
 
             ScribbleField(text: $answer,
-                          prompt: "Write or dictate with the Pencil",
+                          prompt: drawn ? "Anything to add beside the drawing" : "Write or dictate with the Pencil",
                           onCommit: { desk.results.setDraft(answer, for: partID, in: paperID) })
-                .frame(minHeight: 92)
+                .frame(minHeight: drawn ? 60 : 92)
                 .padding(.vertical, 8)
                 .padding(.horizontal, 10)
                 .background(Ink.paperRaised)
@@ -134,9 +146,6 @@ struct AnswerPartView: View {
                         .strokeBorder(Ink.inkBlue.opacity(mode == .answer ? 0.55 : 0.18), lineWidth: 1)
                 )
                 .disabled(mode == .working)
-                .onChange(of: answer) { _, new in
-                    desk.results.setDraft(new, for: partID, in: paperID)
-                }
 
             if mode == .answer {
                 Caption("The canvas is asleep — the Pencil writes here.")
@@ -144,34 +153,41 @@ struct AnswerPartView: View {
         }
     }
 
-    private var inkSurface: some View {
-        VStack(alignment: .leading, spacing: Spacing.s) {
-            MarginalLabel(text: "Working")
+    private func inkSurface(_ part: QuestionPart) -> some View {
+        let drawn = part.answerKind == .drawing
+        return VStack(alignment: .leading, spacing: Spacing.s) {
+            MarginalLabel(text: drawn ? "Your drawing" : "Working")
 
             AnswerCanvasView(partID: partID, initialDrawing: desk.drawings.drawing(for: partID)) { newDrawing in
                 desk.drawings.save(newDrawing, for: partID)
                 inkedThisSession = !newDrawing.strokes.isEmpty
             }
-            .frame(height: 300)
+            .frame(height: drawn ? 380 : 300)
             .opacity(mode == .answer ? 0.45 : 1)
             .allowsHitTesting(mode != .answer)
 
-            Caption("Working is saved with your answer. The marker does not read it.")
+            Caption(drawn
+                    ? "Nothing here can be read by machine. Marking this part shows the scheme's rows and you tick the ones you earned."
+                    : "Working is saved with your answer. The marker does not read it.")
         }
     }
 
     private func submit(_ context: PartContext) {
+        saveDraft()
         sheet = desk.mark(paper: context.paper, question: context.question,
                           part: context.part, answer: answer)
+    }
+
+    /// The draft is written when the page is left, not on every keystroke: keeping it
+    /// current means one whole-file rewrite per character otherwise.
+    private func saveDraft() {
+        desk.results.setDraft(answer, for: partID, in: paperID)
     }
 
     @ViewBuilder
     private func footer(_ part: QuestionPart) -> some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
             Rule()
-            if part.answerKind == .drawing {
-                Caption("Drawn answers cannot be marked by machine. The scheme's own row is shown with your marks, and you decide each one.")
-            }
             HStack(spacing: 6) {
                 MarginalLabel(text: part.topic.title)
                 Spacer()

@@ -86,12 +86,20 @@ final class Desk {
         return out
     }
 
+    /// Re-runs the engine over the stored drafts — after an engine change, or when
+    /// the student wants the machine's opinion again on the whole paper. Marks the
+    /// student gave themselves are replayed, because a re-mark is a second opinion
+    /// from the machine, not a erasure of their own.
     func reMark(_ paper: LoadedPaper) {
         let progress = results.progress(paper.id)
         for (partID, result) in progress.results {
             guard let entry = paper.paper.allParts.first(where: { $0.part.id == partID }) else { continue }
-            let fresh = engine.mark(paper: paper.paper, question: entry.question, part: entry.part,
+            var fresh = engine.mark(paper: paper.paper, question: entry.question, part: entry.part,
                                     answer: result.answerText)
+            for row in result.pointResults where row.verdict == .selfAssessed {
+                fresh = fresh.applyingSelfAssessment(markingPointID: row.markingPointID,
+                                                     earned: row.awarded > 0)
+            }
             results.record(fresh)
         }
     }
