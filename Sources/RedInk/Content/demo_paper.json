@@ -1,76 +1,228 @@
 {
-  "title": "9702/22 Oct-Nov 2023 (starter)",
-  "syllabus": "9702",
+  "title": "Demo paper — equilibrium and halogenoalkanes",
+  "syllabus": "9701",
   "component": "22",
   "paperType": "2",
   "session": "Oct/Nov",
   "year": 2023,
   "schemaVersion": 1,
   "isBundled": true,
+  "qpFileName": null,
+  "msFileName": null,
   "questions": [
     {
+      "id": "11111111-1111-1111-1111-111111111111",
       "number": 1,
-      "text": "Hydrogen and iodine react to form hydrogen iodide.",
+      "text": "Hydrogen reacts with iodine vapour: H2(g) + I2(g) ⇌ 2HI(g), ΔH = −10 kJ mol⁻¹",
       "section": "structured",
+      "pageNumber": 5,
       "parts": [
         {
+          "id": "22222222-2222-2222-2222-222222222201",
           "label": "(a)",
-          "text": "Predict and explain the effect on the position of equilibrium of increasing the pressure.",
+          "text": "Write the expression for the equilibrium constant, Kc, for this reaction.",
+          "marks": 2,
+          "answerKind": "formula",
+          "reviseTopic": "equilibrium_kc_kp",
+          "markingPoints": [
+            {
+              "id": "33333333-3333-3333-3333-333333333301",
+              "code": "M1",
+              "marks": 1,
+              "statement": "products over reactants",
+              "accepts": ["[HI] squared divided by [H2] and [I2]", "concentration of HI on top"],
+              "ignores": ["units"],
+              "topic": "equilibrium_kc_kp",
+              "gradingMode": "automatic",
+              "notes": "Square brackets or the words 'concentration of' are both acceptable.",
+              "msRowText": "M1 [HI]² / [H2][I2] — products over reactants"
+            },
+            {
+              "id": "33333333-3333-3333-3333-333333333302",
+              "code": "A1",
+              "marks": 1,
+              "statement": "HI is squared and hydrogen and iodine are to the power one",
+              "dependsOn": ["33333333-3333-3333-3333-333333333301"],
+              "topic": "equilibrium_kc_kp",
+              "gradingMode": "automatic",
+              "msRowText": "A1 correct expression, no square-root error"
+            }
+          ]
+        },
+        {
+          "id": "22222222-2222-2222-2222-222222222202",
+          "label": "(b)",
+          "text": "At equilibrium [H2] = 0.20 mol dm⁻³ and [I2] = 0.10 mol dm⁻³. The value of Kc is 50. Calculate the equilibrium concentration of HI.",
+          "marks": 3,
+          "answerKind": "numeric",
+          "expectedUnit": "mol dm^-3",
+          "reviseTopic": "equilibrium_kc_kp",
+          "numericTarget": {
+            "value": 1.0,
+            "tolerance": { "percent": 2.5 },
+            "unitDimension": "mol dm-3",
+            "minSigFigs": 2
+          },
+          "markingPoints": [
+            {
+              "id": "33333333-3333-3333-3333-333333333311",
+              "code": "M1",
+              "marks": 1,
+              "statement": "substitution into the Kc expression",
+              "topic": "equilibrium_kc_kp",
+              "gradingMode": "automatic",
+              "msRowText": "M1 50 = [HI]² / (0.20 × 0.10)"
+            },
+            {
+              "id": "33333333-3333-3333-3333-333333333312",
+              "code": "M2",
+              "marks": 1,
+              "statement": "the square root is taken",
+              "accepts": ["HI squared equals 1", "multiply 50 by 0.02"],
+              "topic": "equilibrium_kc_kp",
+              "gradingMode": "automatic",
+              "msRowText": "M2 [HI]² = 1.0, so [HI] = 1.0"
+            },
+            {
+              "id": "33333333-3333-3333-3333-333333333313",
+              "code": "A1",
+              "marks": 1,
+              "statement": "the equilibrium concentration of HI",
+              "dependsOn": ["33333333-3333-3333-3333-333333333311"],
+              "topic": "stoichiometry",
+              "gradingMode": "automatic",
+              "msRowText": "A1 1.0 mol dm⁻³"
+            }
+          ]
+        },
+        {
+          "id": "22222222-2222-2222-2222-222222222203",
+          "label": "(c)",
+          "text": "State and explain the effect of increasing the total pressure on the yield of hydrogen iodide.",
           "marks": 2,
           "answerKind": "text",
           "reviseTopic": "equilibrium_kc_kp",
           "markingPoints": [
             {
+              "id": "33333333-3333-3333-3333-333333333321",
               "code": "M1",
               "marks": 1,
               "statement": "the number of moles of gas is the same on both sides",
               "accepts": ["equal moles of gas either side", "2 moles of gas on each side"],
               "topic": "equilibrium_kc_kp",
               "gradingMode": "automatic",
-              "msRowText": "M1 no change / equal moles of gas on both sides"
+              "msRowText": "M1 same number of moles of gas on each side"
             },
             {
+              "id": "33333333-3333-3333-3333-333333333322",
               "code": "B1",
               "marks": 1,
-              "statement": "no change in the position of equilibrium",
-              "dependsOn": [],
+              "statement": "no change",
+              "accepts": ["no change in the yield of HI", "the position of equilibrium does not move"],
               "topic": "equilibrium_kc_kp",
               "gradingMode": "automatic",
-              "msRowText": "B1 no change in position (of equilibrium)"
+              "notes": "The row asks for an absence, so the bare 'no change' is the credit — the question already names the yield of HI.",
+              "msRowText": "B1 no change (in the yield / position of equilibrium)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-1111-1111-111111111122",
+      "number": 2,
+      "text": "Bromoethane can be converted into ethanol.",
+      "section": "structured",
+      "pageNumber": 8,
+      "parts": [
+        {
+          "id": "22222222-2222-2222-2222-222222222211",
+          "label": "(a)",
+          "text": "State the reagents and conditions required for this conversion.",
+          "marks": 2,
+          "answerKind": "text",
+          "reviseTopic": "organic_synthesis_routes",
+          "markingPoints": [
+            {
+              "id": "33333333-3333-3333-3333-333333333331",
+              "code": "B1",
+              "marks": 1,
+              "statement": "aqueous sodium hydroxide",
+              "accepts": ["aqueous potassium hydroxide", "NaOH(aq)", "KOH(aq)"],
+              "rejects": ["alcoholic sodium hydroxide", "ethanolic", "ethanol", "in ethanol"],
+              "topic": "halogenoalkanes_substitution_elimination",
+              "gradingMode": "automatic",
+              "msRowText": "B1 aqueous NaOH OR KOH (alkaline aqueous)"
+            },
+            {
+              "id": "33333333-3333-3333-3333-333333333332",
+              "code": "B1",
+              "marks": 1,
+              "statement": "heat under reflux",
+              "accepts": ["reflux", "heat with the condenser", "warm gently"],
+              "ignores": ["the exact temperature"],
+              "topic": "halogenoalkanes_substitution_elimination",
+              "gradingMode": "automatic",
+              "msRowText": "B1 heat under reflux"
             }
           ]
         },
         {
+          "id": "22222222-2222-2222-2222-222222222212",
           "label": "(b)",
-          "text": "Calculate the concentration of HI at equilibrium.",
+          "text": "Draw the mechanism for this reaction, showing curly arrows, dipoles and the organic product.",
           "marks": 2,
-          "answerKind": "numeric",
-          "expectedUnit": "mol dm^-3",
-          "numericTarget": {
-            "value": 0.08,
-            "tolerance": { "percent": 2.5 },
-            "unitDimension": "mol dm-3",
-            "minSigFigs": 2
-          },
-          "reviseTopic": "equilibrium_kc_kp",
+          "answerKind": "drawing",
+          "reviseTopic": "halogenoalkanes_substitution_elimination",
           "markingPoints": [
             {
+              "id": "33333333-3333-3333-3333-333333333341",
               "code": "M1",
               "marks": 1,
-              "statement": "use of moles divided by volume",
-              "accepts": ["divide the amount by the volume"],
-              "topic": "stoichiometry",
-              "gradingMode": "automatic",
-              "msRowText": "M1 correct use of concentration = amount/volume"
+              "statement": "curly arrow from a lone pair on the OH⁻ ion to the carbon bearing the bromine",
+              "topic": "halogenoalkanes_substitution_elimination",
+              "gradingMode": "diagram",
+              "msRowText": "M1 arrow from lone pair on O of OH⁻ to Cδ+"
             },
             {
-              "code": "A1",
+              "id": "33333333-3333-3333-3333-333333333342",
+              "code": "B1",
               "marks": 1,
-              "statement": "the equilibrium concentration",
-              "dependsOn": ["00000000-0000-0000-0000-000000000000"],
-              "topic": "stoichiometry",
+              "statement": "curly arrow from the C–Br bond to the bromine, forming a bromide ion",
+              "topic": "halogenoalkanes_substitution_elimination",
+              "gradingMode": "diagram",
+              "msRowText": "B1 arrow from C–Br bond to Br; Br⁻ shown with charges"
+            }
+          ]
+        },
+        {
+          "id": "22222222-2222-2222-2222-222222222213",
+          "label": "(c)",
+          "text": "The crude ethanol contains water. Describe how you would obtain a pure, dry sample.",
+          "marks": 2,
+          "answerKind": "text",
+          "reviseTopic": "preparation_purification",
+          "markingPoints": [
+            {
+              "id": "33333333-3333-3333-3333-333333333351",
+              "code": "B1",
+              "marks": 1,
+              "statement": "add an anhydrous drying agent",
+              "accepts": ["anhydrous calcium chloride", "anhydrous magnesium sulfate", "anhydrous sodium sulfate"],
+              "ignores": ["which drying agent"],
+              "topic": "preparation_purification",
               "gradingMode": "automatic",
-              "msRowText": "A1 0.08 mol dm-3"
+              "msRowText": "B1 anhydrous CaCl2 / MgSO4 / Na2SO4"
+            },
+            {
+              "id": "33333333-3333-3333-3333-333333333352",
+              "code": "B1",
+              "marks": 1,
+              "statement": "distil the ethanol and collect the fraction at its boiling point",
+              "accepts": ["fractional distillation", "redistil", "distill off"],
+              "topic": "preparation_purification",
+              "gradingMode": "automatic",
+              "msRowText": "B1 distill / fractional distillation (at 78 °C)"
             }
           ]
         }

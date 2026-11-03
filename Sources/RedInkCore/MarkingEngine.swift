@@ -299,7 +299,7 @@ public struct MarkingEngine {
 
         guard let found = candidate.unit else {
             if expectsNoUnit { return .earned(evidence: candidate.literal) }
-            return .notEarned(reason: "No unit given — the scheme wants \(UnitAlgebra.describe(raw: expected)).",
+            return .notEarned(reason: "No unit given — the scheme wants \(expected ?? "a unit").",
                               evidence: candidate.literal)
         }
 
@@ -310,8 +310,8 @@ public struct MarkingEngine {
             if abs(factor - 1) < 1e-9 { return .earned(evidence: candidate.literal) }
             return .notEarned(reason: "Same quantity, wrong size of unit — off by a factor of \(trimmed(factor)).",
                               evidence: "\(candidate.literal) \(found)")
-        case .different(let wanted, let got):
-            return .notEarned(reason: "Unit was \(got), the scheme wants \(wanted).",
+        case .different:
+            return .notEarned(reason: "Wrong unit — “\(found)” isn’t \(expected.map { "“\($0)”" } ?? "the unit the scheme asks for").",
                               evidence: "\(candidate.literal) \(found)")
         case .indeterminate:
             return .unclear("The unit you wrote (“\(found)” isn't one the machine recognises, so it can't judge it. Check it against the row below.")
@@ -323,7 +323,7 @@ public struct MarkingEngine {
         if let unit = part.expectedUnit, UnitAlgebra.parse(unit) != nil { return unit }
         let dim = target.unitDimension
         if dim.isEmpty || dim == "none" { return nil }
-        return UnitAlgebra.parse(dim) != nil ? dim : dim
+        return dim
     }
 
     private func valueMatches(_ value: Double, target: NumericExpectation) -> Bool {

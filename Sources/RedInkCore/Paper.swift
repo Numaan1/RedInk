@@ -32,6 +32,49 @@ public struct NumericExpectation: Codable, Hashable, Sendable {
         case percent(Double)
         case absolute(Double)
         case significantFigures(Int)
+
+        /// Authored mark schemes write `"tolerance": { "percent": 2.5 }`. The
+        /// representation Swift would synthesise for this enum buries the number
+        /// under `"_0"`, which no one is going to type by hand and the extraction
+        /// CLI should never have to know about — so both forms are read, and the
+        /// readable one is written.
+        private enum Case: String, CodingKey, CaseIterable {
+            case percent, absolute, significantFigures
+        }
+
+        public init(from decoder: Decoder) throws {
+            let outer = try decoder.container(keyedBy: Case.self)
+            guard let kind = outer.allKeys.first else {
+                throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath,
+                                                         debugDescription: "tolerance has no case"))
+            }
+            func number() throws -> Double {
+                if let v = try? outer.decode(Double.self, forKey: kind) { return v }
+                if let boxed = try? outer.decode([String: Double].self, forKey: kind), let v = boxed.values.first { return v }
+                throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath,
+                                                         debugDescription: "tolerance wants a number"))
+            }
+            func wholeNumber() throws -> Int {
+                if let v = try? outer.decode(Int.self, forKey: kind) { return v }
+                if let boxed = try? outer.decode([String: Int].self, forKey: kind), let v = boxed.values.first { return v }
+                throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath,
+                                                         debugDescription: "significantFigures wants a whole number"))
+            }
+            switch kind {
+            case .percent: self = .percent(try number())
+            case .absolute: self = .absolute(try number())
+            case .significantFigures: self = .significantFigures(try wholeNumber())
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var c = encoder.container(keyedBy: Case.self)
+            switch self {
+            case .percent(let v): try c.encode(v, forKey: .percent)
+            case .absolute(let v): try c.encode(v, forKey: .absolute)
+            case .significantFigures(let n): try c.encode(n, forKey: .significantFigures)
+            }
+        }
     }
 
     public var value: Double

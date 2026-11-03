@@ -59,7 +59,11 @@ public enum PhraseMatcher {
 
     /// Clause delimiters. Semicolons and commas are how a mark scheme separates
     /// its own points, so they separate the student's too.
-    private static let clauseSeparators = [",", ";", ".", " but ", " so ", " then ", " and also "]
+    /// "there is no change because the moles are equal on both sides" is one
+    /// sentence with two assertions of opposite polarity.
+    private static let clauseSeparators = [",", ";", ".", " but ", " so ", " then ", " and also ",
+                                           " because ", " since ", " therefore ", " due to ",
+                                           " hence ", " which means ", " as a result "]
 
     public static func clauses(of canonicalisedText: String) -> [String] {
         var parts = [canonicalisedText]

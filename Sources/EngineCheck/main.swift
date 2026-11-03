@@ -55,6 +55,14 @@ func questionPart(_ label: String,
 
 let engine = MarkingEngine()
 
+private extension Array {
+    /// The demo corpus reads marking points by position; an authored row that is
+    /// not there must show up as a failed check, not a crash.
+    subscript(safe index: Int) -> Element? {
+        indices.contains(index) ? self[index] : nil
+    }
+}
+
 func grade(_ part: QuestionPart, _ answer: String) -> MarkResult {
     let question = StructuredQuestion(number: 1, text: "stem", parts: [part])
     let paper = WrittenPaper(title: "Corpus", component: "22", paperType: .paper2,
@@ -62,8 +70,13 @@ func grade(_ part: QuestionPart, _ answer: String) -> MarkResult {
     return engine.mark(paper: paper, question: question, part: part, answer: answer)
 }
 
-func verdict(_ result: MarkResult, _ code: String) -> MPVerdict? {
-    result.pointResults.first(where: { $0.code == code })?.verdict
+/// A one-part paper, for cases that only care about what the validator says.
+func wrap(_ part: QuestionPart) -> WrittenPaper {
+    WrittenPaper(title: "Corpus", component: "22", paperType: .paper2, session: "Oct/Nov", year: 2024,
+                 questions: [StructuredQuestion(number: 1, text: "stem", parts: [part])])
+}
+
+func verdict(_ result: MarkResult, _ code: String) -> MPVerdict? {    result.pointResults.first(where: { $0.code == code })?.verdict
 }
 
 func detail(_ result: MarkResult) -> String {
@@ -331,6 +344,146 @@ expect("with its marking points", roundTripped.questions.first?.parts.first?.mar
 
 let lenient = try JSONDecoder().decode(QuestionPart.self, from: #"{"label":"(a)","marks":2}"#.data(using: .utf8)!)
 expect("a partial paper file still decodes", lenient.markingPoints.isEmpty)
+
+// The extraction CLI and hand-authored JSON spell a tolerance the way a person
+// would; an older file may carry what Swift's synthesiser would have produced.
+let authoredTolerance = #"{"value":2.0,"tolerance":{"percent":2.5}}"#.data(using: .utf8)!
+let synthesisedTolerance = #"{"value":2.0,"tolerance":{"percent":{"_0":2.5}}}"#.data(using: .utf8)!
+let sigFigTolerance = #"{"value":2.0,"tolerance":{"significantFigures":3}}"#.data(using: .utf8)!
+let t1 = try JSONDecoder().decode(NumericExpectation.self, from: authoredTolerance)
+let t2 = try JSONDecoder().decode(NumericExpectation.self, from: synthesisedTolerance)
+let t3 = try JSONDecoder().decode(NumericExpectation.self, from: sigFigTolerance)
+expect("a readable tolerance in a mark scheme file decodes",
+       t1.tolerance == .percent(2.5), "\(t1.tolerance)")
+expect("the synthesised spelling still decodes old files",
+       t2.tolerance == .percent(2.5), "\(t2.tolerance)")
+expect("significant figures survive", t3.tolerance == .significantFigures(3), "\(t3.tolerance)")
+let reEncoded = try JSONEncoder().encode(t2)
+expect("writing a paper back out keeps the readable form",
+       String(data: reEncoded, encoding: .utf8)!.contains("\"percent\":2.5"),
+       String(data: reEncoded, encoding: .utf8) ?? "?")
+
+// MARK: - The bundled demo paper
+
+print("Demo paper")
+let demoURL = URL(fileURLWithPath: #filePath)
+    .deletingLastPathComponent()
+    .deletingLastPathComponent()
+    .appendingPathComponent("RedInk/Content/demo_paper.json")
+var demoPaper: WrittenPaper?
+do {
+    let data = try Data(contentsOf: demoURL)
+    demoPaper = try JSONDecoder().decode(WrittenPaper.self, from: data)
+} catch {
+    failures.append("demo paper decodes — \(error)")
+    print("  FAIL demo paper decodes: \(error)")
+}
+
+if let paper = demoPaper {
+    let issues = PaperValidator.validate(paper)
+    let errors = issues.filter { $0.severity == .error }
+    expect("no validator errors", errors.isEmpty, PaperValidator.report(errors))
+    expect("every part's points sum to the printed marks",
+           paper.allParts.allSatisfy { $0.part.markingPoints.reduce(0) { $0 + $1.marks } == $0.part.marks })
+    expect("the paper is the size the plan asked for", paper.allParts.count == 6 && paper.totalMarks == 13,
+           "\(paper.allParts.count) parts, \(paper.totalMarks) marks")
+    expect("the drawn part abstains by construction",
+           paper.allParts.contains { $0.part.answerKind == .drawing && $0.part.markingPoints.allSatisfy { $0.gradingMode == .diagram } })
+    expect("topics are tagged", paper.allParts.allSatisfy { $0.part.topic != .unknown })
+
+    // A realistic mid-revision script: right ideas, missing units, one blank part.
+    let answers: [String: String] = [
+        "1(a)": "Kc = [HI]2 / [H2][I2]",
+        "1(b)": "50 = x² / (0.2 x 0.1) so x² = 1 so x = 1",
+        "1(c)": "there is no change because the same number of moles of gas on both sides",
+        "2(a)": "NaOH in ethanol and heat",
+        "2(b)": "",
+        "2(c)": "add anhydrous calcium chloride then distil",
+    ]
+    var scriptEarned = 0
+    var scriptUnresolved = 0
+    var resultsByPart: [UUID: MarkResult] = [:]
+    for entry in paper.allParts {
+        let answer = answers[entry.part.label] ?? answers["\(entry.question.number)\(entry.part.label)"] ?? ""
+        let r = engine.mark(paper: paper, question: entry.question, part: entry.part, answer: answer)
+        resultsByPart[entry.part.id] = r
+        scriptEarned += r.awarded
+        scriptUnresolved += r.stats.unclearCount
+    }
+    let demoStats = WrittenPaperStats.rollup(paper: paper, results: resultsByPart)
+
+    func demo(_ number: Int, _ label: String) -> MarkResult? {
+        resultsByPart.values.first { $0.questionNumber == number && $0.partLabel == label }
+    }
+    func row(_ number: Int, _ label: String, _ index: Int) -> MarkingPointResult? {
+        demo(number, label)?.pointResults[safe: index]
+    }
+
+    expect("the paper marks a whole script without crashing", scriptEarned > 0, "\(scriptEarned)")
+    expect("the calculation with no unit is not paid in full",
+           demo(1, "(b)")?.awarded == 2, "\(demo(1, "(b)")?.awarded ?? -1)")
+    expect("an explanation clause is not poisoned by the negation before it",
+           demo(1, "(c)")?.awarded == 2, "\(demo(1, "(c)")?.awarded ?? -1) \(detail(demo(1, "(c)") ?? resultsByPart.values.first!))")
+    expect("a bare 'no change' earns a row that asks for an absence",
+           row(1, "(c)", 1)?.verdict == .earned, "\(row(1, "(c)", 1)?.verdict.rawValue ?? "nil")")
+    expect("the wrong solvent is refused, not left blank",
+           demo(2, "(a)")?.awarded == 0, "\(demo(2, "(a)")?.awarded ?? -1)")
+    expect("and the refusal says the scheme excludes it",
+           row(2, "(a)", 0)?.reason?.lowercased().contains("exclud") == true,
+           "\(row(2, "(a)", 0)?.reason ?? "nil")")
+    expect("an expression the words cannot settle is left to the student, not called a zero",
+           row(1, "(a)", 0)?.verdict == .unclear, "\(row(1, "(a)", 0)?.verdict.rawValue ?? "nil")")
+    expect("a blank part is reported as not attempted",
+           demo(2, "(b)")?.pointResults.allSatisfy { $0.verdict == .notAttempted } == true,
+           "\(demo(2, "(b)")?.pointResults.map { $0.verdict.rawValue } ?? [])")
+    let allTexts = resultsByPart.values.flatMap { r in r.pointResults.flatMap { [$0.reason, $0.abstainReason] } }
+        .compactMap { $0 }
+    expect("no verdict line leaks the dimension algebra at the student",
+           !allTexts.contains { $0.contains("length^") || $0.contains("·") || $0.contains("amount") },
+           allTexts.first { $0.contains("length^") || $0.contains("·") || $0.contains("amount") } ?? "")
+
+    expect("an abstention is reported rather than invented", demoStats.unclearMarks > 0 || scriptUnresolved > 0,
+           "unclear \(demoStats.unclearMarks)")
+    expect("the missed-points digest exists for the revision plan", !demoStats.missedPoints.isEmpty,
+           "\(demoStats.missedPoints.count) missed")
+    expect("a topic the student never attempted is not called weak",
+           demoStats.weakestTopics.contains(where: { $0.isMeasured }) || demoStats.topicMastery.isEmpty,
+           "\(demoStats.weakestTopics.map { $0.topic.rawValue })")
+
+
+    print("")
+    print("  demo script: \(scriptEarned)/\(paper.totalMarks) awarded, \(scriptUnresolved) row(s) left for the student")
+    for r in resultsByPart.values.sorted(by: { ($0.questionNumber, $0.partLabel) < ($1.questionNumber, $1.partLabel) }) {
+        print("   Q\(r.questionNumber)\(r.partLabel): \(r.awarded)/\(r.marksAvailable)")
+        for p in r.pointResults {
+            let why = p.reason ?? p.abstainReason ?? ""
+            let quote = p.evidence.map { "  «\($0)»" } ?? ""
+            print("      \(p.code) \(p.verdict.rawValue)\(quote)\(why.isEmpty ? "" : "  — \(why)")")
+        }
+    }
+}
+
+// A dropped mark-scheme row must not be allowed through.
+let brokenPart = questionPart("(x)", marks: 3, [point("M1", "first row"), point("A1", "second row")])
+let brokenPaper = WrittenPaper(title: "Broken", component: "22", paperType: .paper2, session: "June", year: 2024,
+                               questions: [StructuredQuestion(number: 1, text: "s", parts: [brokenPart])])
+let brokenIssues = PaperValidator.validate(brokenPaper)
+expect("a part whose rows sum to 2 but prints [3] is an error",
+      brokenIssues.contains { $0.severity == .error && $0.message.contains("prints [3]") },
+      PaperValidator.report(brokenIssues))
+
+let untagged = questionPart("(y)", marks: 1, [point("B1", "a white precipitate forms", topic: .unknown)])
+let untaggedIssues = PaperValidator.validate(wrap(untagged))
+expect("an untagged point is warned about", untaggedIssues.contains { $0.severity == .warning && $0.message.contains("untagged") },
+      PaperValidator.report(untaggedIssues))
+
+let summedWrong = questionPart("(z)", marks: 1,
+                               [point("B1", "a white precipitate forms", topic: .stoichiometry),
+                                point("B2", "the solution turns blue", topic: .stoichiometry)])
+let summedIssues = PaperValidator.validate(wrap(summedWrong))
+expect("two 1-mark rows under a printed [1] is an error",
+       summedIssues.contains { $0.severity == .error && $0.message.contains("prints [1]") },
+       PaperValidator.report(summedIssues))
 
 // MARK: - Report
 
