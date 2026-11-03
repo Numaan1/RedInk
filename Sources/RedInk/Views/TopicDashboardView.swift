@@ -4,6 +4,7 @@ import RedInkDesk
 
 struct TopicDashboardView: View {
     @Environment(Desk.self) private var desk
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var open: Topic?
 
     private var mastery: [TopicMastery] { desk.topicRollup() }
@@ -20,7 +21,7 @@ struct TopicDashboardView: View {
                                 TopicRow(entry: entry,
                                          missed: desk.missedPoints(for: entry.topic),
                                          isOpen: open == entry.topic) {
-                                    withAnimation(.spring(duration: 0.3, bounce: 0.08)) {
+                                    withAnimation(reduceMotion ? nil : .spring(duration: 0.3, bounce: 0.08)) {
                                         open = open == entry.topic ? nil : entry.topic
                                     }
                                 }
@@ -79,7 +80,7 @@ private struct TopicRow: View {
                         Spacer()
                         Image(systemName: isOpen ? "chevron.up" : "chevron.down")
                             .font(.system(size: 10, weight: .semibold))
-                            .foregroundStyle(Ink.hairline)
+                            .foregroundStyle(Ink.pencil)
                     }
                 }
             }

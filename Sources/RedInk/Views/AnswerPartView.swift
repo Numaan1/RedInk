@@ -29,6 +29,7 @@ struct AnswerPartView: View {
     @State private var mode: CaptureMode = .both
     @State private var sheet: MarkResult?
     @State private var isWide = false
+    @Environment(\.scenePhase) private var scenePhase
 
     private var context: PartContext? {
         guard let loaded = desk.paper(paperID),
@@ -46,6 +47,12 @@ struct AnswerPartView: View {
         }
         .navigationTitle(context.map { "Q\($0.question.number)\($0.part.label)" } ?? "")
         .navigationBarTitleDisplayMode(.inline)
+        // Strokes save on every pen lift, so a crash costs one line of ink. The text
+        // answer used to cost everything typed since the page was left — backgrounding
+        // is the last moment before iOS takes the app away.
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { saveDraft() }
+        }
     }
 
     /// The first stroke on a fresh page cannot re-enter this body on its own, so the

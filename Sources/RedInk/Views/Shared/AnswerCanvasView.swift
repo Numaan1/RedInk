@@ -29,11 +29,21 @@ struct AnswerCanvasView: View {
             case .eraser: return "eraser.fill"
             }
         }
+
+        var spokenName: String { rawValue.capitalized }
     }
 
     enum InkChoice: String, CaseIterable, Identifiable {
         case graphite, blue, red
         var id: String { rawValue }
+
+        var spokenName: String {
+            switch self {
+            case .graphite: return "Graphite ink"
+            case .blue: return "Blue ink"
+            case .red: return "Red ink"
+            }
+        }
 
         /// PencilKit bakes the colour into every stroke, so this cannot hand over a
         /// dynamic colour and hope: the appearance is resolved out loud, and the
@@ -104,45 +114,56 @@ struct AnswerCanvasView: View {
         canUndo = canvasView.undoManager?.canUndo ?? false
     }
 
+    /// The bar is built from three groups with a flexible slider, because eleven
+    /// items at `Spacing.m` want ~405pt and the phone gives ~362: it has to be able to
+    /// shrink instead of truncating the pen choice away. Tap areas are wider than the
+    /// glyphs they hold — a Pencil app should not need an aiming exercise.
     private var toolbar: some View {
-        HStack(spacing: Spacing.m) {
-            ForEach(CanvasTool.allCases) { choice in
-                Button {
-                    tool = choice
-                } label: {
-                    Image(systemName: choice.symbol)
-                        .font(.system(size: 15, weight: .medium))
-                        .foregroundStyle(tool == choice ? Ink.inkBlue : Ink.pencil)
-                        .frame(width: 30, height: 26)
-                        .background(tool == choice ? Ink.inkBlue.opacity(0.10) : .clear)
-                        .clipShape(RoundedRectangle(cornerRadius: 4))
+        HStack(spacing: 6) {
+            HStack(spacing: 2) {
+                ForEach(CanvasTool.allCases) { choice in
+                    Button {
+                        tool = choice
+                    } label: {
+                        Image(systemName: choice.symbol)
+                            .font(.system(size: 15, weight: .medium))
+                            .foregroundStyle(tool == choice ? Ink.inkBlue : Ink.pencil)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .background(tool == choice ? Ink.inkBlue.opacity(0.10) : .clear)
+                            .clipShape(RoundedRectangle(cornerRadius: 4))
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(choice.spokenName)
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel(choice.rawValue)
             }
+            .frame(width: 100, height: 32)
 
-            Rule(inset: 0).frame(width: 24, height: 20)
-
-            ForEach(InkChoice.allCases) { choice in
-                Button {
-                    ink = choice
-                    if tool == .eraser { tool = .pen }
-                } label: {
-                    Circle()
-                        .fill(choice.swatch)
-                        .frame(width: 15, height: 15)
-                        .overlay(Circle().strokeBorder(Ink.graphite.opacity(ink == choice ? 0.8 : 0), lineWidth: 1.5))
+            HStack(spacing: 2) {
+                ForEach(InkChoice.allCases) { choice in
+                    Button {
+                        ink = choice
+                        if tool == .eraser { tool = .pen }
+                    } label: {
+                        Circle()
+                            .fill(choice.swatch)
+                            .frame(width: 15, height: 15)
+                            .overlay(Circle().strokeBorder(Ink.graphite.opacity(ink == choice ? 0.8 : 0), lineWidth: 1.5))
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(choice.spokenName)
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel(choice.rawValue)
             }
+            .frame(width: 72, height: 32)
 
             Slider(value: $width, in: 1.5...7, step: 0.5)
-                .frame(width: 74)
+                .frame(minWidth: 28, maxWidth: 70)
                 .tint(Ink.pencil)
                 .accessibilityLabel("Pen width")
 
-            Spacer(minLength: 0)
+            Spacer(minLength: 4)
 
             Button {
                 canvasView.undoManager?.undo()
@@ -151,10 +172,12 @@ struct AnswerCanvasView: View {
                 Image(systemName: "arrow.uturn.backward")
                     .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(canUndo ? Ink.graphite : Ink.hairline)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .disabled(!canUndo)
-            .accessibilityLabel("Undo")
+            .accessibilityLabel("Undo the last stroke")
 
             Menu {
                 Toggle("Apple Pencil only", isOn: $pencilOnly)
@@ -166,10 +189,16 @@ struct AnswerCanvasView: View {
                 Image(systemName: "ellipsis")
                     .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(Ink.pencil)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .contentShape(Rectangle())
             }
+            .menuIndicator(.hidden)
+            .accessibilityLabel("More canvas options")
         }
+        .fixedSize(horizontal: false, vertical: true)
         .padding(.horizontal, Spacing.s)
-        .padding(.top, 6)
+        .padding(.top, 4)
+        .frame(height: 36)
     }
 }
 

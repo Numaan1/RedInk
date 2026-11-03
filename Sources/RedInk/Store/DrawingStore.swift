@@ -42,9 +42,18 @@ final class DrawingStore {
         try? FileManager.default.removeItem(at: url(partID))
     }
 
+    /// A page can be asked about far more often than it is opened — the index does it
+    /// for every row — so this only looks at the file. Decoding a megabyte of strokes
+    /// to answer "is there anything here" is how a list starts to stutter.
     func hasInk(for partID: UUID) -> Bool {
-        drawing(for: partID).strokes.isEmpty == false
+        if let cached = cache[partID] { return !cached.strokes.isEmpty }
+        let size = (try? FileManager.default.attributesOfItem(atPath: url(partID).path))?[.size] as? Int
+        return (size ?? 0) > Self.emptyPagePayload
     }
+
+    /// An empty drawing is not an absent file: it still writes its header. Anything
+    /// longer than that header has a stroke in it.
+    private static let emptyPagePayload = PKDrawing().dataRepresentation().count
 
     /// Small enough to keep, characteristic enough to recognise your own page in
     /// an archive list.

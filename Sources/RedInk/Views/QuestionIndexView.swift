@@ -137,7 +137,7 @@ private struct PartRow: View {
             } else {
                 Text("\(part.marks)")
                     .font(PaperType.figures)
-                    .foregroundStyle(drafted ? Ink.pencil : Ink.hairline)
+                    .foregroundStyle(drafted ? Ink.pencil : Ink.unresolved)
             }
         }
         .padding(.vertical, 6)

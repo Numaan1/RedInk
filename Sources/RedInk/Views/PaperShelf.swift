@@ -39,6 +39,10 @@ struct PaperShelf: View {
             .navigationDestination(for: UUID.self) { id in
                 if let loaded = desk.paper(id) {
                     QuestionIndexView(loaded: loaded)
+                } else {
+                    // Reachable if the file goes away while the stack still points at
+                    // it; a blank page with a back button reads as a crash.
+                    EmptyDesk(text: "That paper is no longer on the shelf.")
                 }
             }
             .toolbar {
@@ -48,6 +52,7 @@ struct PaperShelf: View {
                     } label: {
                         Image(systemName: "square.and.arrow.down")
                     }
+                    .accessibilityLabel("Import a paper")
                 }
             }
             .fileImporter(isPresented: $showImporter,

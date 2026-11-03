@@ -36,10 +36,12 @@ struct MarkSheetView: View {
         .background(Ink.paper)
         .onAppear {
             withAnimation(reduceMotion ? nil : .easeOut(duration: 0.32)) { revealed = true }
-            if result.awarded == result.marksAvailable, result.marksAvailable > 0 {
-                celebrate = true
-            } else if result.awarded == 0, stats.unclearCount == 0 {
-                shortfall = true
+            if result.marksAvailable > 0 {
+                if result.awarded == result.marksAvailable {
+                    celebrate = true
+                } else if result.awarded == 0, stats.unclearCount == 0 {
+                    shortfall = true
+                }
             }
         }
         .sensoryFeedback(.success, trigger: celebrate)
@@ -59,7 +61,7 @@ struct MarkSheetView: View {
             VStack(alignment: .trailing, spacing: 4) {
                 if stats.isProvisional {
                     Chip(text: "\(stats.unclearCount) to decide", tone: .unresolved)
-                } else if result.awarded == result.marksAvailable {
+                } else if result.marksAvailable > 0, result.awarded == result.marksAvailable {
                     Chip(text: "Full marks", tone: .awarded)
                 }
                 Text("\(stats.autoEarned) verified")
@@ -83,7 +85,7 @@ struct MarkSheetView: View {
                                     reduceMotion: reduceMotion,
                                     isOpen: openRow == point.id,
                                     toggle: {
-                                        withAnimation(.spring(duration: 0.28, bounce: 0.12)) {
+                                        withAnimation(reduceMotion ? nil : .spring(duration: 0.28, bounce: 0.12)) {
                                             openRow = openRow == point.id ? nil : point.id
                                         }
                                     },
@@ -173,8 +175,7 @@ private struct MarkingPointRow: View {
                 .frame(width: Spacing.verdictColumn, alignment: .trailing)
             }
             .padding(.vertical, 11)
-            // The teacher's column rule, at the left edge of the mark column. On the
-            // row rather than the column, so it survives a three-line statement.
+            // The teacher's column rule: on the row, so it survives a three-line statement.
             .overlay(alignment: .trailing) {
                 MarginRule().padding(.trailing, Spacing.verdictColumn)
             }
@@ -186,6 +187,12 @@ private struct MarkingPointRow: View {
                     .opacity(revealed ? 1 : 0)
             }
             .padding(.leading, 2)
+            // The row opens on tap, which a VoiceOver swipe never produces. The
+            // summary reads as one line and carries the same action; the tick buttons
+            // below stay separate elements, because combining them would hide them.
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction { toggle() }
 
             if isOpen {
                 SchemeRow(point: point)
@@ -348,6 +355,10 @@ private struct TickButton: ButtonStyle {
             .background(color.opacity(on ? 0.14 : 0.05))
             .clipShape(RoundedRectangle(cornerRadius: 4))
             .overlay(RoundedRectangle(cornerRadius: 4).strokeBorder(color.opacity(on ? 0.5 : 0.2), lineWidth: 0.5))
+            // Two 30pt pills are the only way to settle an unclear mark, so the touch
+            // area is grown around the pill rather than making the sheet taller.
+            .frame(minWidth: 60, minHeight: 44)
+            .contentShape(Rectangle())
             .opacity(configuration.isPressed ? 0.6 : 1)
     }
 

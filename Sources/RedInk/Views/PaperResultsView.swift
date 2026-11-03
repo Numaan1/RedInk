@@ -132,7 +132,7 @@ struct PaperResultsView: View {
         }
 
         private var colour: Color {
-            guard let result else { return Ink.hairline }
+            guard let result else { return Ink.unresolved }
             return VerdictStyle.tallyColor(earned: result.awarded, available: result.marksAvailable,
                                            provisional: result.stats.isProvisional)
         }
@@ -205,7 +205,7 @@ struct PaperResultsView: View {
                         Spacer()
                         Image(systemName: "chevron.right")
                             .font(.system(size: 11, weight: .medium))
-                            .foregroundStyle(Ink.hairline)
+                            .foregroundStyle(Ink.pencil)
                     }
                     .padding(.vertical, 5)
                 }
