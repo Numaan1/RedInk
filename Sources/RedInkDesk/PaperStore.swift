@@ -58,13 +58,15 @@ package final class PaperStore {
         lastRefreshError = rejected.isEmpty ? nil : "\(rejected.count) file(s) could not be read"
     }
 
-    /// A fresh install must never open onto an empty shelf.
+    /// A fresh install must never open onto an empty shelf — and a demo paper that
+    /// ships corrected must not stay pinned to the copy the first launch wrote,
+    /// because a bundled file is the one the student is not offered a way to delete.
     private func seedBundledPaperIfNeeded() {
         let target = DeskPaths.file("demo_paper.json", in: DeskPaths.papers)
-        guard !FileManager.default.fileExists(atPath: target.path) else { return }
         guard let source = resourceBundle.url(forResource: "demo_paper", withExtension: "json",
                                               subdirectory: nil) ?? resourceBundle.url(forResource: "demo_paper", withExtension: "json"),
               let data = try? Data(contentsOf: source) else { return }
+        if let installed = try? Data(contentsOf: target), installed == data { return }
         try? data.write(to: target, options: .atomic)
     }
 

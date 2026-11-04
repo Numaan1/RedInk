@@ -144,14 +144,19 @@ struct AnswerPartView: View {
                 MarginalLabel(text: stripName(context.part, surface))
                 Spacer(minLength: Spacing.s)
 
-                Button(action: { submit(context) }) {
-                    Text(marked == nil ? "Mark" : "Again")
-                        .opacity(canMark(context) ? 1 : 0.4)
+                // Rough work is not an answer, so the page that holds it does not
+                // offer to mark one. A drawn part is the exception: there the ink is
+                // what gets marked.
+                if surface == .answer || drawn {
+                    Button(action: { submit(context) }) {
+                        Text(marked == nil ? "Mark" : "Again")
+                            .opacity(canMark(context) ? 1 : 0.4)
+                    }
+                    .buttonStyle(StripButton(tone: Ink.inkBlue))
+                    .disabled(!canMark(context))
+                    .accessibilityHint(canMark(context) ? "Marks this part against the scheme"
+                                                        : "Write something first")
                 }
-                .buttonStyle(StripButton(tone: Ink.inkBlue))
-                .disabled(!canMark(context))
-                .accessibilityHint(canMark(context) ? "Marks this part against the scheme"
-                                                    : "Write something first")
 
                 Button { focus = nil } label: {
                     Image(systemName: "arrow.down.right.and.arrow.up.left")

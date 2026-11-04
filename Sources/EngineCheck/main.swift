@@ -392,6 +392,11 @@ if let paper = demoPaper {
     let issues = PaperValidator.validate(paper)
     let errors = issues.filter { $0.severity == .error }
     expect("no validator errors", errors.isEmpty, PaperValidator.report(errors))
+    // The demo paper is what a new install opens onto, so an author warning on it is
+    // not a fixture detail — it is the first thing on the shelf.
+    let warnings = issues.filter { $0.severity == .warning }
+    expect("the demo paper ships with nothing left for the author to fix",
+           warnings.isEmpty, PaperValidator.report(warnings))
     expect("every part's points sum to the printed marks",
            paper.allParts.allSatisfy { $0.part.markingPoints.reduce(0) { $0 + $1.marks } == $0.part.marks })
     expect("the paper is the size the plan asked for", paper.allParts.count == 6 && paper.totalMarks == 13,

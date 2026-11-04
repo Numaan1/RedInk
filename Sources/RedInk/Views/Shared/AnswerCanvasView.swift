@@ -168,6 +168,15 @@ struct AnswerCanvasView: View {
                 .tint(Ink.pencil)
                 .accessibilityLabel("Pen width")
 
+            // The nib, drawn at the width it will actually put down. A slider with no
+            // feedback is a guess; this is the one place the bar can show its own
+            // result.
+            Circle()
+                .fill(ink.swatch)
+                .frame(width: CGFloat(width) + 1, height: CGFloat(width) + 1)
+                .frame(width: 12, height: 12)
+                .accessibilityHidden(true)
+
             Spacer(minLength: 4)
 
             Button {

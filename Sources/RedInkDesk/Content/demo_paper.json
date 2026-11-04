@@ -156,14 +156,14 @@
             },
             {
               "id": "33333333-3333-3333-3333-333333333332",
-              "code": "B1",
+              "code": "B2",
               "marks": 1,
               "statement": "heat under reflux",
               "accepts": ["reflux", "heat with the condenser", "warm gently"],
               "ignores": ["the exact temperature"],
               "topic": "halogenoalkanes_substitution_elimination",
               "gradingMode": "automatic",
-              "msRowText": "B1 heat under reflux"
+              "msRowText": "B2 heat under reflux"
             }
           ]
         },
@@ -216,13 +216,13 @@
             },
             {
               "id": "33333333-3333-3333-3333-333333333352",
-              "code": "B1",
+              "code": "B2",
               "marks": 1,
               "statement": "distil the ethanol and collect the fraction at its boiling point",
               "accepts": ["fractional distillation", "redistil", "distill off"],
               "topic": "preparation_purification",
               "gradingMode": "automatic",
-              "msRowText": "B1 distill / fractional distillation (at 78 °C)"
+              "msRowText": "B2 distill / fractional distillation (at 78 °C)"
             }
           ]
         }
