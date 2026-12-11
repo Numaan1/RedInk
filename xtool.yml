@@ -1,3 +1,4 @@
 version: 1
 bundleID: com.chemp1.redink
+product: RedInk
 skipLSP: true

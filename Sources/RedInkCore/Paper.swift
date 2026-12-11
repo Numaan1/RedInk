@@ -116,6 +116,36 @@ public struct NumericExpectation: Codable, Hashable, Sendable {
     }
 }
 
+/// The piece of the printed paper a part asks from.
+///
+/// The student reads the question as it was set — figure, table, graph and all —
+/// rather than as the words the importer recovered, because a Paper 4 question
+/// without its figure is not the question. The words are still parsed, for the
+/// marking engine and for topical search; the crop is what is shown.
+public struct QuestionCrop: Codable, Hashable, Sendable {
+    /// One-based page in the source PDF.
+    public var pageNumber: Int
+    /// `[x, y, width, height]` in PDF points, measured from the top-left of the
+    /// page, in the same space as the words the importer read. A part that runs
+    /// over a page break is simply two crops, shown one above the other.
+    public var rect: [Double]
+
+    public init(pageNumber: Int, rect: [Double]) {
+        self.pageNumber = pageNumber
+        self.rect = rect
+    }
+
+    public var x: Double { rect.count > 0 ? rect[0] : 0 }
+    public var y: Double { rect.count > 1 ? rect[1] : 0 }
+    public var width: Double { rect.count > 2 ? rect[2] : 0 }
+    public var height: Double { rect.count > 3 ? rect[3] : 0 }
+
+    /// A crop tall enough to be read, on a page that exists.
+    public var isUsable: Bool {
+        pageNumber > 0 && rect.count == 4 && width > 20 && height > 8 && x >= 0 && y >= 0
+    }
+}
+
 public struct QuestionPart: Identifiable, Codable, Hashable, Sendable {
     public let id: UUID
 
@@ -130,10 +160,8 @@ public struct QuestionPart: Identifiable, Codable, Hashable, Sendable {
     public var numericTarget: NumericExpectation?
     public var markingPoints: [MarkingPoint]
 
-    /// Where the part sits in the paper, for the page viewer and crop renderer.
-    public var pageNumber: Int?
-    public var cropRect: [Double]?
-    public var imageFileName: String?
+    /// Where the part is printed, for the question image.
+    public var crops: [QuestionCrop]
 
     /// Falls back to the first marking point's topic when unset.
     public var reviseTopic: Topic?
@@ -150,9 +178,7 @@ public struct QuestionPart: Identifiable, Codable, Hashable, Sendable {
         expectedUnit: String? = nil,
         numericTarget: NumericExpectation? = nil,
         markingPoints: [MarkingPoint],
-        pageNumber: Int? = nil,
-        cropRect: [Double]? = nil,
-        imageFileName: String? = nil,
+        crops: [QuestionCrop] = [],
         reviseTopic: Topic? = nil,
         maxAwardable: Int? = nil
     ) {
@@ -164,9 +190,7 @@ public struct QuestionPart: Identifiable, Codable, Hashable, Sendable {
         self.expectedUnit = expectedUnit
         self.numericTarget = numericTarget
         self.markingPoints = markingPoints
-        self.pageNumber = pageNumber
-        self.cropRect = cropRect
-        self.imageFileName = imageFileName
+        self.crops = crops
         self.reviseTopic = reviseTopic
         self.maxAwardable = maxAwardable
     }
@@ -181,9 +205,7 @@ public struct QuestionPart: Identifiable, Codable, Hashable, Sendable {
         expectedUnit = try c.decodeIfPresent(String.self, forKey: .expectedUnit)
         numericTarget = try c.decodeIfPresent(NumericExpectation.self, forKey: .numericTarget)
         markingPoints = try c.decodeIfPresent([MarkingPoint].self, forKey: .markingPoints) ?? []
-        pageNumber = try c.decodeIfPresent(Int.self, forKey: .pageNumber)
-        cropRect = try c.decodeIfPresent([Double].self, forKey: .cropRect)
-        imageFileName = try c.decodeIfPresent(String.self, forKey: .imageFileName)
+        crops = try c.decodeIfPresent([QuestionCrop].self, forKey: .crops) ?? []
         reviseTopic = try c.decodeIfPresent(Topic.self, forKey: .reviseTopic)
         maxAwardable = try c.decodeIfPresent(Int.self, forKey: .maxAwardable)
     }
@@ -201,8 +223,8 @@ public struct StructuredQuestion: Identifiable, Codable, Hashable, Sendable {
     /// Shared stem or preface above the parts.
     public var text: String
     public var parts: [QuestionPart]
-    public var pageNumber: Int?
-    public var cropRect: [Double]?
+    /// Where the question's shared stem is printed.
+    public var crops: [QuestionCrop]
     public var section: PaperSection?
 
     public init(
@@ -210,16 +232,14 @@ public struct StructuredQuestion: Identifiable, Codable, Hashable, Sendable {
         number: Int,
         text: String,
         parts: [QuestionPart],
-        pageNumber: Int? = nil,
-        cropRect: [Double]? = nil,
+        crops: [QuestionCrop] = [],
         section: PaperSection? = nil
     ) {
         self.id = id
         self.number = number
         self.text = text
         self.parts = parts
-        self.pageNumber = pageNumber
-        self.cropRect = cropRect
+        self.crops = crops
         self.section = section
     }
 
@@ -229,8 +249,7 @@ public struct StructuredQuestion: Identifiable, Codable, Hashable, Sendable {
         number = try c.decodeIfPresent(Int.self, forKey: .number) ?? 0
         text = try c.decodeIfPresent(String.self, forKey: .text) ?? ""
         parts = try c.decodeIfPresent([QuestionPart].self, forKey: .parts) ?? []
-        pageNumber = try c.decodeIfPresent(Int.self, forKey: .pageNumber)
-        cropRect = try c.decodeIfPresent([Double].self, forKey: .cropRect)
+        crops = try c.decodeIfPresent([QuestionCrop].self, forKey: .crops) ?? []
         section = try c.decodeIfPresent(PaperSection.self, forKey: .section)
     }
 

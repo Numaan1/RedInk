@@ -6,10 +6,14 @@ let v5: [SwiftSetting] = [.swiftLanguageMode(.v5)]
 let package = Package(
     name: "RedInk",
     platforms: [
-        .iOS(.v17)
+        .iOS(.v17),
+        .macOS(.v14)
     ],
     products: [
         .library(name: "RedInk", targets: ["RedInk"]),
+        .library(name: "RedInkCore", targets: ["RedInkCore"]),
+        .library(name: "RedInkDesk", targets: ["RedInkDesk"]),
+        .library(name: "RedInkImport", targets: ["RedInkImport"]),
     ],
     targets: [
         // Foundation-only: gradeable, testable and runnable without a device.
@@ -22,15 +26,34 @@ let package = Package(
             name: "RedInkDesk",
             dependencies: ["RedInkCore"],
             resources: [
-                .copy("Content/demo_paper.json")
+                .copy("Content/demo_paper.json"),
+                .copy("Content/9700-41-mj-2022.json"),
+                .copy("Content/9700-41-mj-2022-qp.pdf"),
+                .copy("Content/9700-41-mj-2023.json"),
+                .copy("Content/9700-41-mj-2023-qp.pdf"),
+                .copy("Content/9700-41-mj-2024.json"),
+                .copy("Content/9700-41-mj-2024-qp.pdf"),
+                .copy("Content/9700-41-on-2022.json"),
+                .copy("Content/9700-41-on-2022-qp.pdf"),
+                .copy("Content/9700-41-on-2023.json"),
+                .copy("Content/9700-41-on-2023-qp.pdf"),
             ],
+            swiftSettings: v5
+        ),
+
+        // The importer: Cambridge's printed layout turned back into a paper.
+        // Foundation-only, so the grammar is graded on this machine against real
+        // PDFs before any of it reaches the phone.
+        .target(
+            name: "RedInkImport",
+            dependencies: ["RedInkCore"],
             swiftSettings: v5
         ),
 
         // The SwiftUI app.
         .target(
             name: "RedInk",
-            dependencies: ["RedInkCore", "RedInkDesk"],
+            dependencies: ["RedInkCore", "RedInkDesk", "RedInkImport"],
             swiftSettings: v5
         ),
 
@@ -47,6 +70,23 @@ let package = Package(
         .executableTarget(
             name: "DeskCheck",
             dependencies: ["RedInkCore", "RedInkDesk"],
+            swiftSettings: v5
+        ),
+
+        // Host-side runner for the importer's grammar. The Cambridge PDFs stay
+        // outside the tree, so the real-file half of this only runs where the
+        // fixtures have been downloaded.
+        .executableTarget(
+            name: "ImportCheck",
+            dependencies: ["RedInkCore", "RedInkImport"],
+            swiftSettings: v5
+        ),
+
+        // One-shot builder: real Cambridge PDFs in, bundled WrittenPaper JSONs
+        // out. Runs only on the host; its output is committed to Content/.
+        .executableTarget(
+            name: "PaperBuild",
+            dependencies: ["RedInkCore", "RedInkImport"],
             swiftSettings: v5
         ),
     ]

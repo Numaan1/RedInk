@@ -9,7 +9,7 @@ struct MarkedArchiveView: View {
         NavigationStack {
             Group {
                 if entries.isEmpty {
-                    EmptyDesk(text: "Nothing saved yet. Mark a whole paper and press Save this sitting — the page you wrote comes back here.")
+                    EmptyDesk(text: "Nothing saved yet. Mark one or more answers, then open Marks for this paper and choose Save this sitting. You can save a short practice session without finishing the paper.")
                 } else {
                     List {
                         ForEach(entries) { attempt in

@@ -6,8 +6,15 @@ import RedInkDesk
 struct PaperShelf: View {
     @Environment(Desk.self) private var desk
     @State private var showImporter = false
+    @State private var showPDFImport = false
+    @State private var showImportChoice = false
     @State private var importMessage: String?
     @State private var pendingDelete: LoadedPaper?
+
+    /// The debugger, switched on from the shelf and nowhere else: it changes what
+    /// Mark shows on every part, so it should be a deliberate switch with the papers
+    /// in front of you, not a setting buried three pages deep.
+    @AppStorage("redink.debug") private var debugMode = false
 
     var body: some View {
         NavigationStack {
@@ -32,7 +39,7 @@ struct PaperShelf: View {
                     }
                 }
 
-                ImportTile { showImporter = true }
+                ImportTile { showImportChoice = true }
             }
             .listStyle(.plain)
             .onPaper()
@@ -49,12 +56,46 @@ struct PaperShelf: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
-                        showImporter = true
+                        debugMode.toggle()
+                    } label: {
+                        Image(systemName: debugMode ? "ladybug.fill" : "ladybug")
+                            .foregroundStyle(debugMode ? Ink.notAwarded : Ink.pencil)
+                    }
+                    .accessibilityLabel(debugMode ? "Debug trace on" : "Debug trace off")
+                    .accessibilityHint(debugMode
+                                       ? "Marking will open what the app saw and how it scored it"
+                                       : "Marking will open only the mark sheet")
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showImportChoice = true
                     } label: {
                         Image(systemName: "square.and.arrow.down")
                     }
                     .accessibilityLabel("Import a paper")
                 }
+            }
+            .confirmationDialog("How are you adding this paper?",
+                                isPresented: Binding(
+                                    get: { showImportChoice },
+                                    set: { if !$0 { showImportChoice = false } }
+                                ),
+                                titleVisibility: .visible) {
+                Button("Two PDFs — the paper and its scheme") {
+                    showPDFImport = true
+                }
+                Button("A .json file already built") {
+                    showImporter = true
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("The PDFs come straight from the exam board's site; the importer reads both and builds the paper.")
+            }
+            .sheet(isPresented: $showPDFImport) {
+                ImportPaperSheet { message in
+                    importMessage = message
+                }
+                .environment(desk)
             }
             .fileImporter(isPresented: $showImporter,
                           allowedContentTypes: [.json],
@@ -187,7 +228,7 @@ private struct ImportTile: View {
                     Text("Add a mark scheme")
                         .font(PaperType.action)
                         .foregroundStyle(Ink.inkBlue)
-                    Text("A .json file built from a question paper and its marking scheme")
+                    Text("From two PDFs — the question paper and its mark scheme — or a .json file")
                         .font(PaperType.body)
                         .foregroundStyle(Ink.pencil)
                         .fixedSize(horizontal: false, vertical: true)

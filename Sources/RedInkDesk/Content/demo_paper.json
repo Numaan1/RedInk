@@ -227,6 +227,88 @@
           ]
         }
       ]
+    },
+    {
+      "id": "11111111-1111-1111-1111-111111111133",
+      "number": 3,
+      "text": "Chlorine water is added to a test tube of aqueous potassium bromide.",
+      "section": "structured",
+      "pageNumber": 12,
+      "parts": [
+        {
+          "id": "22222222-2222-2222-2222-222222222221",
+          "label": "(a)",
+          "text": "Describe what you would observe and name the halogen formed.",
+          "marks": 3,
+          "answerKind": "text",
+          "reviseTopic": "group_17_halogens",
+          "markingPoints": [
+            {
+              "id": "33333333-3333-3333-3333-333333333361",
+              "code": "B1",
+              "marks": 1,
+              "statement": "the solution turns orange",
+              "accepts": ["orange", "brown", "orange-brown", "yellow-brown", "colour changes"],
+              "ignores": ["the colour of the chlorine"],
+              "topic": "group_17_halogens",
+              "gradingMode": "automatic",
+              "notes": "Any orange to brown shade counts; colourless is not an observation here.",
+              "msRowText": "B1 solution turns orange / brown"
+            },
+            {
+              "id": "33333333-3333-3333-3333-333333333362",
+              "code": "B2",
+              "marks": 1,
+              "statement": "bromine is formed",
+              "accepts": ["bromine", "bromine produced", "bromine made", "bromine given off"],
+              "topic": "group_17_halogens",
+              "gradingMode": "automatic",
+              "msRowText": "B2 bromine (is) formed / produced"
+            },
+            {
+              "id": "33333333-3333-3333-3333-333333333363",
+              "code": "B3",
+              "marks": 1,
+              "statement": "chlorine is more reactive than bromine",
+              "accepts": ["more reactive", "chlorine displaces bromine", "displaces the bromine", "greater reactivity"],
+              "topic": "group_17_halogens",
+              "gradingMode": "automatic",
+              "notes": "Naming the reaction as displacement counts without the word reactive.",
+              "msRowText": "B3 chlorine more reactive than bromine / displaces bromine"
+            }
+          ]
+        },
+        {
+          "id": "22222222-2222-2222-2222-222222222222",
+          "label": "(b)",
+          "text": "Explain what happens to the electrons when chlorine reacts with bromide ions.",
+          "marks": 2,
+          "answerKind": "text",
+          "reviseTopic": "redox_electrode",
+          "markingPoints": [
+            {
+              "id": "33333333-3333-3333-3333-333333333364",
+              "code": "M1",
+              "marks": 1,
+              "statement": "chlorine gains electrons",
+              "accepts": ["gains electrons", "takes electrons", "accepts electrons", "gain of electrons"],
+              "topic": "redox_electrode",
+              "gradingMode": "automatic",
+              "msRowText": "M1 chlorine gains electrons (is reduced)"
+            },
+            {
+              "id": "33333333-3333-3333-3333-333333333365",
+              "code": "M2",
+              "marks": 1,
+              "statement": "bromide ions lose electrons",
+              "accepts": ["lose electrons", "loses electrons", "loss of electrons", "give electrons"],
+              "topic": "redox_electrode",
+              "gradingMode": "automatic",
+              "msRowText": "M2 bromide ions lose electrons (are oxidised)"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

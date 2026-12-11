@@ -47,17 +47,22 @@ let engine = MarkingEngine()
 let shelf = PaperStore()
 shelf.refresh()
 
-expect("a fresh desk puts the bundled paper on the shelf", shelf.papers.count == 1,
+let bundledCount = 6
+expect("a fresh desk puts the bundled papers on the shelf", shelf.papers.count == bundledCount,
        "\(shelf.papers.count) paper(s)")
 expect("the shelf copy is a file the app owns, not a bundle reference",
        remover.fileExists(atPath: DeskPaths.file("demo_paper.json", in: DeskPaths.papers).path))
-expect("the bundled paper reads as fair", shelf.papers.first?.isTrustworthy == true,
-       shelf.papers.first.map { PaperValidator.report($0.issues) } ?? "none")
+let demoLoaded = shelf.papers.first { $0.paper.title.hasPrefix("Demo paper") }
+expect("the bundled papers read as fair",
+       (shelf.papers.allSatisfy { $0.errors.isEmpty }),
+       shelf.papers.filter { !$0.errors.isEmpty }
+           .map { "\($0.paper.title): \(PaperValidator.report($0.errors))" }
+           .joined(separator: " | "))
 shelf.refresh()
-expect("looking again does not duplicate the paper", shelf.papers.count == 1,
+expect("looking again does not duplicate the papers", shelf.papers.count == bundledCount,
        "\(shelf.papers.count)")
 
-guard let demo = shelf.papers.first else {
+guard let demo = demoLoaded ?? shelf.papers.first else {
     print("\nFAIL — no paper to mark; the rest of the run is meaningless")
     exit(1)
 }
@@ -213,6 +218,55 @@ if let (question, drawn) = drawnFixture {
     expect("the demo paper has a part answered in ink", false, "no drawing part")
 }
 
+// MARK: - The plain-word question the handwriting debugger is tested against
+
+// Question 3 carries no numbers, powers or units on purpose: it is the question a
+// handwritten answer is tried on first. When it comes back short, the only
+// explanation left is what the recogniser actually read — the marking cannot be
+// quietly blamed on a mis-parsed unit.
+if let question3 = paper.questions.first(where: { $0.number == 3 }),
+   let observe = question3.parts.first(where: { $0.label == "(a)" }),
+   let electrons = question3.parts.first(where: { $0.label == "(b)" }) {
+    let modelObservation = "The solution turns orange-brown and bromine is formed because chlorine is more reactive than bromine."
+    let marked = engine.mark(paper: paper, question: question3, part: observe, answer: modelObservation)
+    expect("the model observation answer earns every mark of the plain-word part",
+           marked.awarded == observe.marks && !marked.stats.isProvisional,
+           "\(marked.awarded)/\(observe.marks) · \(marked.pointResults.map { "\($0.code):\($0.verdict)" })")
+
+    // The same three facts the way a hand writes them: lower case, no full stops,
+    // clauses butted together.
+    let scrawled = "it turns orange brown , bromine is formed , chlorine is more reactive and displaces the bromine"
+    let markedScrawl = engine.mark(paper: paper, question: question3, part: observe, answer: scrawled)
+    expect("and earns them again when scrawled without punctuation",
+           markedScrawl.awarded == observe.marks && !markedScrawl.stats.isProvisional,
+           "\(markedScrawl.awarded)/\(observe.marks) · \(markedScrawl.pointResults.map { "\($0.code):\($0.verdict)" })")
+
+    let modelElectrons = "Chlorine gains electrons and the bromide ions lose electrons."
+    let markedElectrons = engine.mark(paper: paper, question: question3, part: electrons, answer: modelElectrons)
+    expect("the electron answer earns both marks",
+           markedElectrons.awarded == electrons.marks && !markedElectrons.stats.isProvisional,
+           "\(markedElectrons.awarded)/\(electrons.marks) · \(markedElectrons.pointResults.map { "\($0.code):\($0.verdict)" })")
+
+    // A half answer must not be flattered, and must not be called a zero either:
+    // the engine's own bias is that half the wording of a row is evidence to
+    // abstain on, so the second row comes back as the student's to decide.
+    let onlyOne = "Chlorine gains electrons."
+    let markedHalf = engine.mark(paper: paper, question: question3, part: electrons, answer: onlyOne)
+    expect("an answer with one of the two facts earns that one and leaves the other to them",
+           markedHalf.awarded == 1 && markedHalf.pointResults[0].verdict == .earned
+               && markedHalf.pointResults[1].verdict == .unclear,
+           "\(markedHalf.awarded) · \(markedHalf.pointResults.map { "\($0.code):\($0.verdict)" })")
+
+    results.record(marked)
+    let reopened = ResultStore()
+    reopened.load(paperID: paper.id)
+    expect("the plain-word part can be reopened like any other",
+           reopened.progress(paper.id).results[observe.id]?.awarded == marked.awarded,
+           "\(reopened.progress(paper.id).results[observe.id]?.awarded ?? -1) vs \(marked.awarded)")
+} else {
+    expect("the demo paper has the plain-word handwriting test question", false, "no question 3")
+}
+
 // MARK: - Papers the app will not pretend to understand
 
 let brokenURL = DeskPaths.file("broken.json", in: DeskPaths.papers)
@@ -223,7 +277,8 @@ expect("an unreadable paper is reported, not swallowed", afterBroken.quarantined
        "\(afterBroken.quarantined.count)")
 expect("and it is still on disk so the student can fix it",
        remover.fileExists(atPath: brokenURL.path))
-expect("the readable paper is unaffected", afterBroken.papers.count == 1, "\(afterBroken.papers.count)")
+expect("the readable papers are unaffected", afterBroken.papers.count == bundledCount,
+       "\(afterBroken.papers.count)")
 
 // A paper whose rows do not add up to the marks it prints.
 let unfair = WrittenPaper(
@@ -242,7 +297,8 @@ if let encoded { try? encoded.write(to: unfairURL) }
 let withUnfair = PaperStore()
 withUnfair.refresh()
 expect("a paper whose rows do not sum is listed but flagged",
-       withUnfair.papers.count == 2 && withUnfair.papers.first { $0.paper.id == unfair.id }?.isTrustworthy == false,
+       withUnfair.papers.count == bundledCount + 1
+           && withUnfair.papers.first { $0.paper.id == unfair.id }?.isTrustworthy == false,
        withUnfair.papers.map { "\($0.paper.title):\($0.isTrustworthy)" }.joined(separator: " "))
 expect("and the flag says what is wrong in marks, not in codes",
        withUnfair.papers.first { $0.paper.id == unfair.id }?.errors.first?.message.contains("prints [1]") == true,

@@ -71,7 +71,10 @@ public enum PaperValidator {
         }
 
         let sum = part.markingPoints.reduce(0) { $0 + $1.marks }
-        if sum != part.marks {
+        // A capped row ("any four from:") legitimately carries more points
+        // than marks — the cap governs what a candidate may earn.
+        let capped = part.maxAwardable != nil && sum >= part.marks
+        if sum != part.marks && !capped {
             issues.append(PaperIssue(severity: .error, location: where_,
                                      message: "marking points total \(sum) but the paper prints [\(part.marks)]"))
         }

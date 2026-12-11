@@ -1,0 +1,4240 @@
+{
+  "component" : "41",
+  "id" : "51C323BF-76B4-4EB9-8C42-C7E8019A22E6",
+  "isBundled" : true,
+  "msFileName" : "ms_s22.pdf",
+  "paperType" : "4",
+  "qpFileName" : "qp_s22.pdf",
+  "questions" : [
+    {
+      "crops" : [
+
+      ],
+      "id" : "7268F051-C96F-489D-B4A8-E6B386FE6909",
+      "number" : 1,
+      "parts" : [
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 2,
+              "rect" : [
+                43.606300000000005,
+                290.8223999999999,
+                521.6697,
+                96.44099999999997
+              ]
+            }
+          ],
+          "id" : "F59D93CF-C58C-4135-B88C-71805E72F682",
+          "label" : "(a)(i)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "B0AF1BC4-83C4-419A-9775-49A1A1DB373B",
+              "ignores" : [
+
+              ],
+              "marks" : 2,
+              "msRowText" : "Animalia ;",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "Animalia ;",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 2,
+          "text" : "Name the domain and kingdom to which the golden mantella belongs. domain kingdom"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 2,
+              "rect" : [
+                43.606300000000005,
+                379.3723999999999,
+                521.6697,
+                57.990999999999985
+              ]
+            }
+          ],
+          "id" : "A2A16D27-AEDE-4FBF-936A-721B84B50642",
+          "label" : "(a)(ii)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "AD763D04-CC7B-4BA4-8702-855E5A85F8CE",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "msRowText" : "warning to predators \/ to deter predators ; AVP ;",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "warning to predators \/ to deter predators ; AVP ;",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 1,
+          "maxAwardable" : 1,
+          "text" : "The skin of the golden mantella is brightly coloured and contains a toxin. Suggest a benefit to the frog of being brightly coloured."
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 2,
+              "rect" : [
+                43.606300000000005,
+                505.87239999999997,
+                521.6697,
+                121.24099999999999
+              ]
+            },
+            {
+              "pageNumber" : 3,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "5650FA06-67D4-4627-A514-68A5C7C2969E",
+          "label" : "(b)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "19043B1A-BCB1-42CB-B610-4C496FD5E8DC",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "Ca2+ (stays) in, cytoplasm \/ sarcoplasm",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "09FD834A-580A-40EB-A0F7-3759DE20C90A",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "Ca2+, binds \/ bound, to troponin",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "46B8370B-E3BD-43F2-9C34-BB1A416BE8B1",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "tropomyosin, shifted \/ does not cover (myosin) binding sites (on actin)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "E47793A8-7C41-4C26-B79F-94978F094AED",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "myosin-actin, cross bridges \/ bonds, exist \/ remain",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "94F6372B-029D-4F26-925F-34818E2FCD4E",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "sarcomere(s) \/ muscle, contracted \/ shortened \/ paralysed",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "maxAwardable" : 3,
+          "text" : "The toxin in the skin of the golden mantella affects the action of the sarcomeres in muscle fibres (muscle cells) of mammalian striated muscle. The toxin inhibits a protein, Ca2+ATPase, found in the membrane of the sarcoplasmic reticulum. Ca2+ATPase pumps calcium ions from the cytoplasm into the sarcoplasmic reticulum when the fibre is no longer stimulated. Suggest the consequences to the sarcomere of the action of the golden mantella toxin. www.dynamicpapers.com"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 3,
+              "rect" : [
+                43.606300000000005,
+                55.02239999999995,
+                521.6697,
+                33.75199999999995
+              ]
+            },
+            {
+              "pageNumber" : 4,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "E85B30B0-F9F6-4D56-A6C6-87FF0B131032",
+          "label" : "(c)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "34723E87-3F06-43FB-B573-10B1E9AECE61",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "Ca2+, enters \/ diffuses into, synaptic knob",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "9BC65133-9430-4A3D-8906-2FB03151C04D",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "through (voltage-gated) calcium (ion) channels",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "0CC700C7-9DEB-41B6-85B0-6BEC308EC070",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "vesicles containing acetylcholine",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "4E890D49-7139-496D-974C-28B3C4396044",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "move to \/ fuse with, presynaptic membrane",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "A5614961-FEA0-4B2E-AA0F-0728A850B1F7",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "exocytosis of acetylcholine © UCLES 2022 Page 7 of 19",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "maxAwardable" : 3,
+          "text" : "Describe the role of calcium ions in a cholinergic synapse. www.dynamicpapers.com"
+        }
+      ],
+      "text" : ""
+    },
+    {
+      "crops" : [
+
+      ],
+      "id" : "4C4E8AF4-0337-4878-8116-B3DC05E74BDD",
+      "number" : 2,
+      "parts" : [
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 4,
+              "rect" : [
+                43.606300000000005,
+                55.02239999999995,
+                521.6697,
+                58.69500000000005
+              ]
+            }
+          ],
+          "id" : "AE0C324B-3D11-4F71-8F59-6C9D9ED226BD",
+          "label" : "(a)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "1883B81E-6F84-43F8-9B76-BB2CDDA6AD9B",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "thylakoid(s) \/ granum \/ grana light dependent reaction \/ photophosphorylation",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "F3700D66-6B7F-48C1-8DC4-EF55F7AF784D",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "thylakoid membrane(s) have (named), pigments \/ photosystems \/ LHC \/ electron carriers \/ ETC \/ ATP synthase",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "39DE5E7A-597E-4518-BC53-4ECD73A558EB",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "thylakoid membranes \/ grana, have large surface area \/ are many in number to absorb (more) light",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "64C0F2E9-D4F7-4085-910B-0E55B5C5B122",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "stroma for light independent reaction \/ Calvin cycle",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "48226626-C8AF-4FBE-BA68-29F4EC89E194",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "stroma has, (named) enzymes \/ RuBP \/ reduced NADP",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "6",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "CCF96BEF-6709-48DA-9C63-EAB85BD6531E",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "stroma colourless OR stroma contains water so light reaches thylakoids OR as a medium for reactions \/ for photolysis",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "7",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "206CBD4C-00B5-441D-B965-1039AFCEA5FD",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "DNA \/ ribosomes make (named), chloroplast proteins \/ proteins for photosynthesis",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "8",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "4472985F-60B6-4661-9D84-D56AC197DC9D",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "starch grains \/ lipid droplets store, (named) product of photosynthesis \/ (chemical) energy",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "9",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "795E87AD-6584-4A2C-8E04-85E1E8409F34",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "envelope compartmentalisation",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 4,
+          "maxAwardable" : 4,
+          "text" : "In eukaryotes, the cells of plants and photosynthetic protoctists contain chloroplasts. Describe the relationship between the function of a chloroplast and its structure."
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 4,
+              "rect" : [
+                43.606300000000005,
+                393.0744000000002,
+                521.6697,
+                33.75200000000001
+              ]
+            },
+            {
+              "pageNumber" : 5,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                76.28041459999997
+              ]
+            },
+            {
+              "pageNumber" : 6,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "57A1C67A-A8B7-4321-8070-433BE5E9571D",
+          "label" : "(b)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "0673C636-BE61-4CAB-8FC2-39AA4D8416D4",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "light excites electrons in, P700 \/ PS1 (reaction centre chlorophyll)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "75DF0F3A-27C3-45C7-A387-F7D12C760AB3",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "electrons passed, along carriers \/ to ETC",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "2AAAED3A-19A4-4686-ADEC-07129540DFF0",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "H+ \/ protons, pumped into thylakoid, space \/ lumen",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "5FED3333-79FD-4FBC-8AC0-2C2C689BD0B3",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "H+ \/ protons, diffuse (back to stroma) through ATP synth(et)ase",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "B4F9EF5C-6BE5-460E-AA34-AD586AEFB9CC",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "makes ATP",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "6",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "4A358EA5-4C59-4E45-88F5-7EDFAC03C5D3",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "AVP © UCLES 2022 Page 8 of 19",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "maxAwardable" : 3,
+          "text" : "Outline the main features of cyclic photophosphorylation. www.dynamicpapers.com BLANK PAGE www.dynamicpapers.com"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 6,
+              "rect" : [
+                43.606300000000005,
+                55.02239999999995,
+                521.6697,
+                619.2618
+              ]
+            },
+            {
+              "pageNumber" : 7,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                88.78241459999992
+              ]
+            },
+            {
+              "pageNumber" : 8,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "A0145694-3F39-47F4-89BB-6E97345D7EAE",
+          "label" : "(c)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "5E73D8F7-1C5B-4391-A458-9D527BB5A6B3",
+              "ignores" : [
+
+              ],
+              "marks" : 7,
+              "msRowText" : "description D1 identify wavelengths for chlorophyll (a) absorption ; D2 identify wavelengths for phycoerythrin absorption ; D3 identify wavelengths for phycocyanin absorption ; D4 D5 D6 chlorophyll (a), has peaks \/ absorbs mainly, in blue and red ; phycoerythrin absorbs in blue and green and yellow ; phycocyanin absorbs in (green) yellow and red ; explanation E7 red algae \/ deep water, get(s) green (and yellow) light ; E8 chlorophyll (a) absorbs, no \/ little, green (and yellow) light ; E9 phycoerythrin \/ phycocyanin \/ accessory pigments, absorbs wavelengths not absorbed by chlorophyll (a) ; E10 combined pigments absorb, greater range of \/ any \/ all, wavelengths ; E11 increases \/ more \/ high(er) rate of, light dependent stage \/ photosynthesis ; E12 (so) more \/ lots of, (named) organic compounds \/ growth ;",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "description D1 identify wavelengths for chlorophyll (a) absorption ; D2 identify wavelengths for phycoerythrin absorption ; D3 identify wavelengths for phycocyanin absorption ; D4 D5 D6 chlorophyll (a), has peaks \/ absorbs mainly, in blue and red ; phycoerythrin absorbs in blue and green and yellow ; phycocyanin absorbs in (green) yellow and red ; explanation E7 red algae \/ deep water, get(s) green (and yellow) light ; E8 chlorophyll (a) absorbs, no \/ little, green (and yellow) light ; E9 phycoerythrin \/ phycocyanin \/ accessory pigments, absorbs wavelengths not absorbed by chlorophyll (a) ; E10 combined pigments absorb, greater range of \/ any \/ all, wavelengths ; E11 increases \/ more \/ high(er) rate of, light dependent stage \/ photosynthesis ; E12 (so) more \/ lots of, (named) organic compounds \/ growth ;",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 7,
+          "maxAwardable" : 7,
+          "text" : "Red algae are aquatic protoctists that are multicellular. The cells of red algae have chloroplasts containing photosynthetic pigments. Many red algae live in deep water. Two of the accessory pigments of red algae chloroplasts are: phycoerythrin (appears red), often present in large concentrations phycocyanin (appears blue). The first few metres of water nearest the surface absorb the red wavelengths of light. If the water also contains particles of organic material it absorbs blue wavelengths. Fig. 2.1 shows absorption spectra of some pigments in red algae chloroplasts. Key chlorophyll a phycoerythrin phycocyanin 100 80 60 percentage light absorption 40 20 0 wavelength of light \/ nm violet blue green yellow red Fig. 2.1 www.dynamicpapers.com Describe the differences in the absorption spectra of the three photosynthetic pigments shown in Fig. 2.1 and explain how these differences help red algae to survive in deep water. www.dynamicpapers.com"
+        }
+      ],
+      "text" : ""
+    },
+    {
+      "crops" : [
+        {
+          "pageNumber" : 8,
+          "rect" : [
+            43.606300000000005,
+            55.52239999999995,
+            521.6697,
+            84.69899999999996
+          ]
+        }
+      ],
+      "id" : "750B3066-6F93-4C76-A236-8DC27402182E",
+      "number" : 3,
+      "parts" : [
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 8,
+              "rect" : [
+                43.606300000000005,
+                133.0343999999999,
+                521.6697,
+                110.70299999999997
+              ]
+            }
+          ],
+          "id" : "8D16D4F6-113C-4037-8378-7530E08890B4",
+          "label" : "(a)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "185BD052-59D8-424D-81E2-4F5DF949D308",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "msRowText" : "anabolic \/ condensation \/ polymerisation",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "anabolic \/ condensation \/ polymerisation",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 1,
+          "text" : "The ATP synthesised in respiration can be used to make larger and more complex biological molecules from smaller molecules. Name the type of reaction that occurs when larger more complex biological molecules are made from smaller molecules."
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 8,
+              "rect" : [
+                43.606300000000005,
+                237.05039999999985,
+                521.6697,
+                58.69500000000005
+              ]
+            }
+          ],
+          "id" : "01C7BBC9-AA7C-4A86-9406-3C65BE759998",
+          "label" : "(b)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "165B5752-BC61-46F9-8E0C-9A5F9DC3AE12",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "to, phosphorylate \/ add phosphate to, glucose and any one from:",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "460448FE-AD0D-4A08-AED3-8E0D56434B2F",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "stops glucose leaving the cell",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "9CA02863-E68B-46C4-8553-EF70F74262ED",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "activates glucose \/ makes glucose less stable",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "A6214821-05E4-4C74-A487-D930CBE29AA3",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "to make fructose (1,6) bi(s)phosphate",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 2,
+          "maxAwardable" : 2,
+          "text" : "The first part of glycolysis uses ATP. Explain why ATP is needed in the first part of glycolysis."
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 8,
+              "rect" : [
+                43.606300000000005,
+                419.0784,
+                521.6697,
+                33.75200000000001
+              ]
+            }
+          ],
+          "id" : "106996EA-2CB4-4953-BF24-177212DEFF81",
+          "label" : "(c)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "61374221-1895-4F9B-88AB-5B1AFD925AB4",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "msRowText" : "cytoplasm and mitochondrial matrix © UCLES 2022 Page 9 of 19",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "cytoplasm and mitochondrial matrix © UCLES 2022 Page 9 of 19",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 1,
+          "text" : "State the precise locations of substrate-linked phosphorylation reactions in aerobic respiration."
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 8,
+              "rect" : [
+                43.606300000000005,
+                497.09040000000005,
+                521.6697,
+                33.75199999999995
+              ]
+            },
+            {
+              "pageNumber" : 9,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "B4B20FDA-DFE3-462C-8ED6-CA5EBA749D66",
+          "label" : "(d)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "521995B4-89FD-4BAD-8BA3-27EA5981881A",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "decarboxylated \/ loses carbon dioxide",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "95F37470-6382-4696-9F40-D3412A7045EE",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "dehydrogenated \/ oxidised \/ loses H",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "D45D316D-CBE6-4C8B-BE60-DDEB1888DF16",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : ", 2C \/ acetyl, (group) joins coenzyme A to make acetyl coA",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 2,
+          "maxAwardable" : 2,
+          "text" : "Explain what happens to pyruvate in the link reaction in aerobic respiration. www.dynamicpapers.com"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 9,
+              "rect" : [
+                43.606300000000005,
+                55.52239999999995,
+                521.6697,
+                84.69899999999996
+              ]
+            },
+            {
+              "pageNumber" : 10,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "86F1380E-EC87-4798-BFA6-C9FC8736922D",
+          "label" : "(e)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "192C7A9A-80CD-4BD3-AB14-CA22E08DE41F",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "oxidative phosphorylation photophosphorylation",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "6AC1A626-4710-496A-9903-239130B8528E",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "inner mitochondrial membrane \/ crista(e) thylakoid membrane",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "F38C677B-8AD6-4F17-B2CD-DDF22F16098B",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "reduced NAD \/ reduced FAD, give e– \/ H+ photolysis \/ water \/ PS1 \/ chlorophyll, give e– \/ H+",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "49134A6F-260B-46F2-B2CC-3EB176DF8293",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(H+ ) intermembrane space (H+ ) thylakoid, space \/ lumen",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "555DB991-63D1-41DE-968E-4C189C98AFEA",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "oxygen, final, e– \/ H+, acceptor NADP final, e– \/ H+, acceptor",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "6",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "3FE59986-F389-4BC3-BDBD-C06EA85585AD",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(makes) water \/ H2O (makes) reduced NADP © UCLES 2022 Page 10 of 19",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "maxAwardable" : 3,
+          "text" : "Chemiosmosis is a process that occurs in mitochondria during aerobic respiration and in chloroplasts during photosynthesis. Describe the differences between the process of chemiosmosis in mitochondria and the process of chemiosmosis in chloroplasts. www.dynamicpapers.com"
+        }
+      ],
+      "text" : "Respiration is a process that results in the synthesis of ATP. The ATP can be used within the cell for energy-requiring reactions and processes. There are four stages in aerobic respiration: glycolysis, the link reaction, the Krebs cycle and oxidative phosphorylation."
+    },
+    {
+      "crops" : [
+        {
+          "pageNumber" : 10,
+          "rect" : [
+            43.606300000000005,
+            55.52239999999995,
+            521.6697,
+            71.197
+          ]
+        }
+      ],
+      "id" : "4114FF32-1A59-4668-86C2-2716E5D825E4",
+      "number" : 4,
+      "parts" : [
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 10,
+              "rect" : [
+                43.606300000000005,
+                120.03239999999994,
+                521.6697,
+                327.08760000000007
+              ]
+            },
+            {
+              "pageNumber" : 11,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "26095102-09AF-4505-9D1C-8903184D9560",
+          "label" : "(a)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "DB7F37BB-1CD4-4606-8E61-71AF75CF6AC9",
+              "ignores" : [
+
+              ],
+              "marks" : 5,
+              "msRowText" : "using a plasmid It can produce a transgenic organism.   ;   ; gene editing It can modify the characteristics of an organism. It can delete unwanted DNA.  ; It uses an enzyme that cuts DNA.   ; It can use RNA to precisely locate the target gene.  ;",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "using a plasmid It can produce a transgenic organism.   ;   ; gene editing It can modify the characteristics of an organism. It can delete unwanted DNA.  ; It uses an enzyme that cuts DNA.   ; It can use RNA to precisely locate the target gene.  ;",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 5,
+          "text" : "Table 4.1 lists some statements about the two genetic engineering techniques. Complete Table 4.1 to compare the original genetic engineering technique using a plasmid vector with the newer technique of gene editing. For each row, place a tick (3) in the correct column if the statement applies and leave a blank if the statement does not apply. Table 4.1 statement genetic engineering gene editing using a plasmid It can produce a transgenic organism. It can modify the characteristics of an organism. It can delete unwanted DNA. It uses an enzyme that cuts DNA. It can use RNA to precisely locate the target gene. www.dynamicpapers.com"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 11,
+              "rect" : [
+                43.606300000000005,
+                481.8197,
+                521.6697,
+                58.694999999999936
+              ]
+            }
+          ],
+          "id" : "6C1912DA-1623-4982-95C3-BAD12D8A249E",
+          "label" : "(b)(i)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "C3E55153-FCDA-47AE-B373-778F0C696764",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "msRowText" : "A",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "A",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 1,
+          "text" : "Identify the letter that represents the wild type orange trees on Fig. 4.1."
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 11,
+              "rect" : [
+                43.606300000000005,
+                533.8277,
+                521.6697,
+                33.75199999999995
+              ]
+            },
+            {
+              "pageNumber" : 12,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "6B221788-791E-4C9D-9DF6-52668DE0E9EF",
+          "label" : "(b)(ii)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "9F093597-23E0-494B-8ACA-B08DE2AF2585",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "more food \/ increase yield \/ help solve global demand for food",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "601BA603-ADD9-4D78-90EB-4DA62350E7A8",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "improves quality of, fruit \/ oranges \/ crop",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "9C13BD0B-6919-4686-AD07-F087F934AFEE",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "more income for, growers \/ farmers",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "DB8AAFD9-18A9-42A4-B8A1-3599390084C0",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "cheaper \/ lower cost, fruit \/ oranges \/ food (to consumer)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "F397EA13-3696-4589-A59B-96EEC22092DE",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "spend less on \/ use less \/ no need for, (bactericidal) chemicals \/ pesticides © UCLES 2022 Page 11 of 19",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "maxAwardable" : 3,
+          "text" : "Explain the social benefits of this example of gene editing. www.dynamicpapers.com"
+        }
+      ],
+      "text" : "In 1973 a technique for genetic engineering was used for the first time. Recombinant DNA was made using a plasmid and this was successfully transferred into an organism. In 2012 a new technique for genetic engineering, called gene editing, was developed."
+    },
+    {
+      "crops" : [
+        {
+          "pageNumber" : 12,
+          "rect" : [
+            43.606300000000005,
+            55.52239999999995,
+            521.6697,
+            613.8516000000001
+          ]
+        },
+        {
+          "pageNumber" : 13,
+          "rect" : [
+            43.606300000000005,
+            12.493985399999929,
+            521.6697,
+            37.110000000000014
+          ]
+        }
+      ],
+      "id" : "0FFE505B-FFF7-4175-9DD3-796F22AD3829",
+      "number" : 5,
+      "parts" : [
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 13,
+              "rect" : [
+                43.606300000000005,
+                55.52239999999995,
+                521.6697,
+                84.69899999999996
+              ]
+            }
+          ],
+          "id" : "9A9F2636-B284-4951-B86A-7805FF5E3577",
+          "label" : "(a)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "8BEBA7BF-3913-442C-ABD0-C2C48DEEFEEC",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "geographical isolation \/ allopatric (sub)speciation",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "CC7A5529-7378-4D4E-9A97-6D5C5D280544",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "little \/ no, (inter)breeding \/ gene flow, between populations",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "3C83DB6E-6E5D-4B6B-A4F2-8D35304DDD5C",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "different, selection \/ selective, pressures (on each population)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "4A016926-67C2-409E-BDDA-CDEF9D3C3752",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "different mutations (in each population)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "5760EF90-F9A1-4273-B9A2-76A2E860928C",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "adaptation to, environment \/ habitat \/ climate \/ food \/ vegetation",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "6",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "AEBD30E9-FEA4-49CF-9A42-8ABE662E4CBF",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "gives, morphological \/ ecological \/ behavioural, differences",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 4,
+          "maxAwardable" : 4,
+          "text" : "During the last ice age an ice sheet separated southern and northern populations of R. tarandus in North America. Explain how this ice sheet affected the evolution of R. tarandus to result in the two different subspecies."
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 13,
+              "rect" : [
+                43.606300000000005,
+                393.0744000000001,
+                521.6697,
+                33.75200000000001
+              ]
+            }
+          ],
+          "id" : "ADEFAD25-2F1C-45F5-868F-2D3376E8E248",
+          "label" : "(b)(i)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "B3F9B56C-6DD6-4A46-A0B3-591B2C715CAC",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "natural \/ selection",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "1A8AF3D8-3190-4081-9DE6-90BC56E3CBA8",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "dark, colour \/ fur, selected for \/ adaptive \/ good, in woods \/ warm \/ shade",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "28826503-1D85-4B01-B172-E16491D747FB",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "camouflage \/ right colour, protects against, (named) predators",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 2,
+          "maxAwardable" : 2,
+          "text" : "the different colours of fur of the two subspecies of reindeer"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 13,
+              "rect" : [
+                43.606300000000005,
+                549.0984000000002,
+                521.6697,
+                33.752000000000066
+              ]
+            },
+            {
+              "pageNumber" : 14,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "43B44287-AA5A-4878-B1B7-ADA1B79FE95F",
+          "label" : "(b)(ii)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "87513FBF-D981-4342-884C-1D73529BAF44",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "genetic drift \/ not natural selection",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "00EA1356-3931-44DA-95EA-3138FDFBAB08",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "as small size in north not, adaptive \/ beneficial",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "A875AC0D-6B39-43F9-AF8F-E1F9DD0DCDE3",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(small) lose heat faster \/ harder to keep warm",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "DE15561E-9918-42A1-A8D9-529DB857A21F",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "smaller fat reserves not good with unstable food supply",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "B114F12F-9FC8-4E95-9E91-B27FEA59E566",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "less food in north reduces, growth \/ size",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "6",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "14FCB52B-A31F-45C7-BCAD-96257F5A832B",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "AVP",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 2,
+          "maxAwardable" : 2,
+          "text" : "the different body sizes of the two subspecies of reindeer. www.dynamicpapers.com"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 14,
+              "rect" : [
+                43.606300000000005,
+                55.02239999999995,
+                521.6697,
+                84.69899999999996
+              ]
+            }
+          ],
+          "id" : "E59BDED5-DD43-450B-BF9A-AAD262B38657",
+          "label" : "(c)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "BAB84F7A-246C-495D-BD50-DB6D0B5C01FA",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(hybrid populations have) more, genetic variation \/ alleles",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "61D99D41-F768-4DCE-98AB-7D34F14735B7",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "genes \/ mutations \/ alleles, from both (sub)species",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "D032E268-89D8-4832-82D4-7AD07E8DBB3F",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "more potential to adapt \/ can adapt better (in future)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "E1A88709-6DE4-4469-876F-72B08D9D144E",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "genes \/ alleles, for migration may let some find new habitats",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "B0183DAA-D632-4752-AD4D-97803AB9258A",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "have, genes \/ alleles, for, warm and cold \/ different temperatures © UCLES 2022 Page 12 of 19",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "maxAwardable" : 3,
+          "text" : "Hybridisation has occurred between individuals of the two subspecies which now live in the area previously covered by the ice sheet. Comment on how the hybrid populations compare to the pure subspecies in terms of genetic variation and potential to adapt to climate change."
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 14,
+              "rect" : [
+                43.606300000000005,
+                315.0624,
+                521.6697,
+                46.192999999999984
+              ]
+            },
+            {
+              "pageNumber" : 15,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "36196530-94D6-446B-972A-B37742B3DC9A",
+          "label" : "(d)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "959716C0-FAA3-4E7A-B623-6D46EDFE75CA",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "obtain, blood \/ tissue \/ DNA",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "C69E2977-09B7-4EBB-BD2D-A99AD1530A44",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(test) both (sub)species \/ migratory and non-migratory",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "4F91541B-631A-4A97-AED6-2ADFE4569645",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "use PCR to amplify DNA",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "D1E585FF-DC37-4A9A-82DC-5020FA502D9C",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "use, (gel) electrophoresis \/ DNA profiling \/ DNA fingerprinting, and EITHER compare results OR to see genetic, differences \/ changes",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "050C1A62-2989-48BC-A318-FB873231534B",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "sequence DNA and, count \/ identify, differences \/ changes",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "6",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "3BDA792A-3990-4BB1-B020-D5E315B3F91D",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "check \/ test, for correlation between, DNA \/ genetic profiles \/ alleles \/ markers, and migratory behaviour",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "7",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "55242DB3-E3ED-40E5-8F01-F7892B39E7B3",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "use, databases \/ bioinformatics, to find, name \/ role of, genes \/ sequences (that, differ \/ are associated with migration)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "8",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "98F3B522-6E2A-49B7-84A7-D27B49BAA10B",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "AVP",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "maxAwardable" : 3,
+          "text" : "Outline how practical techniques could be used to test the hypothesis that migratory behaviour in reindeer has a genetic basis. www.dynamicpapers.com"
+        }
+      ],
+      "text" : "Two subspecies of reindeer, Rangifer tarandus, live in North America. Members of the different subspecies belong to the same species but have some morphological differences and are found in different geographical locations. Fig. 5.1 shows a reindeer. Fig. 5.1 Table 5.1 compares the features of the two North American reindeer subspecies. Table 5.1 feature woodland subspecies, R. tarandus caribou barren ground subspecies, R. tarandus caribou R. tarandus groenlandicus habitat southern woodland (warmer) northern tundra (warmer) (colder) type of food tree leaves, grass lichens, moss summer and winter feeding summer and wingrounds overlap yes no carry out long migrations no yes body size large small colour of fur dark light www.dynamicpapers.com"
+    },
+    {
+      "crops" : [
+
+      ],
+      "id" : "7A804A7F-B5A4-47AE-8455-B22CD3BE53D8",
+      "number" : 6,
+      "parts" : [
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 15,
+              "rect" : [
+                43.606300000000005,
+                55.02239999999995,
+                521.6697,
+                110.70299999999997
+              ]
+            }
+          ],
+          "id" : "BD90386E-956D-49DE-9B85-864E0A0D21DB",
+          "label" : "(a)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "575A36F2-0AD4-48AF-BC53-0B61049F542E",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "msRowText" : "homeostasis \/ negative feedback",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "homeostasis \/ negative feedback",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 1,
+          "text" : "In mammals, the blood glucose concentration must be maintained within narrow limits so that the body cells can function efficiently. Name the mechanism by which the blood glucose concentration is maintained within narrow limits."
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 15,
+              "rect" : [
+                43.606300000000005,
+                627.8974,
+                521.6697,
+                58.69500000000005
+              ]
+            }
+          ],
+          "id" : "075FE0D6-3321-450F-AD07-B019E148C282",
+          "label" : "(b)(i)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "E104BF33-FE5D-4780-8862-4A068426771E",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "msRowText" : "blood(stream) \/ circulation",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "blood(stream) \/ circulation",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 1,
+          "text" : "State how glucagon reaches the liver cells."
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 15,
+              "rect" : [
+                43.606300000000005,
+                679.9053999999999,
+                521.6697,
+                98.20100000000002
+              ]
+            },
+            {
+              "pageNumber" : 16,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "64B202B4-3FC3-4003-B0D6-C1EA48AF1C41",
+          "label" : "(b)(ii)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "1782FE6F-F797-481A-9E5F-60121D7A4529",
+              "ignores" : [
+
+              ],
+              "marks" : 2,
+              "msRowText" : "B – cyclic AMP \/ cAMP ;",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "B – cyclic AMP \/ cAMP ;",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 2,
+          "text" : "With reference to Fig. 6.1, name enzyme A and second messenger B. A B www.dynamicpapers.com"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 16,
+              "rect" : [
+                43.606300000000005,
+                55.02239999999995,
+                521.6697,
+                33.75199999999995
+              ]
+            }
+          ],
+          "id" : "E6BE3E20-435B-4F32-99FA-F6E2385F4FF1",
+          "label" : "(b)(iii)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "0B944EAB-47E3-48BC-AF33-82A29F62C82A",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "msRowText" : "amplifies signal \/ expands message",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "amplifies signal \/ expands message",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 1,
+          "text" : "State the role of the enzyme cascade."
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 16,
+              "rect" : [
+                43.606300000000005,
+                133.0344,
+                521.6697,
+                58.69500000000005
+              ]
+            }
+          ],
+          "id" : "F71F316F-4870-4139-AAB2-915CD3E9FC8D",
+          "label" : "(b)(iv)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "B4A88C65-C258-43D1-AB7D-72F14D995229",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "msRowText" : "break down glycogen \/ glycogen  glucose \/ glycogenolysis",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "break down glycogen \/ glycogen  glucose \/ glycogenolysis",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 1,
+          "text" : "State the function of the final enzyme in the pathway, glycogen phosphorylase."
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 16,
+              "rect" : [
+                43.606300000000005,
+                185.04240000000004,
+                521.6697,
+                72.197
+              ]
+            }
+          ],
+          "id" : "4FA65C01-DA41-4ED0-AF33-F746E0BA5041",
+          "label" : "(c)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "CF579D1B-E37E-4E67-866F-37F560508DDE",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "blood on, pad \/ strip, inserted into, biosensor \/ glucometer",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "8D486D76-D824-4961-9AEB-C97BEBAF0D9B",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "glucose oxidase",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "34DC7C5B-DA86-4D12-A764-947773F966A1",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(glucose)  gluconic acid and hydrogen peroxide",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "E27B139F-5CB7-431F-818C-249D0EFA422E",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(electric) current \/ flow of electrons \/ voltage",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "9B15D95D-9C20-4625-A51E-99B0AD311522",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(current) proportional to glucose, quantity \/ concentration",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "6",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "EDF4B495-B20D-4D99-A2F6-2EFFC8122AC4",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "digital \/ numerical, reading (on screen) © UCLES 2022 Page 13 of 19",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 4,
+          "maxAwardable" : 4,
+          "text" : "A biosensor is used to measure blood glucose concentration to check that it is within the normal range. Describe how a glucose biosensor works."
+        }
+      ],
+      "text" : ""
+    },
+    {
+      "crops" : [
+
+      ],
+      "id" : "E52BF15D-4BF1-4D8C-B437-035039EC43C1",
+      "number" : 7,
+      "parts" : [
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 16,
+              "rect" : [
+                43.606300000000005,
+                523.0834000000002,
+                521.6697,
+                149.70899999999995
+              ]
+            },
+            {
+              "pageNumber" : 17,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "EEAE1347-CB63-4D18-8C4E-F36EC39CE070",
+          "label" : "(a)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "B9014020-78D1-4EF6-9BF0-23F5BD0C2B0F",
+              "ignores" : [
+
+              ],
+              "marks" : 2,
+              "msRowText" : "length of DNA coding for a polypeptide ; allele alternative \/ different, form \/ version, of a gene ;",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "length of DNA coding for a polypeptide ; allele alternative \/ different, form \/ version, of a gene ;",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 2,
+          "text" : "The fruit fly, Drosophila melanogaster, usually has red eyes. A gene for eye colour has four alleles: red, apricot, honey and white. Define the terms gene and allele. gene allele www.dynamicpapers.com"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 17,
+              "rect" : [
+                43.606300000000005,
+                54.80449999999996,
+                521.6697,
+                385.1299
+              ]
+            }
+          ],
+          "id" : "DE2B79D9-91DB-4BD7-96A5-5EC3C8774954",
+          "label" : "(b)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "F54EE77F-85BD-4A99-B30A-AD915C9ECE95",
+              "ignores" : [
+
+              ],
+              "marks" : 3,
+              "msRowText" : "parents genotypes CRCH CACW gametes ( CR CH CA CW ) offspring genotypes CRCA CRCW CHCA CHCW ; offspring phenotypes red eyes (red eyes) apricot eyes honey eyes ; ratio 2 : 1 : 1 ;",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "parents genotypes CRCH CACW gametes ( CR CH CA CW ) offspring genotypes CRCA CRCW CHCA CHCW ; offspring phenotypes red eyes (red eyes) apricot eyes honey eyes ; ratio 2 : 1 : 1 ;",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "text" : "The allele for red eyes, CR, is dominant to the other three alleles. The allele for apricot eyes, CA, is dominant to the allele for honey eyes, CH The allele for white eyes, CW, is recessive to the other three alleles. Construct a genetic diagram to show the genotypes, phenotypes and ratio of the offspring from a cross between a fruit fly with red eyes, CRCH, and a fruit fly with apricot eyes, CACW parents phenotypes red eyes apricot eyes parents genotypes CRCH CACW gametes offspring genotypes offspring phenotypes ratio"
+        },
+        {
+          "answerKind" : "numeric",
+          "crops" : [
+            {
+              "pageNumber" : 17,
+              "rect" : [
+                43.606300000000005,
+                432.7474,
+                521.6697,
+                46.192999999999984
+              ]
+            },
+            {
+              "pageNumber" : 18,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "54B71767-2981-4BEA-B0C4-41AEBD1C9E6E",
+          "label" : "(c)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "E14D7C34-802C-4B79-83AA-E666934A4D5E",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "cross with, white-eyed fly \/ CWCW any two from:",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "D598019B-C4F9-4EBC-8964-1831AEB0ED15",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "if all red-eyed then CRCR",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "2AEC40E1-5CA8-4A0F-81FD-34C5355A7224",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "if (some red-eyed and) some apricot-eyed then CRCA",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "DAB8BD48-8A8D-48C4-B080-8C6B23F26CFF",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "if (some red-eyed and) some honey-eyed then CRCH",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "D8B77CEC-2718-4778-AE88-D0073AA04FD4",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "if (some red-eyed and) some white-eyed then CRCW © UCLES 2022 Page 14 of 19",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "maxAwardable" : 3,
+          "text" : "Describe how you would carry out a test cross and use it to determine the genotype of a red- eyed fruit fly. www.dynamicpapers.com"
+        }
+      ],
+      "text" : ""
+    },
+    {
+      "crops" : [
+
+      ],
+      "id" : "6681743C-3E28-4D49-B3BE-53C98CB30BE0",
+      "number" : 8,
+      "parts" : [
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 18,
+              "rect" : [
+                43.606300000000005,
+                504.0868,
+                521.6697,
+                71.69699999999995
+              ]
+            },
+            {
+              "pageNumber" : 19,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "30A3E806-79E4-44C2-9D5B-40EE7C024164",
+          "label" : "(a)(i)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "AC272ED8-0026-4613-B98E-F134066D09C7",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "habitat loss",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "11D5FB0B-8F1D-47BE-85A0-187ED4C8E1FA",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "for, agriculture \/ building \/ roads \/ forestry \/ mines \/ development",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "6C4843B1-E81B-4BCB-8738-214A3BDC0C2C",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "hunting \/ fishing",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "CF1B8332-EFFE-4861-A666-0667A03573B4",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "collecting plants",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "32641EC7-9EFB-4172-AB7E-65B9AC0307D2",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "humans aid spread of (animal \/ plant) disease",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "6",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "CB598E59-84F4-4E3A-A2AC-9D303504F66E",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "humans aid spread of, alien \/ invasive \/ competing, species",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "7",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "D9507DCB-BBBF-464D-A306-7D621F33F693",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(named) pollution \/ pesticides ",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "maxAwardable" : 3,
+          "text" : "It has been suggested that there is a correlation between the number of species becoming extinct and the size of the world human population. Suggest reasons for this possible correlation. www.dynamicpapers.com"
+        },
+        {
+          "answerKind" : "numeric",
+          "crops" : [
+            {
+              "pageNumber" : 19,
+              "rect" : [
+                43.606300000000005,
+                55.02239999999995,
+                521.6697,
+                149.6980000000001
+              ]
+            }
+          ],
+          "id" : "864F3374-F4AD-4A3A-8651-02F38B4894FC",
+          "label" : "(a)(ii)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "ECFB2BAF-C45E-47BC-8C6C-EFFFBA293A66",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "29000 7000 2000 1950 ",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "CBDF9FE9-A424-4B13-A442-A5134868A745",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "440 or 29000 7000  22000",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "50",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "16351125-C6DE-4515-BC00-93593F9AD947",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : " © UCLES 2022 Page 15 of 19",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 2,
+          "maxAwardable" : 2,
+          "text" : "Calculate the rate of species extinction per year between 1950 and 2000. Show your working. answer ="
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 19,
+              "rect" : [
+                43.606300000000005,
+                198.03340000000003,
+                521.6697,
+                58.69500000000005
+              ]
+            },
+            {
+              "pageNumber" : 20,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "F0FB09FE-9A2D-491B-B37F-48EB90B7CAFE",
+          "label" : "(b)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "0C18B4D0-C6D3-4DF5-9421-177E47C6668A",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(named) food",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "2AFABC74-3281-4302-B455-D52F8C1243BA",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(named) medicines",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "4EF9FEFC-C37A-4398-A375-F1D74FB79AAB",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "wood \/ fibres \/ paper \/ rubber",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "1C10AC81-A8C7-4B90-A8F0-4E3C3429A73B",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "genetic diversity for future use",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "2190219C-EDB1-49E7-9867-43CF61EC353C",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "science \/ technology \/ research",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "6",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "AF8AD5C5-B01F-499D-9D15-4A824B88FF71",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "education",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "7",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "8AB603E5-D6EB-4E90-B0DE-8D2ACDD580D1",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "aesthetic \/ wellbeing",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "8",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "EB444D6B-B851-4F9C-9507-F26E45CF4FBF",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(eco)tourism \/ attract visitors",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "9",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "457B156C-7BC3-4450-B76F-8DA8F4A6EB68",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "ethical \/ moral \/ stewardship",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "10",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "D0E2A82B-459F-41E4-940F-A3BC550AF247",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "local cultural significance",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "11",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "A9AA9F48-8347-4AF3-A422-F3C5DCB97A2D",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "maintain \/ protect \/ stability of, food chains \/ food webs",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "12",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "49474A17-A196-4D59-B291-959F58D5649A",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "pollination \/ ecosystem services",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "13",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "730A8AC2-0ACA-4329-912A-D962C7D75DA0",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "15 protect against, soil erosion \/ coastal erosion \/ flooding",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "14",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "E9E58DA5-FD58-4EF3-9857-6BBBE871D960",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "soil formation (named) mineral, cycles \/ recycling OR ref. to stage in cycle of named element",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "16",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "B9D59C97-7BB4-4978-9A8A-3446FFA26A87",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "climate stability © UCLES 2022 Page 16 of 19",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 7,
+          "maxAwardable" : 7,
+          "text" : "Extinction of animal and plant species reduces biodiversity. Explain why it is important to maintain biodiversity. www.dynamicpapers.com"
+        }
+      ],
+      "text" : ""
+    },
+    {
+      "crops" : [
+
+      ],
+      "id" : "6BAA3B3E-BA07-4E8C-8AD4-0CE3D27B81E7",
+      "number" : 9,
+      "parts" : [
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 20,
+              "rect" : [
+                43.606300000000005,
+                55.02239999999995,
+                521.6697,
+                517.4157000000001
+              ]
+            },
+            {
+              "pageNumber" : 21,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "C1ABBC72-80E8-470C-8B83-45F7DE18D43C",
+          "label" : "(a)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "E1D4345B-089F-46EA-AE8C-024AEA7EEA17",
+              "ignores" : [
+
+              ],
+              "marks" : 2,
+              "msRowText" : "B location of Calvin cycle ; D made of cellulose ;",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "B location of Calvin cycle ; D made of cellulose ;",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 2,
+          "text" : "Stomata are involved in both transpiration and photosynthesis in plants. Fig. 9.1 is a diagram of an open stoma, its guard cells and surrounding epidermal cells. A D B C Fig. 9.1 Complete Table 9.1 by choosing the correct letter from Fig. 9.1 to match the feature stated in Table 9.1. Each letter may be used once, more than once or not at all. Table 9.1 letter feature location of Calvin cycle made mainly of cellulose www.dynamicpapers.com"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 21,
+              "rect" : [
+                43.606300000000005,
+                55.52239999999995,
+                521.6697,
+                71.19500000000005
+              ]
+            },
+            {
+              "pageNumber" : 22,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "528BBD7B-0607-437E-88D2-5FBEC1C15CF0",
+          "label" : "(b)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "8CFBE2B8-3DD7-4B58-98F8-AD8077C51A69",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "H+ pumped, out of guard cell \/ into cell wall of guard cell",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "C27AEB41-2CB0-4A29-9B29-EFAD6F4FD1F2",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "inside of cell becomes (relatively) negatively charged",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "73DBD879-CE6A-4522-9EC0-26710DE81C91",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "K+ enters cell by facilitated diffusion",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "5B472438-798C-4CB1-94D0-CDB15C7D95F0",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "water potential of cell decreases",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "3A498AF6-0486-4CBE-BACC-429956EE4FAD",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "water enters cell by osmosis",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "6",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "C35109AE-1E8C-4B1B-9FBF-5D879B446E28",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "cell, expands \/ increases in volume \/ becomes turgid",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "7",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "7E627BBD-4BF5-4C70-A1EE-A43927CB99EF",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "stoma opens due to thick inner wall © UCLES 2022 Page 17 of 19",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 4,
+          "maxAwardable" : 4,
+          "text" : "The opening and closing of stomata are due to changes in environmental conditions. Hydrogen ions (H+) and potassium ions (K+) are involved in the opening of stomata. Describe how hydrogen ions and potassium ions are involved in the opening of a stoma. www.dynamicpapers.com"
+        }
+      ],
+      "text" : ""
+    },
+    {
+      "crops" : [
+
+      ],
+      "id" : "369D5205-E586-4023-8A9E-4113F01BD1D7",
+      "number" : 10,
+      "parts" : [
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 22,
+              "rect" : [
+                43.606300000000005,
+                55.02239999999995,
+                521.6697,
+                58.75
+              ]
+            }
+          ],
+          "id" : "E3C210DD-103F-426E-AEE1-DF54FD6BF074",
+          "label" : "(a)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "7C2E3881-4690-4300-9A9B-3092E23B971B",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "transmits impulses from CNS to effector and transmits impulses from, receptors \/ (named) sense organs, to CNS plus two from: motor sensory",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "42A06697-40DE-459D-9216-C616C0BA71CA",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "cell body at end of, neurone \/ axon and cell body, in middle of \/ part-way along, neurone OR cell body not at end of, neurone \/ axon",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "9571D2A6-A76D-412E-8031-8EA0BE411DB4",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "cell body in, CNS \/ brain \/ spinal cord and cell body in (dorsal root) ganglion",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "5434496A-CEE7-41BF-800C-673AE7475741",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "long axon OR axon and short axon OR axon and dendron",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "7AD534A9-271C-40D8-A16A-CFE55AC88B5A",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "dendrites attached to cell body and dendrites attached to dendron",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "maxAwardable" : 3,
+          "text" : "Motor neurones and sensory neurones have different roles in nervous coordination. Contrast the structure and function of sensory neurones and motor neurones."
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 22,
+              "rect" : [
+                43.606300000000005,
+                335.5004000000004,
+                521.6697,
+                292.05549999999954
+              ]
+            },
+            {
+              "pageNumber" : 23,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "5524B7FF-FC67-4FAC-84D7-13BA168CCD12",
+          "label" : "(b)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "6BC3840B-ACC5-43DD-A912-1C2986493C0F",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "no myelin slow and myelin fast(er) \/ myelin increases speed",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "4D560A5B-FD3B-4D47-BF13-7BEE7316FCE6",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "no myelin = 0.5–2 m s–1 and with myelin > 5 \/ up to 120 m s–1",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "8557078D-6B11-40CB-BE33-D5B3EE3B7F78",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "as axon diameter increases speed increases",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "A0698612-4114-45B7-B212-14AB9C230A29",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "diameter (+ units once) and speed (+ units once) for two neurones © UCLES 2022 Page 18 of 19",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "maxAwardable" : 3,
+          "text" : "Mammals have many types of neurones, which vary in axon diameter and myelination. Table 10.1 shows the axon diameter and mean impulse transmission speed of four different types of mammalian neurone. Table 10.1 neurone type myelination mean axon diameter mean impulse \/ µm transmission speed \/ m s–1 motor α 3 13.0–20.0 80–120 motor β 3 6.0–12.0 35–75 motor δ 3 1.0–5.0 5–35 motor C 7 0.2–1.5 0.5–2.0 Using the data shown in Table 10.1, comment on the relationship between: myelination and mean impulse transmission speed axon diameter and mean impulse transmission speed. www.dynamicpapers.com"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 23,
+              "rect" : [
+                43.606300000000005,
+                55.02239999999995,
+                521.6697,
+                427.49860000000007
+              ]
+            },
+            {
+              "pageNumber" : 24,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                788.4674146
+              ]
+            }
+          ],
+          "id" : "0EEFDD58-9D45-40E4-BD94-7F312D9B0561",
+          "label" : "(c)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "37A94C61-8259-4C80-880B-801FFCDF2E38",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "Na+ \/ sodium, channels already open OR Na+ has already entered neurone OR no more Na+ channels to open OR less Na+ outside to diffuse in OR less steep Na+ concentration gradient B – any one reason from:",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "6DD01267-7EFB-4FF0-B623-E264CFE9C0D9",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "sodium channels are, inactive \/ unresponsive OR potassium channels are open OR membrane is, impermeable \/ less permeable, to Na+ OR membrane is more permeable to K+ C – any one reason from:",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "8489693E-0E68-4A99-ACCC-9DEE891203F6",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "harder to reach threshold OR potassium channels are (still) open OR sodium-potassium pumps need to restore the resting potential",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "EC3585AC-0E8B-4700-B1AA-83D715B85000",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "hyperpolarisation at C © UCLES 2022 Page 19 of 19",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "maxAwardable" : 3,
+          "text" : "Fig. 10.1 is a graph of an action potential in a mammalian neurone. A B C +40 +20 0 membrane –20 potential \/ mV – 40 –60 –80 0 0 1 2 3 4 5 time \/ ms Fig. 10.1 With reference to Fig. 10.1 suggest why: no further action potential can occur during A and B it is difficult for a further action potential to occur during C. www.dynamicpapers.com BLANK PAGE The boundaries and names shown, the designations used and the presentation of material on any maps contained in this question paper\/insert do not imply official endorsement or acceptance by Cambridge Assessment International Education concerning the legal status of any country, territory, or area or any of its authorities, or of the delimitation of its frontiers or boundaries. Permission to reproduce items where third-party owned material protected by copyright is included has been sought and cleared where possible. Every reasonable effort has been made by the publisher (UCLES) to trace copyright holders, but if any items requiring clearance have unwittingly been included, the publisher will be pleased to make amends at the earliest possible opportunity. To avoid the issue of disclosure of answer-related information to candidates, all copyright acknowledgements are reproduced online in the Cambridge Assessment International Education Copyright Acknowledgements Booklet. This is produced for each series of examinations and is freely available to download Cambridge Assessment International Education is part of Cambridge Assessment. Cambridge Assessment is the brand name of the University of Cambridge Local Examinations Syndicate (UCLES), which is a department of the University of Cambridge."
+        }
+      ],
+      "text" : ""
+    }
+  ],
+  "schemaVersion" : 1,
+  "session" : "May\/June",
+  "syllabus" : "9700",
+  "title" : "Biology Paper 4",
+  "year" : 2022
+}

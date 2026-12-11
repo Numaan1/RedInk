@@ -19,6 +19,8 @@ struct MarkSheetView: View {
     @State private var openRow: UUID?
     @State private var celebrate = false
     @State private var shortfall = false
+    /// The examiner's wording, one tap for every point instead of one tap each.
+    @State private var showsScheme = false
 
     private var result: MarkResult {
         desk.results.result(for: openedResult.partID, in: openedResult.paperID) ?? openedResult
@@ -30,6 +32,7 @@ struct MarkSheetView: View {
         VStack(spacing: 0) {
             header
             Rule(inset: Spacing.page)
+            schemeToggle
             rows
             footer
         }
@@ -75,15 +78,44 @@ struct MarkSheetView: View {
         .padding(.bottom, Spacing.m)
     }
 
+    /// One switch for the whole scheme: open, every row shows the examiner's own
+    /// line and notes under the verdict; closed, only the marks do.
+    private var schemeToggle: some View {
+        Button {
+            withAnimation(reduceMotion ? nil : .easeOut(duration: 0.22)) { showsScheme.toggle() }
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: showsScheme ? "chevron.down" : "chevron.right")
+                    .font(.system(size: 10, weight: .semibold))
+                Text(showsScheme ? "Hide the examiner's scheme" : "The examiner's scheme")
+            }
+            .font(PaperType.marginal)
+            .tracking(PaperType.marginalTracking)
+            .foregroundStyle(Ink.inkBlue)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, Spacing.page)
+            .padding(.vertical, 9)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint(showsScheme ? "Hides the raw scheme wording under every mark"
+                                       : "Shows the raw scheme wording under every mark")
+    }
+
     private var rows: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
+                if !result.answerText.isEmpty {
+                    AnswerLine(text: result.answerText)
+                    Rule(inset: Spacing.page)
+                }
+
                 ForEach(Array(result.pointResults.enumerated()), id: \.element.id) { index, point in
                     MarkingPointRow(point: point,
                                     index: index,
                                     revealed: revealed,
                                     reduceMotion: reduceMotion,
-                                    isOpen: openRow == point.id,
+                                    isOpen: openRow == point.id || showsScheme,
                                     toggle: {
                                         withAnimation(reduceMotion ? nil : .spring(duration: 0.28, bounce: 0.12)) {
                                             openRow = openRow == point.id ? nil : point.id
@@ -281,6 +313,24 @@ private struct QuoteLine: View {
                 .font(.system(size: 17, weight: .regular, design: .serif))
                 .foregroundStyle(Ink.pencil.opacity(0.6))
         }
+    }
+}
+
+/// The words that were graded, quoted back once at the top so the marks always sit
+/// next to what earned them.
+private struct AnswerLine: View {
+    let text: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            MarginalLabel(text: "What you wrote", color: Ink.pencil)
+            Text(text)
+                .font(PaperType.quote)
+                .foregroundStyle(Ink.graphite)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.horizontal, Spacing.page)
+        .padding(.vertical, Spacing.m)
     }
 }
 

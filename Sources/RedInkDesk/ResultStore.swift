@@ -6,12 +6,12 @@ import RedInkCore
 /// given so far and the drafts it is holding. Saved sittings are not here — they are
 /// their own immutable files, because a work-in-progress document must not be able to
 /// rewrite history by accident.
-package struct PaperProgress: Codable {
-    package var paperID: UUID
-    package var results: [UUID: MarkResult] = [:]
-    package var drafts: [UUID: String] = [:]
+public struct PaperProgress: Codable {
+    public var paperID: UUID
+    public var results: [UUID: MarkResult] = [:]
+    public var drafts: [UUID: String] = [:]
 
-    package init(paperID: UUID) {
+    public init(paperID: UUID) {
         self.paperID = paperID
     }
 
@@ -19,38 +19,38 @@ package struct PaperProgress: Codable {
         case paperID, results, drafts
     }
 
-    package init(from decoder: Decoder) throws {
+    public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         paperID = try c.decode(UUID.self, forKey: .paperID)
         results = try c.decodeIfPresent([UUID: MarkResult].self, forKey: .results) ?? [:]
         drafts = try c.decodeIfPresent([UUID: String].self, forKey: .drafts) ?? [:]
     }
 
-    package var markedPartCount: Int { results.count }
-    package var earnedSoFar: Int { results.values.reduce(0) { $0 + $1.awarded } }
-    package var unresolvedCount: Int { results.values.reduce(0) { $0 + $1.stats.unclearCount } }
+    public var markedPartCount: Int { results.count }
+    public var earnedSoFar: Int { results.values.reduce(0) { $0 + $1.awarded } }
+    public var unresolvedCount: Int { results.values.reduce(0) { $0 + $1.stats.unclearCount } }
 }
 
-package struct Attempt: Identifiable, Codable {
-    package var id: UUID
-    package var date: Date
-    package var marks: Int
-    package var available: Int
-    package var unresolved: Int
+public struct Attempt: Identifiable, Codable {
+    public var id: UUID
+    public var date: Date
+    public var marks: Int
+    public var available: Int
+    public var unresolved: Int
     /// Which paper this was marked from — kept so the archive can group and name a
     /// sitting after that paper has left the shelf.
-    package var paperID: UUID
+    public var paperID: UUID
     /// The paper's own name and front-matter, copied in at the time. A sitting is
     /// read out of this record alone, so it survives the file leaving the shelf.
-    package var paperTitle: String
-    package var paperLabel: String
+    public var paperTitle: String
+    public var paperLabel: String
     /// The results are copied in, not referenced. Re-marking a part replaces it in
     /// the paper's progress, and a sitting that loses its rows as the student works
     /// is not a record of anything.
-    package var results: [MarkResult]
-    package var thumbnail: String?
+    public var results: [MarkResult]
+    public var thumbnail: String?
 
-    package init(date: Date, paper: WrittenPaper, results: [MarkResult], thumbnail: String?) {
+    public init(date: Date, paper: WrittenPaper, results: [MarkResult], thumbnail: String?) {
         id = UUID()
         self.date = date
         marks = results.reduce(0) { $0 + $1.awarded }
@@ -63,13 +63,13 @@ package struct Attempt: Identifiable, Codable {
         self.thumbnail = thumbnail
     }
 
-    package var revisionLabel: String { "\(paperLabel) · \(date.shortStamp)" }
+    public var revisionLabel: String { "\(paperLabel) · \(date.shortStamp)" }
 }
 
 @Observable
-package final class ResultStore {
-    package private(set) var progressByPaper: [UUID: PaperProgress] = [:]
-    package private(set) var sittings: [Attempt] = []
+public final class ResultStore {
+    public private(set) var progressByPaper: [UUID: PaperProgress] = [:]
+    public private(set) var sittings: [Attempt] = []
     @ObservationIgnored private var sittingsLoaded = false
     private let encoder: JSONEncoder = {
         let e = JSONEncoder()
@@ -83,39 +83,39 @@ package final class ResultStore {
         return d
     }()
 
-    package init() {}
+    public init() {}
 
-    package func load(paperID: UUID) {
+    public func load(paperID: UUID) {
         guard progressByPaper[paperID] == nil else { return }
         progressByPaper[paperID] = read(paperID) ?? PaperProgress(paperID: paperID)
     }
 
-    package func progress(_ paperID: UUID) -> PaperProgress {
+    public func progress(_ paperID: UUID) -> PaperProgress {
         progressByPaper[paperID] ?? PaperProgress(paperID: paperID)
     }
 
-    package func result(for partID: UUID, in paperID: UUID) -> MarkResult? {
+    public func result(for partID: UUID, in paperID: UUID) -> MarkResult? {
         progress(paperID).results[partID]
     }
 
-    package func draft(for partID: UUID, in paperID: UUID) -> String {
+    public func draft(for partID: UUID, in paperID: UUID) -> String {
         progress(paperID).drafts[partID] ?? ""
     }
 
-    package func setDraft(_ text: String, for partID: UUID, in paperID: UUID) {
+    public func setDraft(_ text: String, for partID: UUID, in paperID: UUID) {
         load(paperID: paperID)
         progressByPaper[paperID]?.drafts[partID] = text
         persist(paperID)
     }
 
-    package func record(_ result: MarkResult) {
+    public func record(_ result: MarkResult) {
         load(paperID: result.paperID)
         progressByPaper[result.paperID]?.results[result.partID] = result
         progressByPaper[result.paperID]?.drafts[result.partID] = result.answerText
         persist(result.paperID)
     }
 
-    package func removeMark(for partID: UUID, in paperID: UUID) {
+    public func removeMark(for partID: UUID, in paperID: UUID) {
         load(paperID: paperID)
         progressByPaper[paperID]?.results.removeValue(forKey: partID)
         persist(paperID)
@@ -126,7 +126,7 @@ package final class ResultStore {
     /// history — and because each one is its own file, a store still holding an old
     /// copy of the paper's progress cannot overwrite them by saving.
     @discardableResult
-    package func sealAttempt(for paper: WrittenPaper, thumbnail: String?) -> Bool {
+    public func sealAttempt(for paper: WrittenPaper, thumbnail: String?) -> Bool {
         load(paperID: paper.id)
         let results = Array(progress(paper.id).results.values.sorted {
             ($0.questionNumber, $0.partLabel) < ($1.questionNumber, $1.partLabel)
@@ -144,21 +144,21 @@ package final class ResultStore {
     }
 
     /// The sittings for one paper, newest first.
-    package func attempts(for paperID: UUID) -> [Attempt] {
+    public func attempts(for paperID: UUID) -> [Attempt] {
         loadSittings()
         return sittings.filter { $0.paperID == paperID }
     }
 
     /// Every sitting on the desk, newest first. Each one carries the marks and the
     /// paper's name with it, so nothing here needs the shelf to make sense.
-    package func allAttempts() -> [Attempt] {
+    public func allAttempts() -> [Attempt] {
         loadSittings()
         return sittings
     }
 
     /// Read once per store and then kept, so a view body never walks the folder.
     /// The archive is the only place that wants every paper at once.
-    package func loadSittings(force: Bool = false) {
+    public func loadSittings(force: Bool = false) {
         guard force || !sittingsLoaded else { return }
         DeskPaths.ensureFolders()
         let names = (try? FileManager.default.contentsOfDirectory(atPath: DeskPaths.sittings.path)) ?? []

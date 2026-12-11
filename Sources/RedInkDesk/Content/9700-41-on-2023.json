@@ -1,0 +1,4266 @@
+{
+  "component" : "41",
+  "id" : "76B1151E-5262-4441-8057-8D933C8D78B8",
+  "isBundled" : true,
+  "msFileName" : "ms_w23.pdf",
+  "paperType" : "4",
+  "qpFileName" : "qp_w23.pdf",
+  "questions" : [
+    {
+      "crops" : [
+        {
+          "pageNumber" : 2,
+          "rect" : [
+            43.606300000000005,
+            55.02239999999995,
+            521.6697,
+            380.31390000000005
+          ]
+        }
+      ],
+      "id" : "FC9D784B-9B7F-41C6-8F1B-FB921822C0FF",
+      "number" : 1,
+      "parts" : [
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 2,
+              "rect" : [
+                43.606300000000005,
+                427.5883,
+                521.6697,
+                59.25600000000003
+              ]
+            }
+          ],
+          "id" : "03BE3695-4376-42D8-BB98-EF47915E72C6",
+          "label" : "(a)(i)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "A41AA1E2-0D0F-4C8B-B257-59B76706EAA9",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "msRowText" : "thylakoid(s)",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "thylakoid(s)",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 1,
+          "text" : "Identify the structures labelled A in Fig. 1.1. A"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 2,
+              "rect" : [
+                43.606300000000005,
+                479.59630000000004,
+                521.6697,
+                46.75400000000002
+              ]
+            },
+            {
+              "pageNumber" : 3,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "7100C4BA-5814-4B1F-A58D-0138F9F74DD2",
+          "label" : "(a)(ii)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "88CDD072-6CBA-4F1A-98CB-CE462990F4BD",
+              "ignores" : [
+
+              ],
+              "marks" : 4,
+              "msRowText" : "up to three descriptions (D) and one \/ two linked functions (F) D1 stacked \/ many (A \/ thylakoids) \/ large surface area ; F2 to increase light absorption ; D3 (thylakoid) membrane has, (named), pigments \/ photosystems \/ electron carriers \/ enzymes ; F4 (thylakoid membrane role is) light-dependent reaction \/ photophosphorylation \/ creates proton gradient \/ pump protons \/ chemiosmosis \/ makes ATP ; D5 (thylakoid) lumen \/ space ; F6 accumulates H+ \/ high H+ concentration ; D7 appear green (under microscope) ; F8 as \/ so, chlorophyll absorbs red and blue light ;",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "up to three descriptions (D) and one \/ two linked functions (F) D1 stacked \/ many (A \/ thylakoids) \/ large surface area ; F2 to increase light absorption ; D3 (thylakoid) membrane has, (named), pigments \/ photosystems \/ electron carriers \/ enzymes ; F4 (thylakoid membrane role is) light-dependent reaction \/ photophosphorylation \/ creates proton gradient \/ pump protons \/ chemiosmosis \/ makes ATP ; D5 (thylakoid) lumen \/ space ; F6 accumulates H+ \/ high H+ concentration ; D7 appear green (under microscope) ; F8 as \/ so, chlorophyll absorbs red and blue light ;",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 4,
+          "maxAwardable" : 4,
+          "text" : "Explain how the structure and appearance of the granum, and the components labelled A, relate to their function. www.dynamicpapers.com"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 3,
+              "rect" : [
+                43.606300000000005,
+                55.02239999999995,
+                521.6697,
+                59.25599999999997
+              ]
+            }
+          ],
+          "id" : "B4B89CAB-6CE9-4C09-B793-BA10249A00C4",
+          "label" : "(b)(i)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "8276E60E-EF9C-4EAD-B1F7-E12CA216AA49",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "msRowText" : "Calvin (cycle)",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "Calvin (cycle)",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 1,
+          "text" : "Identify the metabolic pathway labelled cycle C in Fig. 1.1. C"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 3,
+              "rect" : [
+                43.606300000000005,
+                107.03039999999999,
+                521.6697,
+                33.75199999999995
+              ]
+            }
+          ],
+          "id" : "479954E0-4FF5-4A02-A0A5-74AE8DE4999B",
+          "label" : "(b)(ii)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "AB4EB95C-F334-465B-8528-6421A0BAD890",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "no start and end, point \/ molecules",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "1DF4F48E-A252-495F-89DB-3A69D458AB0B",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "all, molecules \/ intermediates, present all the time",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "A7D661CF-C271-4854-AC47-E10A85D44237",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "ribulose bisphosphate \/ RuBP \/ 5C molecule, is regenerated",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "D671150E-15DE-43CC-9714-31A17710B67D",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "numerical detail",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 2,
+          "maxAwardable" : 2,
+          "text" : "Explain why pathway C is described as a cycle."
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 3,
+              "rect" : [
+                43.606300000000005,
+                289.0584000000001,
+                521.6697,
+                85.26000000000005
+              ]
+            }
+          ],
+          "id" : "E164634E-B6F6-4FD3-B99F-FAE1DF6DA45D",
+          "label" : "(c)(i)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "5CC047A2-0798-4E3F-B31F-24291CBC272A",
+              "ignores" : [
+
+              ],
+              "marks" : 2,
+              "msRowText" : "D: sugar \/ hexose \/ glucose \/ triose phosphate \/ carbohydrate \/ starch ;",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "D: sugar \/ hexose \/ glucose \/ triose phosphate \/ carbohydrate \/ starch ;",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 2,
+          "text" : "Identify the products of photosynthesis labelled B and D in Fig. 1.1. B D"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 3,
+              "rect" : [
+                43.606300000000005,
+                367.0704000000002,
+                521.6697,
+                46.192999999999984
+              ]
+            },
+            {
+              "pageNumber" : 4,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "B713E975-2D7C-40F4-8621-CE24473C3E41",
+          "label" : "(c)(ii)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "C9404CD0-F5E5-47B3-A3A4-C82A6D1CA3DA",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(oxygen linked to) aerobic respiration \/ oxidative phosphorylation",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "83BE31CE-D122-4BCF-95BC-B6F5A8D67002",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(glucose stated as) source \/ store, of (chemical) energy \/ ATP \/ food",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "D4D75868-298B-4A13-B6C4-6EE1C5895F4D",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "ref. to energy flow through, food chains \/ food web \/ ecosystem © UCLES 2023 Page 7 of 16 October\/November 2023",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "text" : "Suggest and explain the importance of glucose and the product labelled B in Fig. 1.1 to ecosystems. www.dynamicpapers.com"
+        }
+      ],
+      "text" : "Chloroplasts carry out photosynthesis. Fig. 1.1 shows some structural features of a chloroplast and some processes that occur within it. light CO2 stroma H2O components cycle C A make up granum product B product D chloroplast envelope Fig. 1.1"
+    },
+    {
+      "crops" : [
+        {
+          "pageNumber" : 4,
+          "rect" : [
+            43.606300000000005,
+            55.52239999999995,
+            521.6697,
+            45.692999999999984
+          ]
+        }
+      ],
+      "id" : "665BF6D5-09BC-4045-B8F8-A8578B5A4636",
+      "number" : 2,
+      "parts" : [
+        {
+          "answerKind" : "numeric",
+          "crops" : [
+            {
+              "pageNumber" : 4,
+              "rect" : [
+                43.606300000000005,
+                94.02839999999992,
+                521.6697,
+                240.69100000000003
+              ]
+            }
+          ],
+          "id" : "63628B30-A2D9-4DFD-9DA7-4B5B9D87E65D",
+          "label" : "(a)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "C9E2FACF-2129-4A7F-A126-CFB1CE9EE0FE",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "number of \/ range of (different), ecosystems \/ habitats",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "EC7512C5-F6E5-4F5C-9D32-22CBF3617A69",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "number of species and their relative abundance",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 2,
+          "text" : "Outline two other levels at which biodiversity can be measured. To calculate the genetic variation that exists within a species, scientists: obtain DNA sequences from many individuals of one species count the number of nucleotides that differ when the sequences of two individuals are compared repeat this with different pairs of individuals. This allows scientists to calculate the mean number of differences at every nucleotide position along the sequence (mean number of nucleotide differences per site)."
+        },
+        {
+          "answerKind" : "numeric",
+          "crops" : [
+            {
+              "pageNumber" : 4,
+              "rect" : [
+                43.606300000000005,
+                328.53239999999994,
+                521.6697,
+                45.692999999999984
+              ]
+            }
+          ],
+          "id" : "45A15E06-19F3-4FA7-9C39-335C954BC8EF",
+          "label" : "(b)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "91A02DCD-8979-4C8C-805E-76CC8A99E52B",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "to, store \/ contain, multiple \/ many, genome \/ DNA \/ nucleotide, sequences",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "1404A1DC-5EC9-4CB0-A86E-F8AFD6B7340F",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "to, align \/ compare \/ search, sequences",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "F7B32C4E-234C-4448-A383-ADF941B6E268",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "to, process \/ analyse \/ sort \/ calculate from, large quantities of data",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "786D0575-2046-402F-9FF4-3691BC9842E7",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "to, share \/ access, data \/ information from, others \/ elsewhere",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "E6AE5A21-7190-498A-94B3-9859E629963B",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "to save time \/ fast(er)",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "maxAwardable" : 3,
+          "text" : "Explain why scientists use databases and computers to calculate the mean number of nucleotide differences per site."
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 5,
+              "rect" : [
+                43.606300000000005,
+                55.02239999999995,
+                521.6697,
+                58.69500000000005
+              ]
+            }
+          ],
+          "id" : "BF04D253-2BF3-4513-8399-FA6A7D9FE11B",
+          "label" : "(c)(i)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "A597C5F4-905E-4782-86DB-219FA7EE55BF",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "msRowText" : "Anopheles",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "Anopheles",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 1,
+          "text" : "State the genus name of the species that shows the most genetic variation."
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 5,
+              "rect" : [
+                43.606300000000005,
+                107.03039999999999,
+                521.6697,
+                58.69500000000005
+              ]
+            },
+            {
+              "pageNumber" : 6,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "2455B1D5-4172-4711-ADDD-ABDAD27BF017",
+          "label" : "(c)(ii)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "089CDE28-36FA-40B6-9579-F44B685357F6",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "msRowText" : "three \/ 3",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "three \/ 3",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 1,
+          "text" : "State how many kingdoms of organisms are represented in Table 2.1. www.dynamicpapers.com"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 6,
+              "rect" : [
+                43.606300000000005,
+                94.02839999999992,
+                521.6697,
+                472.8834000000003
+              ]
+            }
+          ],
+          "id" : "0552B12A-5104-4D5F-8550-6F35D43B339E",
+          "label" : "(d)(i)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "8FCC25E2-E11A-40B5-8811-98AD26A66804",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "less able \/ not able, to, adapt \/ evolve",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "BCB1172C-D13C-4815-9C6D-212D7BF7BE81",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "little variation for selection to act on",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "343D516F-FA8E-443B-AD84-8F542C3C78EA",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "few(er) (potentially), useful \/ beneficial, alleles",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "7C12E89B-4E6E-40F7-AF97-9E940C2FACDC",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "all \/ most, (could be) killed by same, disease \/ selection pressure",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "648074E7-2B35-4D51-A420-9EE1EE713F23",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "if due to small population size this decreases species survival chance",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "maxAwardable" : 3,
+          "text" : "Give reasons why low genetic variation may decrease the long-term survival of a species. Fig. 2.1 shows how the International Union for the Conservation of Nature (IUCN) categorises species according to their conservation status. Common species with the lowest conservation status (least risk of extinction) are categorised as Least Concern (LC). conservation status Extinct (EX) Extinct in the Wild (EW) Critically Endangered (CR) Endangered (EN) increasing risk of extinction Vulnerable (VU) Near Threatened (NT) Least Concern (LC) Fig. 2.1"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 6,
+              "rect" : [
+                43.606300000000005,
+                559.1638000000003,
+                521.6697,
+                85.19899999999996
+              ]
+            },
+            {
+              "pageNumber" : 7,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                407.68681460000005
+              ]
+            }
+          ],
+          "id" : "FA4070D2-E0BD-442B-9837-2B751970062A",
+          "label" : "(d)(ii)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "FC14EA85-7D37-4F74-8E10-E9E0147CF5E1",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "msRowText" : "low(er) genetic variation means high(er), conservation status \/ threat \/ vulnerability \/ endangerment \/ risk of extinction",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "low(er) genetic variation means high(er), conservation status \/ threat \/ vulnerability \/ endangerment \/ risk of extinction",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 1,
+          "text" : "Question 2(d) states that ‘low genetic variation is assumed to decrease the chance of the long-term survival of a species’. Predict the relationship between genetic variation and conservation status if this assumption is true. www.dynamicpapers.com Fig. 2.2 shows the mean number of nucleotide differences per site of some species and sub-species of mammal and their conservation status. common minke whale Key brown rat CR EN wolf VU LC lion giant panda chimpanzee gorilla 0.0 0.1 0.2 mean number of nucleotide differences per site ×10–2 Fig. 2.2"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 7,
+              "rect" : [
+                43.606300000000005,
+                412.4328,
+                521.6697,
+                33.75200000000001
+              ]
+            },
+            {
+              "pageNumber" : 8,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                76.28041459999997
+              ]
+            },
+            {
+              "pageNumber" : 9,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "51B907FA-E6B4-4D7B-940A-D8EBF7CD67B3",
+          "label" : "(d)(iii)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "ABE3E47B-C246-4E9F-9746-78541A22FB2D",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "chimpanzee has, most \/ highest, genetic variation but is, EN \/ endangered",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "D38DFDA9-A97B-4AE1-AC3D-25EEF82FE63A",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "minke whale has (joint), least \/ lowest, genetic variation but is, LC \/ least concern",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "1FD3EF98-CBAD-42E5-A727-1B67452910BD",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "genetic variation, similar \/ same, but conservation status is different",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "3DCCAA29-CDFF-4A68-A064-1F35E0F12E7E",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "example",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "7A6EE82E-1564-4A96-943C-5408A162E76B",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "gorilla is, most \/ critically, endangered but has high(er) genetic variation",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "6",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "EB0B2D2E-8914-43D0-BF2F-E604DF0115CD",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "AVP ; e.g. ref. to data limited to only seven species © UCLES 2023 Page 8 of 16 October\/November 2023",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "maxAwardable" : 3,
+          "text" : "Assess whether the data in Fig. 2.2 provide support for the prediction you made in 2(d)(ii). www.dynamicpapers.com BLANK PAGE www.dynamicpapers.com"
+        }
+      ],
+      "text" : "Biodiversity can be assessed at three different levels. One of these is the genetic variation within each species."
+    },
+    {
+      "crops" : [
+        {
+          "pageNumber" : 9,
+          "rect" : [
+            43.606300000000005,
+            55.52239999999995,
+            521.6697,
+            45.192999999999984
+          ]
+        }
+      ],
+      "id" : "FD389005-1B95-4B1A-BE04-9DA868215336",
+      "number" : 3,
+      "parts" : [
+        {
+          "answerKind" : "numeric",
+          "crops" : [
+            {
+              "pageNumber" : 9,
+              "rect" : [
+                43.606300000000005,
+                94.0283999999998,
+                521.6697,
+                676.5270000000002
+              ]
+            },
+            {
+              "pageNumber" : 10,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "321A6B0A-6813-4736-9FB1-2E0C66065D4F",
+          "label" : "(a)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "0E6B043A-90F6-48E5-808B-78C5C16DB7FD",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(q2 = 440 or q2 = 0.4 ) 1100 q = √0.4 or q = 0.632455532",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "32125B88-CF55-4E4D-9968-892F211327D9",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(p = 1 – 0.632455532 or p = 0.367544468) 2pq = 2 x 0.632455532  0.367544468 or 2pq = 0.4649110641",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "78F746B7-DAC4-4265-8176-52AAAA419346",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(heterozygotes = 2pq  1100 e.g. 511.4 or 511.5 or 511.6672 ) 511 \/ 512",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "text" : "Fig. 3.1 shows Ipomoea purpurea, the common morning glory. Fig. 3.1 The gene that determines flower colour in I. purpurea has two alleles: a dominant allele that results in purple flowers a recessive allele that results in red flowers. A student recorded the flower colour of all the I. purpurea plants in a field. The student recorded 660 plants with purple flowers and 440 plants with red flowers. Assuming the Hardy-Weinberg principle applies to this population, calculate the number of plants in the field that are heterozygous. Use the equations: p + q = 1 p2 + 2pq + q2 = 1 Show your working and give your answer to the nearest whole number. number of heterozygous plants www.dynamicpapers.com"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 10,
+              "rect" : [
+                43.606300000000005,
+                55.02239999999995,
+                521.6697,
+                253.72500000000002
+              ]
+            }
+          ],
+          "id" : "85DC5EAE-7AED-444C-AE3E-B71F675878BE",
+          "label" : "(b)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "9DD23AFD-20C1-46A7-B025-5FC4F19F72E1",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "colours \/ shades \/ categories \/ phenotypes, not distinct \/ not discrete \/ overlap \/ form a (gradual) range \/ include intermediates",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "24190508-65BD-4B59-A621-C7A10FA728A3",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : ">1 \/ 4 \/ several \/ many, genes",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "4543F02E-FCCB-44B9-9EA7-2674AA1AA5C9",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "environment affects, it \/ colour \/ phenotype",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 2,
+          "maxAwardable" : 2,
+          "text" : "The Japanese morning glory, I. nil, has over 20 different flower colour phenotypes, including shades of blue, purple, red and pink. The flower colour of I. nil is controlled by at least four genes. The flower colour can change gradually after the flowers open each morning and can change with fluctuations in the carbon dioxide concentration of the surrounding air. A student concluded that the flower colour phenotype in I. nil shows continuous variation. Suggest two reasons why the student made this conclusion. 1 2"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 11,
+              "rect" : [
+                43.606300000000005,
+                54.20839999999987,
+                521.6697,
+                112.01100000000008
+              ]
+            }
+          ],
+          "id" : "CB69B9BA-74CC-4BF3-BB30-78CD7D295EB9",
+          "label" : "(c)(i)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "083C3FC9-4F91-40C0-BC69-59E66A23BD54",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(as climate changes) increase in CO2 concentration causes, stomatal aperture to decrease \/ stomata to be less open",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "BEEC7D5F-6EDF-4F55-9E90-A2F6CD43AE13",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "less water, lost \/ evaporated \/ transpired (though stomata)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "BD35FE38-CEBC-48AA-8039-D8C5C17FFA3C",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "compensates for \/ allows survival in, low water availability \/ dry conditions © UCLES 2023 Page 9 of 16 October\/November 2023",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 2,
+          "maxAwardable" : 2,
+          "text" : "In 2016, a study measured the atmospheric CO2 concentration as 400 μmol mol–1 In the future, climate change may reduce water availability and increase atmospheric CO2 concentrations in some habitats. Suggest how the stomatal response shown in Fig. 3.2 would allow I. pes-caprae to survive the effects of climate change."
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 11,
+              "rect" : [
+                43.606300000000005,
+                289.05240000000003,
+                521.6697,
+                58.69499999999999
+              ]
+            },
+            {
+              "pageNumber" : 12,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "8276F017-0EBD-4128-A356-E558F00E937A",
+          "label" : "(c)(ii)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "66D684CD-78D4-4630-AF02-F26CC27D11C4",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(abscisic acid \/ ABA) binds to receptor on, (guard) cell surface membrane",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "551E355A-F561-4A19-934D-F40CA257063E",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "H+ stops moving, out of cell \/ into cell wall",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "BABABA6B-EBF6-4986-A10C-5EDD73EDC7D3",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "Ca2+ ions enter, cytoplasm \/ cell or Ca2+ ions act as second messenger",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "382AB18A-4039-4B0D-8B7B-83252957D7F3",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "K+ ions leave cell",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "F3F0AC4A-9AED-48E4-B1DC-F9B2C164884D",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "water leaves cell, by osmosis \/ down water potential gradient",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "6",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "F7A010E5-F601-45A8-BB65-7D746B866B6E",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "less turgid \/ flaccid, guard cell(s) close stoma(ta)",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 4,
+          "maxAwardable" : 4,
+          "text" : "Under certain conditions, the closure of stomata is controlled by abscisic acid. Describe how abscisic acid causes the closure of stomata. www.dynamicpapers.com"
+        },
+        {
+          "answerKind" : "numeric",
+          "crops" : [
+            {
+              "pageNumber" : 12,
+              "rect" : [
+                43.606300000000005,
+                105.0283999999998,
+                521.6697,
+                615.1532000000002
+              ]
+            },
+            {
+              "pageNumber" : 13,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                88.7214146
+              ]
+            }
+          ],
+          "id" : "1E64A08F-272A-4334-8815-8EB9E73B543C",
+          "label" : "(d)(i)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "B978FE85-8D50-49C9-9E99-F6A30B8720FE",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "0.1, (mol) increases \/ gives higher, rate (compared to control \/ normal)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "6B211647-5547-4EE4-A938-97560FB17687",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "1(.0) and 10(.0), (mol) decrease \/ give lower, rate (compared to control \/ normal)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "FDF9DC94-EB2C-4C45-BC0E-8CB701F222F6",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "10(.0) (mol) rate, stays (approx.) constant \/ plateaus \/ does not increase, over, time \/ (6) days",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "03097A2D-F3B9-4F1D-B06B-6F4142767BF6",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "data quote comparing rate at two concentrations on one day or data quote comparing rate on two different days for 10 mol",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "maxAwardable" : 3,
+          "text" : "Scientists investigated the effect of different concentrations of abscisic acid on root elongation in seedlings of thale cress, Arabidopsis thaliana. The seedlings were divided into four groups: a control group (0.0 μmol abscisic acid) three experimental groups, each treated with a different concentration of abscisic acid: 0.1 μmol, 1.0 μmol, or 10.0 μmol. For each group of seedlings, root length was measured for six days during treatment. The rate of root elongation was calculated each day. The results are shown in Fig. 3.3. Key control (no abscisic acid) 0.1 μmol of abscisic acid 1.0 μmol of abscisic acid 10.0 μmol of abscisic acid 400 300 rate of root elongation 200 \/ μm h–1 100 0 1 2 3 4 5 6 day Fig. 3.3 www.dynamicpapers.com With reference to Fig. 3.3, describe the effect of treatment with abscisic acid on the rate of root elongation."
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 13,
+              "rect" : [
+                43.606300000000005,
+                273.0534,
+                521.6697,
+                156.204
+              ]
+            },
+            {
+              "pageNumber" : 14,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "E33A9CE6-19BD-421E-9C2F-CAC376072491",
+          "label" : "(d)(ii)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "19DF9141-7F06-4FED-9599-2F9D620E0041",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "protons \/ H+ (ions)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "2469356E-C4F6-40F6-B6C3-B11345D6896B",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "cellulose",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 2,
+          "text" : "The passage outlines the role of auxin in elongation growth in plants. Complete the passage by using the most appropriate scientific terms. The binding of auxin to receptors causes to be pumped into cell walls. This activates proteins called expansins, which disrupt the links between microfibrils. The cell walls are then able to expand. www.dynamicpapers.com"
+        }
+      ],
+      "text" : "There are more than 600 plant species in the genus Ipomoea. Many species are grown for their attractive flowers, and some species are used as crop plants."
+    },
+    {
+      "crops" : [
+        {
+          "pageNumber" : 14,
+          "rect" : [
+            43.606300000000005,
+            55.52239999999995,
+            521.6697,
+            376.5887000000001
+          ]
+        }
+      ],
+      "id" : "B65DC56E-FBEF-42A6-B1A2-41C58F7CC6E6",
+      "number" : 4,
+      "parts" : [
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 14,
+              "rect" : [
+                43.606300000000005,
+                432.16210000000007,
+                521.6697,
+                33.75200000000001
+              ]
+            }
+          ],
+          "id" : "74B11C45-AD3D-4C16-B7AE-189530DA693C",
+          "label" : "(a)(i)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "E6FD963E-818F-466B-BC63-AD8B152C64BA",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "DNA, joined \/ combined \/ made, from two \/ different, sources \/ species",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "03425DF3-88BD-4927-B23F-17D4947CA97E",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "using (named), enzymes \/ vectors or to create a, GMO \/ transgenic organism",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 2,
+          "text" : "Suggest what is meant by recombinant DNA technology."
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 14,
+              "rect" : [
+                43.606300000000005,
+                562.1821000000002,
+                521.6697,
+                33.75199999999995
+              ]
+            }
+          ],
+          "id" : "0252F9A2-7794-42A9-A48F-3E8EB0C90A2D",
+          "label" : "(a)(ii)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "0717025E-440B-4352-91DB-B5079AAF8E58",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "msRowText" : "or to see which, (gene \/ plant \/ variety \/ of A and B), works, better \/ best ;",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "or to see which, (gene \/ plant \/ variety \/ of A and B), works, better \/ best ;",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 1,
+          "text" : "Suggest why the scientists created two different types of GM potato plant."
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 14,
+              "rect" : [
+                43.606300000000005,
+                640.1941000000002,
+                521.6697,
+                33.75199999999995
+              ]
+            },
+            {
+              "pageNumber" : 15,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "B1CF69FA-70CB-4ED8-A2F2-A4DA59118CFF",
+          "label" : "(a)(iii)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "EDF312D9-40F1-42BC-8BCE-33C6EAB81E0D",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "msRowText" : "to compare \/ provide a baseline \/ as a control © UCLES 2023 Page 10 of 16 October\/November 2023",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "to compare \/ provide a baseline \/ as a control © UCLES 2023 Page 10 of 16 October\/November 2023",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 1,
+          "text" : "State why the scientists also performed the test on non-GM potato plants. www.dynamicpapers.com"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 15,
+              "rect" : [
+                43.606300000000005,
+                55.02239999999995,
+                521.6697,
+                46.192999999999984
+              ]
+            },
+            {
+              "pageNumber" : 16,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "FE83BC4B-71F1-4CB5-A56B-3BE3F2AC8BEC",
+          "label" : "(b)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "B82F6A75-571B-41D1-BE28-5B855C6B632B",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "A and B kill larvae",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "DC19717F-7487-4224-9890-20EFE34FF1C0",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "GM increases, yield of \/ food from (potatoes)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "C81933C1-7397-432B-8384-36C29BC32B5E",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "A, is best \/ kills most \/ works faster \/ should be grown \/ will provide most food",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "text" : "Discuss how the results in Table 4.1 provide information that could help to solve the global demand for food. www.dynamicpapers.com"
+        }
+      ],
+      "text" : "The potato plant, Solanum tuberosum, is an important food crop. Crop yield is reduced if the leaves of the plant are eaten by the larvae (immature stages) of the Colorado beetle, Leptinotarsa decemlineata. Crop scientists used recombinant DNA technology to create two genetically modified (GM) varieties of potato plant. These plants produce proteins that are poisonous to insects. GM potato variety A contains two new genes, SN and Bt. GM potato variety B contains two new genes, SN and OCII. The new varieties were tested by having a constant number of Colorado beetle larvae introduced to the plants at time 0 hours. The number of larvae that were alive after 24, 48 and 72 hours was recorded. The percentage of the larvae that had died in each time interval was calculated. This was repeated for potato plants that had not been genetically modified (non-GM). Table 4.1 shows the percentage of Colorado beetle larvae that had died on the GM potato plant varieties and on non-GM potato plants. Table 4.1 percentage of Colorado beetle larvae that had died type of potato plant 24 h 48 h 72 h GM potato variety A 50 93 100 GM potato variety B 37 70 93 non-GM potato 0 0 0"
+    },
+    {
+      "crops" : [
+
+      ],
+      "id" : "3B6058D5-6982-42D8-BB26-528DD9A07A91",
+      "number" : 5,
+      "parts" : [
+        {
+          "answerKind" : "numeric",
+          "crops" : [
+            {
+              "pageNumber" : 16,
+              "rect" : [
+                43.606300000000005,
+                55.02239999999995,
+                521.6697,
+                376.9708
+              ]
+            }
+          ],
+          "id" : "18739C6E-873D-489A-84F3-C9E3B486F6F0",
+          "label" : "(a)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "56025279-34F8-4B82-A273-46EF687DA673",
+              "ignores" : [
+
+              ],
+              "marks" : 2,
+              "msRowText" : "lowest: oleic acid ;",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "lowest: oleic acid ;",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 2,
+          "text" : "The respiratory quotient (RQ) values for different respiratory substrates can be calculated. Table 5.1 shows: the formulae of four respiratory substrates the number of oxygen molecules (O2) needed to completely respire each substrate to carbon dioxide and water. Table 5.1 respiratory substrate formula number of oxygen molecules needed for respiration beta-hydroxybutyric acid C4H8O3 4.5 glucose C6H12O6 6.0 malic acid C4H6O5 3.0 oleic acid C18H34O2 25.5 Using Table 5.1, name the respiratory substrate with the highest RQ and the respiratory substrate with the lowest RQ. respiratory substrate with the highest RQ respiratory substrate with the lowest RQ"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 16,
+              "rect" : [
+                43.606300000000005,
+                422.8042,
+                521.6697,
+                72.25800000000004
+              ]
+            },
+            {
+              "pageNumber" : 17,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                76.28041459999997
+              ]
+            },
+            {
+              "pageNumber" : 18,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "4F588FC0-E96F-487C-B92E-30C69F8E6CAD",
+          "label" : "(b)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "4ACE6950-A95E-483D-AD35-4890A3C7657C",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "use pyruvate",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "5BB63330-5D32-4B43-A7A4-F7616C7EC030",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "occur in, cytoplasm \/ cytosol",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "6A28682A-4E80-44D2-A655-FE3E1C45943F",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "make \/ regenerate, NAD",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "40603175-DE5B-49C2-BC57-BC78944AD92D",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "redox reaction differences:",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "5F2C364E-CEDD-4340-A6DE-382395E11206",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "lactate \/ lactic acid, made in mammals and ethanol in yeast",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "6",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "DAFA6567-3A09-4CD5-AFAF-2538FA56FB08",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "one step in mammals and two steps in yeast",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "7",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "49232509-E95F-44C5-B619-64F65C965136",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "carbon dioxide made in yeast (not in mammals)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "8",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "7ED03473-330D-40C6-8184-9EFDDF723233",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "reversible in mammals and irreversible in yeast",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 5,
+          "maxAwardable" : 5,
+          "text" : "In anaerobic conditions, the production of ATP in mammals and yeast involves glycolysis and fermentation. Describe the similarities and differences between fermentation in mammals and in yeast. www.dynamicpapers.com BLANK PAGE www.dynamicpapers.com"
+        }
+      ],
+      "text" : ""
+    },
+    {
+      "crops" : [
+        {
+          "pageNumber" : 18,
+          "rect" : [
+            43.606300000000005,
+            55.52239999999995,
+            521.6697,
+            585.2306000000001
+          ]
+        }
+      ],
+      "id" : "FA890095-5BD8-407E-B49B-BD828200F690",
+      "number" : 6,
+      "parts" : [
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 18,
+              "rect" : [
+                43.606300000000005,
+                637.801,
+                521.6697,
+                68.69400000000007
+              ]
+            },
+            {
+              "pageNumber" : 19,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "9A740695-AB59-4AF3-B6FB-50A62008C913",
+          "label" : "(a)(i)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "A8346D39-1837-4E8E-BFB6-FF1BFC929E42",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "transparent phenotype (reappears) in F2 (but not F1)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "D3467A2D-1050-4025-90B0-A987A882F17E",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "so it is, inherited \/ passed down \/ genetic \/ not environmental",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "BAFD809A-A3F6-46EA-8A8B-3148FD67716F",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "new \/ recessive, allele",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 2,
+          "maxAwardable" : 2,
+          "text" : "The fish breeder concluded that the new transparent phenotype had occurred because of a mutation. Explain how the results in Table 6.1 support this conclusion. www.dynamicpapers.com"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 19,
+              "rect" : [
+                43.606300000000005,
+                55.02239999999995,
+                521.6697,
+                58.69500000000005
+              ]
+            }
+          ],
+          "id" : "E5140C20-D374-4891-B7DD-3B2B541980EA",
+          "label" : "(a)(ii)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "9",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "BFF3957B-FDAD-49B8-96FE-4CC43342BA58",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : ": 3 : 3 : 1 ; 1 © UCLES 2023 Page 11 of 16 October\/November 2023",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 1,
+          "text" : "State the approximate whole-number ratio shown by the results in Table 6.1."
+        },
+        {
+          "answerKind" : "numeric",
+          "crops" : [
+            {
+              "pageNumber" : 19,
+              "rect" : [
+                43.606300000000005,
+                107.03039999999999,
+                521.6697,
+                45.692999999999984
+              ]
+            }
+          ],
+          "id" : "627EEC68-9315-45FA-87CC-86D9A06B5E96",
+          "label" : "(a)(iii)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "9ABF4B55-FACA-4DEC-A5DE-B01C1FF84EBE",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "two genes",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "EAC4BD37-B6FC-436A-BB48-7018525C89AA",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "on separate chromosomes \/ not linked",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "133CB5C7-9D3E-4B51-97D3-F672F4A90C2A",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "not sex-linked \/ autosomal",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "EFA63338-44D7-409A-ADB0-44B16FD1B63F",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "each gene has \/ both genes have, two alleles",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "4731EA41-0C18-4FD0-AA3C-9151C71DF0A8",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "albino \/ white stripes, is recessive (allele)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "6",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "7B93D90F-3130-429E-9A09-A23F5DB723AF",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "transparent \/ non-gold, is recessive (allele)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "7",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "A9C63910-E89B-401E-A6CB-95A145119A56",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "wild type is dominant for both genes",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 4,
+          "maxAwardable" : 4,
+          "text" : "Explain what the results in Table 6.1 show about the genes and alleles that determine the wild-type, albino and the two different transparent phenotypes in tiger barbs."
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 19,
+              "rect" : [
+                43.606300000000005,
+                406.07640000000015,
+                521.6697,
+                85.19900000000001
+              ]
+            },
+            {
+              "pageNumber" : 20,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "0128A6B1-D22C-4E51-B3B9-DDE41BFC0DF7",
+          "label" : "(b)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "CAE37888-93AA-46D4-89E1-FCDF6C190027",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "homologous chromosomes, pair up \/ form bivalents",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "A5B89FED-79F2-4746-927B-EFFDA32B9C8E",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "at prophase I",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "DD3DCFD8-B688-4D6F-B3E6-83585B3F7CA5",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "independent assortment \/ random orientation or independent segregation",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "7E5139A3-E5AE-426E-AC09-AFAA6D095DD6",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(happens) at metaphase I or at anaphase I",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "06F20F05-46F4-4B3A-9B06-6CF1D4F9C63E",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "one chromosome of (each) pair has dominant allele and one has recessive",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "6",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "9F791819-F522-4D68-BBFB-FED7705477DC",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "four, combinations \/ permutations \/ different gametes",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "7",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "753FB199-C84C-4C6A-8187-7CC5C3DA7D84",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "worked example \/ diagram © UCLES 2023 Page 12 of 16 October\/November 2023",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 4,
+          "maxAwardable" : 4,
+          "text" : "The F1 tiger barbs all looked the same but the F2 offspring showed variation. The F2 offspring showed four different phenotypes. Describe the processes that occurred during meiosis in the F1 fish that allowed this variation to occur. www.dynamicpapers.com"
+        }
+      ],
+      "text" : "The tiger barb, Puntigrus tetrazona, is a South American fish that is popular worldwide as an aquarium fish. Fig. 6.1 shows the appearance (phenotype) of a normal (wild-type) tiger barb. Fig. 6.1 Tiger barbs that show a wild-type phenotype are gold with black stripes. Tiger barbs that show an albino phenotype are gold with white stripes. In 2012, a fish breeder discovered a tiger barb with a new, transparent, phenotype. This fish had a transparent body and black stripes. The fish breeder crossed the tiger barb showing the new transparent phenotype with a tiger barb showing the albino phenotype. All the F1 offspring were wild-type. These F1 offspring were crossed with each other. Table 6.1 shows the phenotypes obtained in the F2 generation and the number of fish showing each phenotype. Table 6.1 F2 phenotype number of fish wild-type (gold with black stripes) 173 albino (gold with white stripes) 57 transparent with black stripes 58 transparent with white stripes 19"
+    },
+    {
+      "crops" : [
+        {
+          "pageNumber" : 20,
+          "rect" : [
+            43.606300000000005,
+            55.52239999999995,
+            521.6697,
+            45.692999999999984
+          ]
+        }
+      ],
+      "id" : "A8D08640-4553-4760-8CA0-DAFC259BE7C4",
+      "number" : 7,
+      "parts" : [
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 20,
+              "rect" : [
+                43.606300000000005,
+                94.02839999999992,
+                521.6697,
+                46.192999999999984
+              ]
+            }
+          ],
+          "id" : "5330B503-68CC-40BA-A0D4-347FB9F9966F",
+          "label" : "(a)(i)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "F9A69FC2-3063-4BD4-8FE9-2015A5CC39B5",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "acetylcholine, in \/ from, vesicles",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "5D9121CB-0652-42BD-8591-E47FB0BEF0BB",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "many mitochondria",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "858EA41A-B449-460C-93F8-7EDB458E1220",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "have presynaptic and postsynaptic membranes",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "A64C0E2A-EF7B-4CFA-8E6F-83D3C9E87021",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(synaptic) cleft \/ gap",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "A693B3BC-CA76-4275-8950-7275E4B87D1C",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "have receptor(s) (for ACh \/ neurotransmitter)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "6",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "01CB9EE0-43A8-4483-B426-ED4D5E39C32A",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "presynaptic, Ca2+, entry \/ channels or postsynaptic Na+, entry \/ channels",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 4,
+          "maxAwardable" : 4,
+          "text" : "Outline the similarities in structure between a neuromuscular junction and a cholinergic synapse."
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 20,
+              "rect" : [
+                43.606300000000005,
+                367.07040000000006,
+                521.6697,
+                110.65099999999995
+              ]
+            },
+            {
+              "pageNumber" : 21,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "3A2C9A68-E217-40BD-AD4D-2153EF0C4961",
+          "label" : "(a)(ii)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "78CEBBE9-DEA0-42AD-81DD-1E509FE73BF5",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "few(er) Ca2+ ions, leave sarcoplasmic reticulum \/ enter sarcoplasm",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "96CD4A44-3B52-4CC7-B71F-328E28EF3D49",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "few(er) Ca2+ ions bind to troponin",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "CF9E87A9-B6A9-4405-B2E4-43001A6EA540",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "few(er) troponin molecules change shape",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "E995C1A5-AC06-435C-8368-8D11CE6451B7",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "few(er) tropomyosin molecules move",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "E1075825-A607-4494-BCF6-04308882E3EA",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "few(er) myosin-binding sites, uncovered \/ exposed",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "6",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "BF61D790-C328-481C-AD1F-C3F5778DE719",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "few(er), actin-myosin cross bridges form \/ myosin (heads) bind to actin",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "7",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "5CE21313-52E2-4F32-947D-E14181B2CCB7",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "AVP ; e.g. lack of Pi leads to less ATP formed",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "8",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "1FA0AE07-A51E-4A03-A6ED-FCFBA051C9DD",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "AVP ; e.g. myosin-actin cross-bridges do not break \/ myosin heads do not reset",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "maxAwardable" : 3,
+          "text" : "The hydrolysis of ATP during muscle contraction releases inorganic phosphate (Pi). Calcium ions (Ca2+) can combine with Pi in the sarcoplasmic reticulum to form insoluble calcium phosphate. This may result in fewer power strokes occurring in sarcomeres. Suggest why calcium phosphate formation in the sarcoplasmic reticulum may result in fewer power strokes occurring in sarcomeres. www.dynamicpapers.com"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 21,
+              "rect" : [
+                43.606300000000005,
+                55.52239999999995,
+                521.6697,
+                469.8102000000001
+              ]
+            },
+            {
+              "pageNumber" : 22,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "56767417-C577-43EE-9C8C-A0B856FD3AD1",
+          "label" : "(b)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "1096517A-2895-411F-A3C6-BE99B7828644",
+              "ignores" : [
+
+              ],
+              "marks" : 2,
+              "msRowText" : "B: protein kinase A ;",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "B: protein kinase A ;",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 2,
+          "text" : "Adrenaline is a hormone that can affect muscle contraction. Adrenaline binds to G-protein-coupled receptors on T-tubule membranes. The cell signalling pathway that occurs in response to the binding of adrenaline is similar to the pathway that occurs in liver cells in response to the binding of glucagon. Fig. 7.1 is an outline of the cell signalling pathway of adrenaline. adrenaline receptor A T-tubule membrane activated ATP cAMP G-protein activates B cellular response including muscle contraction Fig. 7.1 Identify the molecules represented by A and B in Fig. 7.1. A B www.dynamicpapers.com"
+        }
+      ],
+      "text" : "When an impulse arrives at a neuromuscular junction, it stimulates a muscle fibre of striated muscle to contract."
+    },
+    {
+      "crops" : [
+        {
+          "pageNumber" : 22,
+          "rect" : [
+            43.606300000000005,
+            55.52239999999995,
+            521.6697,
+            32.75199999999995
+          ]
+        }
+      ],
+      "id" : "47C5E21A-212B-4786-B827-59E53BDA7732",
+      "number" : 8,
+      "parts" : [
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 22,
+              "rect" : [
+                43.606300000000005,
+                81.02639999999997,
+                521.6697,
+                230.3533
+              ]
+            }
+          ],
+          "id" : "62BA4FD5-23BE-4A1B-A33E-F504F3A59039",
+          "label" : "(a)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "95A0E2F3-C4CD-4340-8E2C-98EF38A59F56",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "msRowText" : "letter X on rising slope to the left of the angle where line plateaus",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "letter X on rising slope to the left of the angle where line plateaus",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 1,
+          "text" : "Use the letter X to identify a point on the sketch graph in Fig. 8.1 where light intensity is acting as a limiting factor on the rate of photosynthesis. rate of photosynthesis \/ arbitrary units light intensity \/ arbitrary units Fig. 8.1"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 22,
+              "rect" : [
+                43.606300000000005,
+                524.6317,
+                521.6697,
+                58.69500000000005
+              ]
+            }
+          ],
+          "id" : "4D1FA0AD-26D6-4893-853C-22DE3C8CC815",
+          "label" : "(b)(i)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "40F75C84-F427-4FB1-8306-6AD84133C087",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "msRowText" : "reverse transcriptase",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "reverse transcriptase",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 1,
+          "text" : "State the name of the enzyme that produces cDNA from an mRNA template."
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 22,
+              "rect" : [
+                43.606300000000005,
+                576.6397,
+                521.6697,
+                58.69500000000005
+              ]
+            },
+            {
+              "pageNumber" : 23,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "1A4E1C92-9907-41A8-989B-5B2D8AF2996E",
+          "label" : "(b)(ii)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "7340092A-C0E1-431E-B36E-F2B5EBCCE703",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "msRowText" : "transcription factor(s) © UCLES 2023 Page 13 of 16 October\/November 2023",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "transcription factor(s) © UCLES 2023 Page 13 of 16 October\/November 2023",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 1,
+          "text" : "State the name of the type of proteins that control gene expression in plants. www.dynamicpapers.com"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 23,
+              "rect" : [
+                43.606300000000005,
+                55.02159999999992,
+                521.6697,
+                59.194999999999936
+              ]
+            },
+            {
+              "pageNumber" : 24,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "5C191E0B-E4EE-4715-BB4F-A3556C979FF9",
+          "label" : "(b)(iii)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "A6F7E00E-FB14-4F53-BD0E-9B6E06B76086",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "in high light intensity plant can photosynthesise more",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "EE762BCE-1685-44D2-9FE7-F7D4AFBBA8DD",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "so they need (more) \/ upregulate \/ increase \/ make (more) (named) enzymes \/ proteins, for photosynthesis",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "DD043A80-6148-4E29-AC57-01330A7B3B5B",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(plus) named, enzyme \/ protein (for photosynthesis)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "B6B892D9-DB11-4C76-AF51-6B1FDE673F13",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(named) pigments to protect cells from excess light",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "B90D7852-B964-4413-8FEC-272A29CD309A",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "enzymes to make, sucrose \/ starch \/ amino acids",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "6",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "CA33314E-2BBA-4558-AE26-1CBD4A3A2E4E",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "proteins for, sucrose \/ amino acid, transport 7\/8 AVP ;; e.g. DELLA breaks down releasing, phytochrome interacting factors \/ PIF",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "maxAwardable" : 3,
+          "text" : "Suggest why more genes were switched on only in plants growing in high light intensity compared to fewer genes that were switched on only in plants growing in low light intensity. www.dynamicpapers.com"
+        }
+      ],
+      "text" : "Environmental conditions such as light intensity affect plant physiology."
+    },
+    {
+      "crops" : [
+        {
+          "pageNumber" : 24,
+          "rect" : [
+            43.606300000000005,
+            55.52239999999995,
+            521.6697,
+            336.372
+          ]
+        }
+      ],
+      "id" : "4D1F8D5D-9FC2-43BA-995E-42183447BF42",
+      "number" : 9,
+      "parts" : [
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 24,
+              "rect" : [
+                43.606300000000005,
+                488.16240000000005,
+                521.6697,
+                46.192999999999984
+              ]
+            },
+            {
+              "pageNumber" : 25,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "D85E4A3A-CDDD-4206-BF15-F9D7C8AF0C33",
+          "label" : "(a)(i)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "7A518478-A747-4A2C-899B-1CA6E7112066",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(random) mutation(s) allows detection of high frequency",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "DD738C5C-9BCE-482A-B1AA-CDD91BCECEFD",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "selection pressure is bat (predation)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "217E6026-961E-44D9-AEC0-F24D0AC4D424",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "those that can detect, high frequencies \/ bats, survive \/ don’t get eaten \/ have selective advantage \/ are selected for",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "B4B418CE-2264-4ADD-A397-E4DA1B26ED63",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "these, reproduce \/ pass on (beneficial) allele(s)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "53569D21-9567-42D1-BF4F-025E8CCE765C",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "those that can detect high sounds \/ beneficial alleles, increase (in frequency \/ in population)",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "maxAwardable" : 3,
+          "text" : "Outline how the tympanal organ of green lacewings could have evolved by natural selection. www.dynamicpapers.com"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 25,
+              "rect" : [
+                43.606300000000005,
+                55.52239999999995,
+                521.6697,
+                136.19600000000003
+              ]
+            },
+            {
+              "pageNumber" : 26,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "88352D3E-C31A-4CCA-8E7A-8DE835FA99EE",
+          "label" : "(a)(ii)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "2487AB97-E420-40F0-8672-78C329583CB3",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "ref. to receptor \/ generator, potential",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "11A7EE4D-EA0A-487E-8998-438DEB58D407",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "vesicles of (named) neurotransmitter, move towards \/ fuse with, (presynaptic) membrane",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "BE67174A-2817-4B22-9133-3836D1902921",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(named) neurotransmitter, release \/ exocytosis",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "0BA5A668-0AE4-4955-910A-8BEF1B971AFD",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "neurotransmitter binds to receptors on sensory neurone",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "B5CC905F-0E2E-4774-8094-B4092559BA69",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "Na+ \/ sodium, ions enter (sensory neurone)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "6",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "B63B0C1D-969D-41FB-A30A-7CE2F48E70F2",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "depolarisation (of membrane of sensory neurone)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "7",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "604A7728-D191-47B4-AD23-0AFC0174A034",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "ref. to threshold potential \/ all-or-nothing response © UCLES 2023 Page 14 of 16 October\/November 2023",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 4,
+          "maxAwardable" : 4,
+          "text" : "When high frequency sound is detected, the receptor cells in the tympanal organ stimulate the transmission of impulses in sensory neurones. Describe the sequence of events that results in an action potential in a sensory neurone. The first event in the sequence has been given for you. Calcium ions enter the cytoplasm of the receptor cell www.dynamicpapers.com"
+        },
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 26,
+              "rect" : [
+                43.606300000000005,
+                55.02239999999995,
+                521.6697,
+                246.06460000000015
+              ]
+            },
+            {
+              "pageNumber" : 27,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                37.110000000000014
+              ]
+            }
+          ],
+          "id" : "F5CE94A3-3F66-47BA-ACF6-64D6E750F254",
+          "label" : "(b)",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "A1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "CF7D746D-21B7-4790-AF8D-627C1486BB29",
+              "ignores" : [
+
+              ],
+              "marks" : 3,
+              "msRowText" : "S1 sympatric (speciation) ; S2 different mutations ; S3 gave, (named) phenotypic \/ behavioural, differences ; S4 which gave behavioural, isolation \/ separation ; S5 (leading to) inability to reproduce together \/ reproductive isolation \/ genetic isolation \/ no gene flow between them ; or any three from: A1 allopatric (speciation) ; A2 geographical, separation \/ barrier, in the past ; A3 different, mutations \/ selection pressures ; A4 gave, (named) phenotypic \/ behavioural, differences ; A5 inability to reproduce together \/ reproductive isolation \/ genetic isolation \/ no gene flow between them, after populations re-join ; © UCLES 2023 Page 15 of 16 October\/November 2023",
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "S1 sympatric (speciation) ; S2 different mutations ; S3 gave, (named) phenotypic \/ behavioural, differences ; S4 which gave behavioural, isolation \/ separation ; S5 (leading to) inability to reproduce together \/ reproductive isolation \/ genetic isolation \/ no gene flow between them ; or any three from: A1 allopatric (speciation) ; A2 geographical, separation \/ barrier, in the past ; A3 different, mutations \/ selection pressures ; A4 gave, (named) phenotypic \/ behavioural, differences ; A5 inability to reproduce together \/ reproductive isolation \/ genetic isolation \/ no gene flow between them, after populations re-join ; © UCLES 2023 Page 15 of 16 October\/November 2023",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 3,
+          "maxAwardable" : 3,
+          "text" : "Two species of green lacewing, C. carnea and C. downesi, evolved from a common ancestor. The two species have populations with overlapping distributions in parts of North America. Table 9.1 shows a comparison of the characteristics of overlapping populations of the two species. Table 9.1 characteristic C. carnea C. downesi breeding months June to September April to May courtship song song with a regular rhythm song with no regular rhythm colour light green dark green Suggest how speciation occurred to produce the two different species of green lacewing. www.dynamicpapers.com"
+        }
+      ],
+      "text" : "Green lacewings are a family of insects with more than 1300 species. The common green lacewing, Chrysoperla carnea, is shown in Fig. 9.1. Fig. 9.1"
+    },
+    {
+      "crops" : [
+
+      ],
+      "id" : "B876B42F-3C86-47BD-9E8B-B2B1423E0C6A",
+      "number" : 10,
+      "parts" : [
+        {
+          "answerKind" : "text",
+          "crops" : [
+            {
+              "pageNumber" : 27,
+              "rect" : [
+                43.606300000000005,
+                55.02239999999995,
+                521.6697,
+                72.197
+              ]
+            },
+            {
+              "pageNumber" : 28,
+              "rect" : [
+                43.606300000000005,
+                12.493985399999929,
+                521.6697,
+                788.4674146
+              ]
+            }
+          ],
+          "id" : "1662A6E7-1843-49E6-AB9C-57ED3F3D6F6C",
+          "label" : "",
+          "markingPoints" : [
+            {
+              "accepts" : [
+
+              ],
+              "code" : "1",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "45F3A978-1A9C-4693-863B-BA548BC96C65",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "genetic engineering \/ recombinant (DNA technology)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "2",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "DC6FAA29-9BA3-4C33-814D-3D902B2EEDFC",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(named) drug \/ treatment \/ protein, from, (GM) bacteria \/ (GM) yeast \/ (named) (GM)O",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "3",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "EF99FA1B-2A5C-479D-8291-98C09C22147F",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "make insulin (drug for diabetes)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "4",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "30760D0E-31D7-4FD1-AB6C-EF27D5A13D8B",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "make factor VIII (drug for haemophilia)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "5",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "4FA2DD79-9D1F-45C1-B894-1128DD0685A9",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "make adenosine deaminase (drug for SCID)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "6",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "A397AEDE-33BC-41B6-9324-AE8798AFCDB9",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "genetic, screening \/ diagnosis \/ testing",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "7",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "342C839A-3E0C-4FD8-B1D8-70113B9B6348",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(detect) BRCA1 \/ BRCA2",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "8",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "CB2CCE05-2DE9-48C4-8F22-D87856D0FFDF",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(detect number of repeats \/ allele for) Huntington’s",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "9",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "AB0E891C-64D3-4A91-8311-0E99C093DF29",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "(detect allele for) cystic fibrosis \/ CFTR",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "10",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "7ADD6047-5D50-445D-AC8B-CF969137FC79",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "example of action if diagnosis positive",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "11",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "882CD3F6-5F74-46D9-89E1-745C74B38EB6",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "gene therapy",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "12",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "C2392D54-5BD9-4D16-AF2F-32DCF87D60D8",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "insert \/ add, normal allele into (named), cells \/ tissue (of person)",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "13",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "3F16B958-BE64-45A5-A7CF-AA2DE037F588",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "to treat, eye disease(s) \/ LCA \/ Leber’s congenital amaurosis",
+              "topic" : "unknown"
+            },
+            {
+              "accepts" : [
+
+              ],
+              "code" : "14",
+              "dependsOn" : [
+
+              ],
+              "ecfAllowed" : false,
+              "gradingMode" : "automatic",
+              "id" : "A9C9465F-4EAD-4F99-BFE1-1A84B5B98ACC",
+              "ignores" : [
+
+              ],
+              "marks" : 1,
+              "rejects" : [
+
+              ],
+              "requiresAll" : false,
+              "statement" : "to treat SCID 15\/16 AVP ; ; e.g. ref. to help \/ develop, xenotransplantation GM \/ antigen-free, pigs \/ animals, to source, tissues \/ organs, for transplants GM plants to make vaccines GM \/ recombinant \/ DNA \/ mRNA, vaccines recombinant antibody technology other \/ different, recombinant therapeutic protein \/ genetic screening \/ gene therapy, example © UCLES 2023 Page 16 of 16",
+              "topic" : "unknown"
+            }
+          ],
+          "marks" : 7,
+          "maxAwardable" : 7,
+          "text" : "Medicine is defined as the diagnosis, treatment and prevention of disease. Outline the different ways in which genetic technology can be applied to medicine, with reference to named diseases. www.dynamicpapers.com BLANK PAGE The boundaries and names shown, the designations used and the presentation of material on any maps contained in this question paper\/insert do not imply official endorsement or acceptance by Cambridge Assessment International Education concerning the legal status of any country, territory, or area or any of its authorities, or of the delimitation of its frontiers or boundaries. Permission to reproduce items where third-party owned material protected by copyright is included has been sought and cleared where possible. Every reasonable effort has been made by the publisher (UCLES) to trace copyright holders, but if any items requiring clearance have unwittingly been included, the publisher will be pleased to make amends at the earliest possible opportunity. To avoid the issue of disclosure of answer-related information to candidates, all copyright acknowledgements are reproduced online in the Cambridge Assessment International Education Copyright Acknowledgements Booklet. This is produced for each series of examinations and is freely available to download Cambridge Assessment International Education is part of Cambridge Assessment. Cambridge Assessment is the brand name of the University of Cambridge Local Examinations Syndicate (UCLES), which is a department of the University of Cambridge."
+        }
+      ],
+      "text" : ""
+    }
+  ],
+  "schemaVersion" : 1,
+  "session" : "October\/November",
+  "syllabus" : "9700",
+  "title" : "Biology Paper 4",
+  "year" : 2023
+}

@@ -1,5 +1,6 @@
 import SwiftUI
 import PencilKit
+import UIKit
 import RedInkCore
 import RedInkDesk
 
@@ -24,6 +25,7 @@ struct PartContext {
 enum FocusSurface {
     case answer
     case ink
+    case split
 }
 
 struct AnswerPartView: View {
@@ -32,12 +34,26 @@ struct AnswerPartView: View {
     let paperID: UUID
     let partID: UUID
 
+    @AppStorage("redink.debug") private var debugMode = false
+
     @State private var answer = ""
     @State private var inkedThisSession = false
     @State private var mode: CaptureMode = .both
     @State private var sheet: MarkResult?
+    @State private var trace: DebugTrace?
     @State private var isWide = false
     @State private var focus: FocusSurface?
+    @State private var readingInk = false
+    @State private var readNote: String?
+    /// What the last read put into the answer, so pressing it again replaces its
+    /// own work instead of writing the same page twice.
+    @State private var transcribed = ""
+    /// The last read of this part's ink, and what it came back as when there was
+    /// nothing to come back as. Only the debugger shows them.
+    @State private var lastReading: HandwritingReader.Reading?
+    @State private var lastReadFailure: String?
+    /// The page the last read looked at, in shorthand — see `inkSignature`.
+    @State private var lastReadSignature = ""
     @Environment(\.scenePhase) private var scenePhase
 
     private var context: PartContext? {
@@ -76,12 +92,27 @@ struct AnswerPartView: View {
             answer = desk.results.draft(for: partID, in: paperID)
             inkedThisSession = false
             focus = nil
+            readingInk = false
+            readNote = nil
+            transcribed = ""
+            lastReading = nil
+            lastReadFailure = nil
+            lastReadSignature = ""
         }
         .sheet(item: $sheet) { result in
             if let context {
                 MarkSheetView(openedResult: result, part: context.part)
                     .presentationDetents([.medium, .large])
                     .presentationDragIndicator(.hidden)
+            }
+        }
+        // The debugger's surface, in place of the plain sheet: same mark, plus the
+        // page it was read from and the comparison behind every verdict. It carries
+        // the mark sheet inside it as a second pane, so nothing is presented over
+        // nothing — two presentations on one page is how a tap goes missing.
+        .fullScreenCover(item: $trace) { trace in
+            if let context {
+                DebugSurfaceView(trace: trace, part: context.part)
             }
         }
     }
@@ -93,9 +124,11 @@ struct AnswerPartView: View {
 
     /// A drawn part is answered in ink, so ink is enough to mark it. Everywhere else
     /// the ink is working, and marking an empty answer only teaches the student that
-    /// the app is unfair.
+    /// the app is unfair. Debug mode is the exception: there, marking reads the page
+    /// first, so ink on the canvas really is an answer waiting to be scored.
     private func canMark(_ context: PartContext) -> Bool {
-        context.part.answerKind == .drawing ? (hasInk || hasText) : hasText
+        if context.part.answerKind == .drawing { return hasInk || hasText }
+        return hasText || (debugMode && hasInk)
     }
 
     @ViewBuilder
@@ -104,7 +137,15 @@ struct AnswerPartView: View {
 
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.l) {
-                QuestionCard(part: context.part, question: context.question)
+                QuestionCard(paper: context.paper, part: context.part, question: context.question)
+
+                if debugMode {
+                    HStack(alignment: .top, spacing: Spacing.s) {
+                        MarginalLabel(text: "Trace on", color: Ink.notAwarded)
+                        Caption("Marking reads this page's ink first, then opens what it saw and how it scored it.")
+                        Spacer(minLength: 0)
+                    }
+                }
 
                 capture(context.part)
 
@@ -142,12 +183,19 @@ struct AnswerPartView: View {
                     .foregroundStyle(Ink.inkBlue)
                 MarksAvailable(marks: context.part.marks)
                 MarginalLabel(text: stripName(context.part, surface))
+                if debugMode {
+                    MarginalLabel(text: "Trace", color: Ink.notAwarded)
+                }
                 Spacer(minLength: Spacing.s)
 
                 // Rough work is not an answer, so the page that holds it does not
-                // offer to mark one. A drawn part is the exception: there the ink is
-                // what gets marked.
-                if surface == .answer || drawn {
+                // offer to mark one — until it has been read, when the ink has become
+                // an answer. A drawn part is the exception: there the ink is what gets
+                // marked.
+                if surface == .ink, !drawn {
+                    readButton(title: "Read")
+                }
+                if surface == .answer || surface == .split || drawn || hasText || debugMode {
                     Button(action: { submit(context) }) {
                         Text(marked == nil ? "Mark" : "Again")
                             .opacity(canMark(context) ? 1 : 0.4)
@@ -183,12 +231,85 @@ struct AnswerPartView: View {
                     .background(Ink.paperRaised.opacity(0.35))
 
             case .ink:
-                AnswerCanvasView(partID: partID,
-                                 initialDrawing: desk.drawings.drawing(for: partID),
-                                 onInkChanged: { newDrawing in
-                    desk.drawings.save(newDrawing, for: partID)
-                    inkedThisSession = !newDrawing.strokes.isEmpty
-                }, edgeToEdge: true)
+                VStack(spacing: 0) {
+                    if let readNote {
+                        HStack(spacing: Spacing.s) {
+                            Caption(readNote, tone: Ink.graphite)
+                            Spacer(minLength: 0)
+                        }
+                        .padding(.horizontal, Spacing.page)
+                        .padding(.vertical, 6)
+
+                        Rule()
+                    }
+
+                    AnswerCanvasView(partID: partID,
+                                     initialDrawing: desk.drawings.drawing(for: partID),
+                                     onInkChanged: { newDrawing in
+                        desk.drawings.save(newDrawing, for: partID)
+                        inkedThisSession = !newDrawing.strokes.isEmpty
+                    }, edgeToEdge: true)
+                }
+
+            case .split:
+                GeometryReader { geometry in
+                    HStack(spacing: 0) {
+                        ScrollView {
+                            QuestionCard(paper: context.paper, part: context.part, question: context.question)
+                                .padding(Spacing.page)
+                        }
+                        .frame(width: max(280, geometry.size.width * 0.44))
+
+                        Rectangle()
+                            .fill(Ink.hairline)
+                            .frame(width: 0.5)
+
+                        VStack(spacing: 0) {
+                            VStack(alignment: .leading, spacing: Spacing.s) {
+                                MarginalLabel(text: "Your answer")
+                                ScribbleField(text: $answer,
+                                              prompt: "Write or dictate with the Pencil",
+                                              onCommit: { desk.results.setDraft(answer, for: partID, in: paperID) },
+                                              fills: true)
+                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                    .padding(.horizontal, Spacing.page)
+                                    .padding(.bottom, Spacing.m)
+                            }
+                            .frame(maxWidth: .infinity, maxHeight: geometry.size.height * 0.42)
+                            .background(Ink.paperRaised.opacity(0.35))
+
+                            Rectangle()
+                                .fill(Ink.hairline)
+                                .frame(height: 0.5)
+
+                            VStack(alignment: .leading, spacing: Spacing.s) {
+                                HStack(spacing: Spacing.s) {
+                                    MarginalLabel(text: "Working")
+                                    Spacer()
+                                    if context.part.answerKind != .drawing {
+                                        readButton(title: "Read")
+                                    }
+                                }
+                                AnswerCanvasView(partID: partID,
+                                                 initialDrawing: desk.drawings.drawing(for: partID),
+                                                 onInkChanged: { newDrawing in
+                                    desk.drawings.save(newDrawing, for: partID)
+                                    inkedThisSession = !newDrawing.strokes.isEmpty
+                                })
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                .padding(.horizontal, Spacing.page)
+                                .padding(.bottom, Spacing.m)
+
+                                if let readNote {
+                                    Caption(readNote, tone: Ink.graphite)
+                                        .padding(.horizontal, Spacing.page)
+                                        .padding(.bottom, Spacing.s)
+                                }
+                            }
+                            .frame(maxWidth: .infinity, maxHeight: geometry.size.height * 0.58)
+                        }
+                    }
+                }
             }
         }
         .background(Ink.paper)
@@ -198,6 +319,7 @@ struct AnswerPartView: View {
         switch surface {
         case .answer: return part.answerKind == .drawing ? "Notes" : "Your answer"
         case .ink: return part.answerKind == .drawing ? "Your drawing" : "Working"
+        case .split: return "Question + answer"
         }
     }
 
@@ -236,6 +358,14 @@ struct AnswerPartView: View {
                 // A drawn part is answered in ink; its text box is a note, and a
                 // full page of notes is not something to offer.
                 if !drawn {
+                    if UIDevice.current.userInterfaceIdiom == .pad {
+                        Button {
+                            mode = .both
+                            focus = .split
+                        } label: { Text("Split") }
+                            .buttonStyle(StripButton(tone: Ink.pencil))
+                            .accessibilityLabel("Show the question beside the answer")
+                    }
                     Button { focus = .answer } label: { Text("Full page") }
                         .buttonStyle(StripButton(tone: Ink.pencil))
                         .accessibilityLabel("Write the answer on a full page")
@@ -268,6 +398,9 @@ struct AnswerPartView: View {
             HStack {
                 MarginalLabel(text: drawn ? "Your drawing" : "Working")
                 Spacer()
+                if !drawn {
+                    readButton(title: "Read my writing")
+                }
                 Button { focus = .ink } label: { Text("Full page") }
                     .buttonStyle(StripButton(tone: Ink.pencil))
                     .accessibilityLabel("Write on a full page")
@@ -283,14 +416,142 @@ struct AnswerPartView: View {
 
             Caption(drawn
                     ? "Nothing here can be read by machine. Marking this part shows the scheme's rows and you tick the ones you earned."
-                    : "Working is saved with your answer. The marker does not read it.")
+                    : "The marker reads the answer box, not this page. Read my writing puts it there, where you can fix it first.")
+
+            if let readNote {
+                Caption(readNote, tone: Ink.graphite)
+            }
         }
+    }
+
+    /// The strip's read action. Ink is the instrument the hand actually wants; this
+    /// is the one place on the desk where it becomes something the marker can read.
+    @ViewBuilder
+    private func readButton(title: String) -> some View {
+        Button(action: readInk) {
+            Text(readingInk ? "Reading…" : title)
+                .opacity(hasInk && !readingInk ? 1 : 0.45)
+        }
+        .buttonStyle(StripButton(tone: Ink.inkBlue))
+        .disabled(readingInk || !hasInk)
+        .accessibilityHint("Turns the ink on this page into text in your answer")
+    }
+
+    /// Reading is asked for, never assumed: it costs a second, and the student is the
+    /// one who knows whether the page holds an answer or a diagram. The debugger is
+    /// the exception — there, marking with fresh ink on the page reads it first,
+    /// because the whole point of the run is to see the pipeline end to end.
+    private func readInk() {
+        guard !readingInk else { return }
+        let drawing = desk.drawings.drawing(for: partID)
+        guard !drawing.strokes.isEmpty else {
+            readNote = "Nothing is written on this page yet."
+            return
+        }
+
+        readingInk = true
+        readNote = nil
+
+        Task { @MainActor in
+            await performRead(on: drawing)
+        }
+    }
+
+    private func performRead(on drawing: PKDrawing) async {
+        let outcome = await HandwritingReader.read(drawing)
+        readingInk = false
+        let page = signature(of: drawing)
+        switch outcome {
+        case .success(let reading):
+            lastReadFailure = nil
+            transcribe(reading, signature: page)
+        case .failure(.nothingWritten):
+            remember(HandwritingReader.Reading.empty(of: drawing),
+                     failure: "That page has no strokes left on it.", signature: page)
+            readNote = "That page has no strokes left on it."
+        case .failure(.nothingRead(let reading)):
+            remember(reading, failure: "There is ink, but the recogniser committed to no words at all.",
+                     signature: page)
+            readNote = "Nothing could be made into words. Write a little larger and try again."
+        }
+    }
+
+    /// The page as the reader saw it, kept even when it came back empty — after a bad
+    /// read, "what did it see" is the only useful question.
+    private func remember(_ reading: HandwritingReader.Reading, failure: String, signature: String) {
+        lastReading = reading
+        lastReadFailure = failure
+        lastReadSignature = signature
+    }
+
+    /// Enough to tell that the page has new ink since the last read, without decoding
+    /// the drawing twice or comparing megabytes of stroke data.
+    private func signature(of drawing: PKDrawing) -> String {
+        let bounds = drawing.bounds
+        return "\(drawing.strokes.count):\(Int(bounds.width))x\(Int(bounds.height))@\(Int(bounds.minY))"
+    }
+
+    private var inkSignature: String {
+        signature(of: desk.drawings.drawing(for: partID))
+    }
+
+    /// The transcription lands under whatever is already typed, and a second read
+    /// replaces its own last result instead of writing the same page twice. Nothing
+    /// is scored from here — the words stay in the editable box, because a misread
+    /// "no" should be the student's correction, not the machine's verdict.
+    private func transcribe(_ reading: HandwritingReader.Reading, signature: String) {
+        var base = answer
+        if !transcribed.isEmpty, base.hasSuffix(transcribed) {
+            base = String(base.dropLast(transcribed.count))
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        transcribed = reading.text
+        answer = base.isEmpty ? reading.text : base + "\n" + reading.text
+        desk.results.setDraft(answer, for: partID, in: paperID)
+
+        lastReading = reading
+        lastReadSignature = signature
+
+        readNote = reading.confidence < 0.45
+            ? "Read \(reading.lines) line(s) and is unsure of some of them — fix what is wrong, then mark."
+            : "Read \(reading.lines) line(s) into your answer. Check them, then mark."
+
+        // The full-page canvas has no answer box on it, so the words only count once
+        // the student can see them.
+        if focus == .ink { focus = nil }
     }
 
     private func submit(_ context: PartContext) {
         saveDraft()
-        sheet = desk.mark(paper: context.paper, question: context.question,
-                          part: context.part, answer: answer)
+
+        // Debug mode marks the page, not just the box: if there is ink the reader has
+        // not looked at since it last moved, read it first so the trace covers the
+        // whole route from the pen to the mark. A drawn part is excluded — there the
+        // ink is a diagram, and reading a diagram into the notes box would only
+        // teach the student that the trace lies.
+        if debugMode, context.part.answerKind != .drawing, hasInk, inkSignature != lastReadSignature {
+            readingInk = true
+            Task { @MainActor in
+                await performRead(on: desk.drawings.drawing(for: partID))
+                recordMark(context)
+            }
+            return
+        }
+        recordMark(context)
+    }
+
+    private func recordMark(_ context: PartContext) {
+        let result = desk.mark(paper: context.paper, question: context.question,
+                               part: context.part, answer: answer)
+        if debugMode {
+            trace = DebugTraceBuilder.build(context,
+                                            answer: answer,
+                                            reading: lastReading,
+                                            readFailure: lastReadFailure,
+                                            result: result)
+        } else {
+            sheet = result
+        }
     }
 
     /// The draft is written when the page is left, not on every keystroke: keeping it
@@ -334,12 +595,17 @@ private struct StripButton: ButtonStyle {
 
 private struct Caption: View {
     let text: String
-    init(_ text: String) { self.text = text }
+    var tone: Color
+
+    init(_ text: String, tone: Color = Ink.pencil) {
+        self.text = text
+        self.tone = tone
+    }
 
     var body: some View {
         Text(text)
             .font(PaperType.body)
-            .foregroundStyle(Ink.pencil)
+            .foregroundStyle(tone)
             .fixedSize(horizontal: false, vertical: true)
     }
 }
@@ -360,8 +626,19 @@ private struct ContentUnavailableCompat: View {
 }
 
 private struct QuestionCard: View {
+    let paper: WrittenPaper
     let part: QuestionPart
     let question: StructuredQuestion
+
+    @State private var showsPrintedQuestion = false
+
+    private var printedSource: QuestionPDFSource? {
+        QuestionPDFSource(fileName: paper.qpFileName, crops: question.crops + part.crops)
+    }
+
+    private var fallbackText: String {
+        question.text == part.text ? part.text : question.text + "\n\n" + part.text
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
@@ -373,6 +650,49 @@ private struct QuestionCard: View {
                 MarksAvailable(marks: part.marks)
             }
 
+            if let source = printedSource, source.isAvailable {
+                Button { showsPrintedQuestion = true } label: {
+                    VStack(alignment: .leading, spacing: Spacing.s) {
+                        PrintedQuestionView(source: source) {
+                            ExtractedQuestionText(part: part, question: question)
+                        }
+
+                        HStack {
+                            Spacer()
+                            Label("Read full screen", systemImage: "arrow.up.left.and.arrow.down.right")
+                                .font(PaperType.body)
+                                .foregroundStyle(Ink.inkBlue)
+                        }
+                    }
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Open the printed question full screen")
+                .fullScreenCover(isPresented: $showsPrintedQuestion) {
+                    FullScreenQuestionView(
+                        source: source,
+                        title: "Question \(question.number)\(part.label)",
+                        fallbackText: fallbackText
+                    )
+                }
+            } else {
+                ExtractedQuestionText(part: part, question: question)
+            }
+        }
+        .padding(Spacing.l)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Ink.paperRaised.opacity(0.55))
+        .overlay(alignment: .leading) {
+            Rectangle().fill(Ink.marginRule).frame(width: 2)
+        }
+    }
+}
+
+private struct ExtractedQuestionText: View {
+    let part: QuestionPart
+    let question: StructuredQuestion
+
+    var body: some View {
+        Group {
             if question.text != part.text {
                 Text(question.text)
                     .font(PaperType.stemSecondary)
@@ -386,12 +706,6 @@ private struct QuestionCard: View {
                 .lineSpacing(5)
                 .foregroundStyle(Ink.graphite)
                 .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(Spacing.l)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Ink.paperRaised.opacity(0.55))
-        .overlay(alignment: .leading) {
-            Rectangle().fill(Ink.marginRule).frame(width: 2)
         }
     }
 }

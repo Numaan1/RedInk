@@ -12,9 +12,17 @@ enum PaperRoute: Hashable {
 struct QuestionIndexView: View {
     @Environment(Desk.self) private var desk
     let loaded: LoadedPaper
+    @State private var showsUnmarked = false
 
     private var paper: WrittenPaper { loaded.paper }
     private var progress: PaperProgress { desk.results.progress(paper.id) }
+    private var unmarkedCount: Int {
+        paper.allParts.filter { progress.results[$0.part.id] == nil }.count
+    }
+
+    private func visibleParts(in question: StructuredQuestion) -> [QuestionPart] {
+        question.parts.filter { !showsUnmarked || progress.results[$0.id] == nil }
+    }
 
     var body: some View {
         List {
@@ -26,9 +34,31 @@ struct QuestionIndexView: View {
                     .paperRow()
             }
 
-            ForEach(paper.questions) { question in
+            VStack(alignment: .leading, spacing: Spacing.s) {
+                Text("\(paper.allParts.count - unmarkedCount) of \(paper.allParts.count) parts marked · \(unmarkedCount) remaining")
+                    .font(PaperType.body)
+                    .foregroundStyle(Ink.pencil)
+                Picker("Show parts", selection: $showsUnmarked) {
+                    Text("All parts").tag(false)
+                    Text("Unmarked").tag(true)
+                }
+                .pickerStyle(.segmented)
+                .accessibilityIdentifier("partFilter")
+            }
+            .listRowSeparator(.hidden)
+            .paperRow()
+
+            if showsUnmarked && unmarkedCount == 0 {
+                Text("Every part has been marked. Open the marks below to review your answers and any undecided points.")
+                    .font(PaperType.body)
+                    .foregroundStyle(Ink.graphite)
+                    .listRowSeparator(.hidden)
+                    .paperRow()
+            }
+
+            ForEach(paper.questions.filter { !visibleParts(in: $0).isEmpty }) { question in
                 Section {
-                    ForEach(question.parts) { part in
+                    ForEach(visibleParts(in: question)) { part in
                         NavigationLink(value: PaperRoute.part(paper.id, part.id)) {
                             PartRow(part: part, result: progress.results[part.id],
                                     drafted: !(progress.drafts[part.id] ?? "").isEmpty

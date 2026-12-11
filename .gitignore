@@ -3,3 +3,7 @@
 xtool/
 .bsp/
 .DS_Store
+xcuserdata/
+DerivedData/
+*.pdf
+RedInk.xcodeproj/

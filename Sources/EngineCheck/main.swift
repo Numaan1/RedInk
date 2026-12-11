@@ -399,7 +399,8 @@ if let paper = demoPaper {
            warnings.isEmpty, PaperValidator.report(warnings))
     expect("every part's points sum to the printed marks",
            paper.allParts.allSatisfy { $0.part.markingPoints.reduce(0) { $0 + $1.marks } == $0.part.marks })
-    expect("the paper is the size the plan asked for", paper.allParts.count == 6 && paper.totalMarks == 13,
+    expect("the paper is the size the plan asked for, plus the plain-word handwriting question",
+           paper.allParts.count == 8 && paper.totalMarks == 18,
            "\(paper.allParts.count) parts, \(paper.totalMarks) marks")
     expect("the drawn part abstains by construction",
            paper.allParts.contains { $0.part.answerKind == .drawing && $0.part.markingPoints.allSatisfy { $0.gradingMode == .diagram } })
