@@ -28,9 +28,10 @@ jobs:
 
       - name: Install xtool (unsigned iOS build tool)
         run: |
-          curl -fsSL -o /tmp/xtool.zip "https://github.com/arloestrem/xtool/archive/refs/heads/master.zip"
+          DEFAULT_BRANCH=$(curl -s https://api.github.com/repos/arloestrem/xtool | grep default_branch | cut -d '"' -f 4)
+          curl -fsSL -o /tmp/xtool.zip "https://github.com/arloestrem/xtool/archive/refs/heads/${DEFAULT_BRANCH}.zip"
           unzip -o /tmp/xtool.zip -d /tmp/xtool-src
-          cd /tmp/xtool-src/xtool-master
+          cd /tmp/xtool-src/xtool-*
           swift build -c release
           sudo cp .build/release/xtool /usr/local/bin/xtool
 
