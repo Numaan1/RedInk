@@ -117,6 +117,7 @@ bash tools/host-check.sh
 | — | Real 9701 P2/P4/P5 imports | ⏳ | User will supply PDFs later |
 | — | Drill mode / Paper 5 timer | ⏳ | |
 | — | Local AI model system (P4) | ✅ | RedInkAI module, MLX/Core ML, integrated into marking |
+| — | Lockdown mode (iOS) | ⏳ | Screen Time + DND block during exam; Android later |
 
 ---
 

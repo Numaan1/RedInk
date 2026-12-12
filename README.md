@@ -54,6 +54,13 @@ Write answers by hand with Apple Pencil → on-device Vision OCR reads it → au
 - 6 past papers bundled as JSON (9700 Biology, 2022–2024)
 - Demo paper with **Q3** (plain-word chlorine/bromine displacement) for debugging
 
+### Lockdown Mode (iOS)
+- When a student starts a question paper, the app locks down all other apps
+- Uses Screen Time / Screen Time API to block all apps during the exam
+- Enables Do Not Disturb until the paper is submitted
+- Automatically releases the lock when the paper is completed or closed
+- Android support planned for a future release (iOS first)
+
 ---
 
 ## Quick Start
@@ -153,6 +160,7 @@ RedInk/
 | Topicals surface | ⏳ | Official syllabus headings → filter imported parts |
 | Real 9701 past papers | ⏳ | User will supply P2/P4/P5 PDFs |
 | Drill mode / Paper 5 timer | ⏳ | |
+| Lockdown mode | ⏳ | iOS Screen Time + DND block during exam; Android later |
 
 ---
 

@@ -151,6 +151,7 @@ Tests/
 | — | Real 9701 past-paper imports | ⏳ | User will supply P2/P4/P5 PDFs later |
 | — | Drill mode (topic-filtered, timed) | ⏳ | |
 | — | Paper 5 planning / timer / exam mode | ⏳ | |
+| — | Lockdown mode (iOS) | ⏳ | Screen Time + DND block during exam; Android later |
 | — | Small-screen (iPhone SE) layout checks | ⏳ | |
 | — | Info.plist keys (camera, Pencil, etc.) | ⏳ | |
 

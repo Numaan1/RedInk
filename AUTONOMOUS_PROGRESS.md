@@ -117,6 +117,12 @@
 - [ ] Results history
 - [ ] Student performance tracking
 
+### P5.5 — Lockdown Mode (iOS)
+- [ ] Screen Time API integration to block all apps during exam
+- [ ] Enable Do Not Disturb until paper is over
+- [ ] Automatically release lock when paper is completed/closed
+- [ ] Android support planned for future (iOS first)
+
 ### P6 — Reliability & UX
 - [ ] UX audit of all screens (Impeccable skill)
 - [ ] Navigation fixes
