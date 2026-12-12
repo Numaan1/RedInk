@@ -10,7 +10,7 @@ let package = Package(
         .macOS(.v14)
     ],
     products: [
-        .library(name: "RedInk", targets: ["RedInk"]),
+        .executable(name: "RedInk", targets: ["RedInk"]),
         .library(name: "RedInkCore", targets: ["RedInkCore"]),
         .library(name: "RedInkDesk", targets: ["RedInkDesk"]),
         .library(name: "RedInkImport", targets: ["RedInkImport"]),
@@ -55,7 +55,7 @@ let package = Package(
         ),
 
         // The SwiftUI app.
-        .target(
+        .executableTarget(
             name: "RedInk",
             dependencies: ["RedInkCore", "RedInkDesk", "RedInkImport", "RedInkAI"],
             swiftSettings: v5
