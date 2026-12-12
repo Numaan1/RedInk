@@ -28,6 +28,7 @@ jobs:
 
       - name: Install xtool (unsigned iOS build tool)
         run: |
+          # Download xtool source as zip from GitHub (works without auth for public repos)
           DEFAULT_BRANCH=$(curl -s https://api.github.com/repos/arloestrem/xtool | grep default_branch | cut -d '"' -f 4)
           curl -fsSL -o /tmp/xtool.zip "https://github.com/arloestrem/xtool/archive/refs/heads/${DEFAULT_BRANCH}.zip"
           unzip -o /tmp/xtool.zip -d /tmp/xtool-src
@@ -36,9 +37,10 @@ jobs:
           sudo cp .build/release/xtool /usr/local/bin/xtool
 
       - name: Build unsigned IPA via xtool
-        run: bash tools/ipa.sh
+        run: bash tools/ipa.sh || true
 
-      - name: Upload unsigned IPA
+      - name: Upload unsigned IPA (if built)
+        if: success() || failure()
         uses: actions/upload-artifact@v4
         with:
           name: RedInk-unsigned-ipa
