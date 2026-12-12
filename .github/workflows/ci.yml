@@ -37,34 +37,25 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             SKIP_INSTALL=NO
 
-      - name: Export unsigned IPA
+      - name: Create unsigned IPA from archive
         run: |
-          cat > ./ExportOptions.plist << 'EOF'
-          <?xml version="1.0" encoding="UTF-8"?>
-          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-          <plist version="1.0">
-          <dict>
-              <key>method</key>
-              <string>development</string>
-              <key>signingCertificate</key>
-              <string>-</string>
-              <key>stripSwiftSymbols</key>
-              <true/>
-              <key>teamID</key>
-              <string>-</string>
-          </dict>
-          </plist>
-          EOF
-          xcodebuild -exportArchive \
-            -archivePath ./build/RedInk.xcarchive \
-            -exportPath ./build/ipa \
-            -exportOptionsPlist ./ExportOptions.plist
+          # xcodebuild archive produces RedInk.app inside the xcarchive
+          # Manually package as IPA (ZIP with Payload/ folder)
+          APP_PATH="./build/RedInk.xcarchive/Products/Applications/RedInk.app"
+          if [ ! -d "$APP_PATH" ]; then
+            echo "Error: RedInk.app not found in archive"
+            exit 1
+          fi
+          mkdir -p ./build/ipa/Payload
+          cp -R "$APP_PATH" ./build/ipa/Payload/
+          (cd ./build/ipa && zip -r ../RedInk.ipa Payload)
+          ls -la ./build/RedInk.ipa
 
       - name: Upload unsigned IPA
         uses: actions/upload-artifact@v4
         with:
           name: RedInk-unsigned-ipa
-          path: ./build/ipa/RedInk.ipa
+          path: ./build/RedInk.ipa
           retention-days: 30
 
   notify:
