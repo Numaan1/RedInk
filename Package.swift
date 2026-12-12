@@ -29,15 +29,10 @@ let package = Package(
             resources: [
                 .copy("Content/demo_paper.json"),
                 .copy("Content/9700-41-mj-2022.json"),
-                .copy("Content/9700-41-mj-2022-qp.pdf"),
                 .copy("Content/9700-41-mj-2023.json"),
-                .copy("Content/9700-41-mj-2023-qp.pdf"),
                 .copy("Content/9700-41-mj-2024.json"),
-                .copy("Content/9700-41-mj-2024-qp.pdf"),
                 .copy("Content/9700-41-on-2022.json"),
-                .copy("Content/9700-41-on-2022-qp.pdf"),
                 .copy("Content/9700-41-on-2023.json"),
-                .copy("Content/9700-41-on-2023-qp.pdf"),
             ],
             swiftSettings: v5
         ),
