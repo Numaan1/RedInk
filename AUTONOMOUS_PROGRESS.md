@@ -17,7 +17,7 @@
 | P4 | Integrate AI verification into marking pipeline | ✅ Complete | Full-stack Engineer | RedInkAI module created; AI feedback integrated into AnswerPartView + MarkSheetView; IPA builds successfully |
 | P5 | Complete Topicals, drill mode, exam features | ⏳ Pending | Full-stack Engineer | TopicDashboardView exists but empty |
 | P6 | Improve application reliability, UI, persistence | ⏳ Pending | Full-stack Engineer | UX audit needed |
-| P7 | GitHub Actions macOS builds & artifact generation | ✅ Complete | Researcher | `.github/workflows/ci.yml` created: runs host tests + builds unsigned IPA on macOS runners; pushed to GitHub |
+| P7 | GitHub Actions macOS builds & artifact generation | ✅ Complete | Researcher | `.github/workflows/ci.yml` — runs host tests on macOS, builds unsigned IPA via `xcodebuild build -scheme RedInk -sdk iphoneos`, manually packages `.app` bundle into IPA, uploads as artifact. xtool no longer needed for CI. |
 | P8 | Expand regression testing, documentation, release readiness | ✅ Complete | Test Engineer | EngineCheck 164/164, DeskCheck 61/61, ImportCheck PASS |
 
 ---
