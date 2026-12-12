@@ -26,36 +26,45 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build RedInk for iOS (Release, unsigned)
+      - name: Archive RedInk for iOS (Release, unsigned)
         run: |
-          xcodebuild -scheme RedInk \
+          xcodebuild archive -scheme RedInk \
             -sdk iphoneos \
             -configuration Release \
+            -archivePath ./build/RedInk.xcarchive \
             -destination 'generic/platform=iOS' \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
-            -derivedDataPath ./build
+            SKIP_INSTALL=NO
 
-      - name: Create unsigned IPA
+      - name: Export unsigned IPA
         run: |
-          # An IPA is a ZIP with a Payload/ folder containing the .app
-          APP_PATH=$(find ./build -name "RedInk.app" -type d | head -1)
-          if [ -z "$APP_PATH" ]; then
-            echo "Error: RedInk.app not found in derived data"
-            exit 1
-          fi
-          echo "Found app at: $APP_PATH"
-          
-          mkdir -p ./build/ipa/Payload
-          cp -R "$APP_PATH" ./build/ipa/Payload/
-          (cd ./build/ipa && zip -r ../RedInk.ipa Payload)
-          ls -la ./build/RedInk.ipa
+          cat > ./ExportOptions.plist << 'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+              <key>method</key>
+              <string>development</string>
+              <key>signingCertificate</key>
+              <string>-</string>
+              <key>stripSwiftSymbols</key>
+              <true/>
+              <key>teamID</key>
+              <string>-</string>
+          </dict>
+          </plist>
+          EOF
+          xcodebuild -exportArchive \
+            -archivePath ./build/RedInk.xcarchive \
+            -exportPath ./build/ipa \
+            -exportOptionsPlist ./ExportOptions.plist
 
       - name: Upload unsigned IPA
         uses: actions/upload-artifact@v4
         with:
           name: RedInk-unsigned-ipa
-          path: ./build/RedInk.ipa
+          path: ./build/ipa/RedInk.ipa
           retention-days: 30
 
   notify:
