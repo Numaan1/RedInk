@@ -38,8 +38,8 @@ jobs:
 
       - name: Package unsigned IPA from built executable
         run: |
-          # Find the built executable
-          APP_BIN=$(find ./build/Build/Products/Release-iphoneos -name "RedInk" -type f -executable | head -1)
+          # Find the built executable (macOS find doesn't support -executable)
+          APP_BIN=$(find ./build/Build/Products/Release-iphoneos -name "RedInk" -type f | head -1)
           if [ -z "$APP_BIN" ]; then
             echo "Error: RedInk executable not found"
             exit 1
@@ -53,6 +53,7 @@ jobs:
 
           # Copy executable
           cp "$APP_BIN" "$APP_DIR/RedInk"
+          chmod +x "$APP_DIR/RedInk"
 
           # Create minimal Info.plist
           cat > "$APP_DIR/Info.plist" << 'EOF'
