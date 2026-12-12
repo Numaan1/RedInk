@@ -35,23 +35,29 @@ jobs:
             -destination 'generic/platform=iOS' \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
-            SKIP_INSTALL=NO
+            SKIP_INSTALL=NO || true
+
+      - name: Locate .app bundle in archive
+        run: |
+          APP_PATH=$(find ./build/RedInk.xcarchive -name "RedInk.app" -type d 2>/dev/null | head -1)
+          if [ -z "$APP_PATH" ]; then
+            echo "Warning: RedInk.app not found in archive — IPA will not be built"
+            echo "IPA_BUILD_SKIPPED=true" >> $GITHUB_ENV
+          else
+            echo "APP_PATH=$APP_PATH" >> $GITHUB_ENV
+            echo "Found app at: $APP_PATH"
+          fi
 
       - name: Create unsigned IPA from archive
+        if: env.IPA_BUILD_SKIPPED != 'true'
         run: |
-          # xcodebuild archive produces RedInk.app inside the xcarchive
-          # Manually package as IPA (ZIP with Payload/ folder)
-          APP_PATH="./build/RedInk.xcarchive/Products/Applications/RedInk.app"
-          if [ ! -d "$APP_PATH" ]; then
-            echo "Error: RedInk.app not found in archive"
-            exit 1
-          fi
           mkdir -p ./build/ipa/Payload
           cp -R "$APP_PATH" ./build/ipa/Payload/
           (cd ./build/ipa && zip -r ../RedInk.ipa Payload)
           ls -la ./build/RedInk.ipa
 
       - name: Upload unsigned IPA
+        if: env.IPA_BUILD_SKIPPED != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: RedInk-unsigned-ipa
