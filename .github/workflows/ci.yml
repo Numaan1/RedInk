@@ -26,25 +26,83 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install xtool (unsigned iOS build tool)
+      - name: Build RedInk for iOS (Release, unsigned)
         run: |
-          # Download xtool source as zip from GitHub (works without auth for public repos)
-          DEFAULT_BRANCH=$(curl -s https://api.github.com/repos/arloestrem/xtool | grep default_branch | cut -d '"' -f 4)
-          curl -fsSL -o /tmp/xtool.zip "https://github.com/arloestrem/xtool/archive/refs/heads/${DEFAULT_BRANCH}.zip"
-          unzip -o /tmp/xtool.zip -d /tmp/xtool-src
-          cd /tmp/xtool-src/xtool-*
-          swift build -c release
-          sudo cp .build/release/xtool /usr/local/bin/xtool
+          xcodebuild build -scheme RedInk \
+            -sdk iphoneos \
+            -configuration Release \
+            -derivedDataPath ./build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO
 
-      - name: Build unsigned IPA via xtool
-        run: bash tools/ipa.sh || true
+      - name: Package unsigned IPA from built executable
+        run: |
+          # Find the built executable
+          APP_BIN=$(find ./build/Build/Products/Release-iphoneos -name "RedInk" -type f -executable | head -1)
+          if [ -z "$APP_BIN" ]; then
+            echo "Error: RedInk executable not found"
+            exit 1
+          fi
+          echo "Found executable: $APP_BIN"
 
-      - name: Upload unsigned IPA (if built)
-        if: success() || failure()
+          # Create .app bundle structure
+          APP_DIR="./build/ipa/Payload/RedInk.app"
+          rm -rf "./build/ipa"
+          mkdir -p "$APP_DIR"
+
+          # Copy executable
+          cp "$APP_BIN" "$APP_DIR/RedInk"
+
+          # Create minimal Info.plist
+          cat > "$APP_DIR/Info.plist" << 'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+              <key>CFBundleDevelopmentRegion</key>
+              <string>en</string>
+              <key>CFBundleExecutable</key>
+              <string>RedInk</string>
+              <key>CFBundleIdentifier</key>
+              <string>com.chemp1.redink</string>
+              <key>CFBundleInfoDictionaryVersion</key>
+              <string>6.0</string>
+              <key>CFBundleName</key>
+              <string>RedInk</string>
+              <key>CFBundlePackageType</key>
+              <string>APPL</string>
+              <key>CFBundleShortVersionString</key>
+              <string>1.0</string>
+              <key>CFBundleVersion</key>
+              <string>1</string>
+              <key>LSRequiresIPhoneOS</key>
+              <true/>
+              <key>UIRequiredDeviceCapabilities</key>
+              <array>
+                  <string>arm64</string>
+              </array>
+              <key>UISupportedInterfaceOrientations</key>
+              <array>
+                  <string>UIInterfaceOrientationPortrait</string>
+                  <string>UIInterfaceOrientationLandscapeLeft</string>
+                  <string>UIInterfaceOrientationLandscapeRight</string>
+                  <string>UIInterfaceOrientationPortraitUpsideDown</string>
+              </array>
+          </dict>
+          </plist>
+          EOF
+
+          # Package as IPA
+          cd ./build/ipa
+          zip -r ../RedInk.ipa Payload
+          cd ../..
+          ls -la ./build/RedInk.ipa
+
+      - name: Upload unsigned IPA
         uses: actions/upload-artifact@v4
         with:
           name: RedInk-unsigned-ipa
-          path: xtool/RedInk.ipa
+          path: ./build/RedInk.ipa
           retention-days: 30
 
   notify:
