@@ -28,15 +28,11 @@ jobs:
 
       - name: Install xtool (unsigned iOS build tool)
         run: |
-          ASSET_URL=$(curl -s https://api.github.com/repos/arloestrem/xtool/releases/latest \
-            | grep browser_download_url | grep -i macos | head -1 | cut -d '"' -f 4)
-          if [ -z "$ASSET_URL" ]; then
-            echo "No macOS asset found in xtool latest release"
-            exit 1
-          fi
-          curl -fsSL -o /tmp/xtool "$ASSET_URL"
-          chmod +x /tmp/xtool
-          sudo cp /tmp/xtool /usr/local/bin/xtool
+          curl -fsSL -o /tmp/xtool.zip "https://github.com/arloestrem/xtool/archive/refs/heads/master.zip"
+          unzip -o /tmp/xtool.zip -d /tmp/xtool-src
+          cd /tmp/xtool-src/xtool-master
+          swift build -c release
+          sudo cp .build/release/xtool /usr/local/bin/xtool
 
       - name: Build unsigned IPA via xtool
         run: bash tools/ipa.sh
