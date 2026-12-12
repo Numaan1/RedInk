@@ -26,9 +26,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install xtool (Mac-free iOS build tool)
+      - name: Install xtool (unsigned iOS build tool)
         run: |
-          git clone --depth 1 https://github.com/arloestrem/xtool.git /tmp/xtool
+          GIT_TERMINAL_PROMPT=0 git -c credential.helper= clone --depth 1 https://github.com/arloestrem/xtool.git /tmp/xtool
           cd /tmp/xtool
           swift build -c release
           sudo cp .build/release/xtool /usr/local/bin/xtool
