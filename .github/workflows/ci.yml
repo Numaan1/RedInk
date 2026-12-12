@@ -28,7 +28,7 @@ jobs:
 
       - name: Install xtool (unsigned iOS build tool)
         run: |
-          GIT_TERMINAL_PROMPT=0 git -c credential.helper= clone --depth 1 https://github.com/arloestrem/xtool.git /tmp/xtool
+          svn export --force https://github.com/arloestrem/xtool/trunk /tmp/xtool
           cd /tmp/xtool
           swift build -c release
           sudo cp .build/release/xtool /usr/local/bin/xtool
