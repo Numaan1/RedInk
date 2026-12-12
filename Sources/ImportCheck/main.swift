@@ -254,7 +254,7 @@ check("a part with no scheme rows still knows what it asks",
 // coordinates, and the whole pipeline — reader, parsers, assembler — runs on
 // what comes off the bytes.
 
-#if canImport(PDFKit) && canImport(CoreText)
+#if canImport(PDFKit) && canImport(CoreText) && !os(macOS)
 import PDFKit
 import CoreText
 

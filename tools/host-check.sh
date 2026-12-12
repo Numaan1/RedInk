@@ -2,6 +2,7 @@
 # Host-side corpora — no device, no simulator. Run this before any build.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+
 if [ "$(uname)" = "Linux" ]; then
   TC=/home/_1/.local/share/swiftly/toolchains/6.4.2/usr
   export PATH="$TC/bin:$PATH"
