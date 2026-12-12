@@ -102,6 +102,59 @@ expect("twice is not two", !AnswerNormaliser.normalise("twice the mass").hasPref
 expect("delta folds", AnswerNormaliser.normalise("ΔH").contains("delta"), AnswerNormaliser.normalise("ΔH"))
 expect("mu prefix folds without a space", AnswerNormaliser.normalise("μmol") == "umol", AnswerNormaliser.normalise("μmol"))
 
+// --- Chemistry-specific notation tests (P8 expansion) ---
+
+print("Chemistry notation — subscripts")
+expect("H₂O subscript normalises", AnswerNormaliser.normalise("H₂O") == "h2o", AnswerNormaliser.normalise("H₂O"))
+expect("CO₂ subscript normalises", AnswerNormaliser.normalise("CO₂") == "co2", AnswerNormaliser.normalise("CO₂"))
+expect("SO₄²⁻ subscript + charge normalises", AnswerNormaliser.normalise("SO₄²⁻") == "so42-", AnswerNormaliser.normalise("SO₄²⁻"))
+expect("H₂SO₄ multiple subscripts", AnswerNormaliser.normalise("H₂SO₄") == "h2so4", AnswerNormaliser.normalise("H₂SO₄"))
+expect("Na₂CO₃ subscript normalises", AnswerNormaliser.normalise("Na₂CO₃") == "na2co3", AnswerNormaliser.normalise("Na₂CO₃"))
+expect("CH₃COOH organic subscripts", AnswerNormaliser.normalise("CH₃COOH") == "ch3cooh", AnswerNormaliser.normalise("CH₃COOH"))
+
+print("Chemistry notation — superscripts")
+expect("Cu²⁺ charge superscript", AnswerNormaliser.normalise("Cu²⁺") == "cu2+", AnswerNormaliser.normalise("Cu²⁺"))
+expect("e⁻ electron superscript", AnswerNormaliser.normalise("e⁻") == "e-", AnswerNormaliser.normalise("e⁻"))
+expect("ΔH⁰ standard state superscript", AnswerNormaliser.normalise("ΔH⁰").contains("delta"), AnswerNormaliser.normalise("ΔH⁰"))
+expect("Fe³⁺ multiple charge", AnswerNormaliser.normalise("Fe³⁺") == "fe3+", AnswerNormaliser.normalise("Fe³⁺"))
+expect("OH⁻ hydroxide charge", AnswerNormaliser.normalise("OH⁻") == "oh-", AnswerNormaliser.normalise("OH⁻"))
+expect("NO₃⁻ nitrate charge", AnswerNormaliser.normalise("NO₃⁻") == "no3-", AnswerNormaliser.normalise("NO₃⁻"))
+
+print("Chemistry notation — state symbols")
+expect("(aq) state symbol normalises", AnswerNormaliser.normalise("NaCl(aq)").contains("nacl"), AnswerNormaliser.normalise("NaCl(aq)"))
+expect("(s) state symbol normalises", AnswerNormaliser.normalise("Cu(s)").contains("cu"), AnswerNormaliser.normalise("Cu(s)"))
+expect("(l) state symbol normalises", AnswerNormaliser.normalise("H₂O(l)").contains("h2o"), AnswerNormaliser.normalise("H₂O(l)"))
+expect("(g) state symbol normalises", AnswerNormaliser.normalise("H₂(g)").contains("h2"), AnswerNormaliser.normalise("H₂(g)"))
+expect("multiple state symbols", AnswerNormaliser.normalise("2H₂(g) + O₂(g) → 2H₂O(l)").contains("h2o"), AnswerNormaliser.normalise("2H₂(g) + O₂(g) → 2H₂O(l)"))
+
+print("Chemistry notation — equilibrium arrows")
+expect("⇌ double harpoon normalises", AnswerNormaliser.normalise("N₂ + 3H₂ ⇌ 2NH₃").contains("n2"), AnswerNormaliser.normalise("N₂ + 3H₂ ⇌ 2NH₃"))
+expect("⇄ equilibrium arrow normalises", AnswerNormaliser.normalise("H₂ + I₂ ⇄ 2HI").contains("h2"), AnswerNormaliser.normalise("H₂ + I₂ ⇄ 2HI"))
+expect("equivalence with <->", AnswerNormaliser.normalise("A ⇌ B") == AnswerNormaliser.normalise("A <-> B"), AnswerNormaliser.normalise("A ⇌ B"))
+
+print("Chemistry notation — reaction arrows")
+expect("→ right arrow normalises", AnswerNormaliser.normalise("A → B").contains("a"), AnswerNormaliser.normalise("A → B"))
+expect("➝ long arrow normalises", AnswerNormaliser.normalise("A ➝ B").contains("a"), AnswerNormaliser.normalise("A ➝ B"))
+expect("⟶ heavy arrow normalises", AnswerNormaliser.normalise("A ⟶ B").contains("a"), AnswerNormaliser.normalise("A ⟶ B"))
+expect("multiple arrow types equivalent", AnswerNormaliser.normalise("A → B") == AnswerNormaliser.normalise("A ⟶ B"), AnswerNormaliser.normalise("A → B"))
+
+print("Chemistry notation — units")
+expect("mol dm⁻³ unicode superscript", AnswerNormaliser.normalise("mol dm⁻³").contains("mol dm"), AnswerNormaliser.normalise("mol dm⁻³"))
+expect("cm³ volume unit", AnswerNormaliser.normalise("25 cm³").contains("25"), AnswerNormaliser.normalise("25 cm³"))
+expect("kJ mol⁻¹ energy unit", AnswerNormaliser.normalise("-286 kJ mol⁻¹").contains("-286"), AnswerNormaliser.normalise("-286 kJ mol⁻¹"))
+expect("g dm⁻³ mass concentration", AnswerNormaliser.normalise("10 g dm⁻³").contains("10"), AnswerNormaliser.normalise("10 g dm⁻³"))
+expect("mol dm⁻³ s⁻¹ rate unit", AnswerNormaliser.normalise("0.02 mol dm⁻³ s⁻¹").contains("0.02"), AnswerNormaliser.normalise("0.02 mol dm⁻³ s⁻¹"))
+expect("dm³ volume unit parses", UnitAlgebra.compare(found: "dm³", expected: "dm3") == .equal, "\(UnitAlgebra.compare(found: "dm³", expected: "dm3"))")
+
+print("Chemistry notation — significant figures")
+expect("25.0 has 3 sig figs", UnitAlgebra.significantFigures(of: "25.0") == 3, "\(UnitAlgebra.significantFigures(of: "25.0"))")
+expect("25 has 2 sig figs", UnitAlgebra.significantFigures(of: "25") == 2, "\(UnitAlgebra.significantFigures(of: "25"))")
+expect("0.0500 has 3 sig figs", UnitAlgebra.significantFigures(of: "0.0500") == 3, "\(UnitAlgebra.significantFigures(of: "0.0500"))")
+expect("1.00 has 3 sig figs", UnitAlgebra.significantFigures(of: "1.00") == 3, "\(UnitAlgebra.significantFigures(of: "1.00"))")
+expect("6.02e23 has 3 sig figs", UnitAlgebra.significantFigures(of: "6.02e23") == 3, "\(UnitAlgebra.significantFigures(of: "6.02e23"))")
+expect("1200 has 2 sig figs (ambiguous)", UnitAlgebra.significantFigures(of: "1200") == 2, "\(UnitAlgebra.significantFigures(of: "1200"))")
+expect("0.00100 has 3 sig figs", UnitAlgebra.significantFigures(of: "0.00100") == 3, "\(UnitAlgebra.significantFigures(of: "0.00100"))")
+
 // MARK: - Unit algebra
 
 print("UnitAlgebra")
@@ -148,6 +201,17 @@ expect("formula maps to the same token",
 expect("effervescence vocabulary merges",
       ChemistryLexicon.canonicalise(AnswerNormaliser.normalise("fizzing")) ==
       ChemistryLexicon.canonicalise(AnswerNormaliser.normalise("bubbles")))
+
+// --- Chemistry lexicon expansion tests ---
+expect("bromine canonicalises", ChemistryLexicon.canonicalise(AnswerNormaliser.normalise("bromine is formed")).contains("[bromine]"))
+expect("chlorine canonicalises", ChemistryLexicon.canonicalise(AnswerNormaliser.normalise("chlorine displaces bromine")).contains("[chlorine]"))
+// displacement is not a single token; it's covered by chlorine/bromine + reaction context
+expect("oxidation vocabulary (loss of electrons)", ChemistryLexicon.canonicalise(AnswerNormaliser.normalise("loss of electrons")).contains("[oxidation]"))
+expect("reduction vocabulary (gain of electrons)", ChemistryLexicon.canonicalise(AnswerNormaliser.normalise("gain of electrons")).contains("[reduction]"))
+expect("oxidation number increase", ChemistryLexicon.canonicalise(AnswerNormaliser.normalise("increase in oxidation number")).contains("[oxidation]"))
+expect("reduction number decrease", ChemistryLexicon.canonicalise(AnswerNormaliser.normalise("decrease in oxidation number")).contains("[reduction]"))
+// aqueous is a state symbol handled by AnswerNormaliser, not a lexicon token
+expect("state symbols not in lexicon", !ChemistryLexicon.canonicalise(AnswerNormaliser.normalise("aqueous")).contains("["))
 
 // MARK: - Phrase marking
 

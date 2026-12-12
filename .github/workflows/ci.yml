@@ -1,0 +1,71 @@
+name: Build and Test RedInk
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  test:
+    name: Run host tests
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run host test suites
+        run: bash tools/host-check.sh
+
+  build-ios:
+    name: Build unsigned IPA (iOS)
+    runs-on: macos-latest
+    needs: test
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate Xcode project from Swift Package
+        run: swift package generate-xcodeproj
+
+      - name: Build RedInk for iOS (Release, unsigned)
+        run: |
+          xcodebuild -scheme RedInk \
+            -sdk iphoneos \
+            -configuration Release \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            -derivedDataPath ./build
+
+      - name: Create unsigned IPA
+        run: |
+          # An IPA is a ZIP with a Payload/ folder containing the .app
+          APP_PATH=$(find ./build -name "RedInk.app" -type d | head -1)
+          if [ -z "$APP_PATH" ]; then
+            echo "Error: RedInk.app not found in derived data"
+            exit 1
+          fi
+          echo "Found app at: $APP_PATH"
+          
+          mkdir -p ./build/ipa/Payload
+          cp -R "$APP_PATH" ./build/ipa/Payload/
+          (cd ./build/ipa && zip -r ../RedInk.ipa Payload)
+          ls -la ./build/RedInk.ipa
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: RedInk-unsigned-ipa
+          path: ./build/RedInk.ipa
+          retention-days: 30
+
+  notify:
+    name: Notify completion
+    runs-on: ubuntu-latest
+    needs: [test, build-ios]
+    if: always()
+    steps:
+      - name: Summarise results
+        run: |
+          echo "Test job: ${{ needs.test.result }}"
+          echo "Build job: ${{ needs.build-ios.result }}"

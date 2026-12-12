@@ -3,6 +3,7 @@ import PencilKit
 import UIKit
 import RedInkCore
 import RedInkDesk
+import RedInkAI
 
 /// Where the Pencil goes. The canvas and the text field both want the pen, and
 /// which one wins is a device question, not a code question — so the student says.
@@ -54,7 +55,11 @@ struct AnswerPartView: View {
     @State private var lastReadFailure: String?
     /// The page the last read looked at, in shorthand — see `inkSignature`.
     @State private var lastReadSignature = ""
+    @State private var aiFeedback: AIFeedback?
+    @State private var isGeneratingAI = false
     @Environment(\.scenePhase) private var scenePhase
+    
+    private let aiEngine = AIFeedbackEngine()
 
     private var context: PartContext? {
         guard let loaded = desk.paper(paperID),
@@ -101,7 +106,7 @@ struct AnswerPartView: View {
         }
         .sheet(item: $sheet) { result in
             if let context {
-                MarkSheetView(openedResult: result, part: context.part)
+                MarkSheetView(openedResult: result, part: context.part, aiFeedback: aiFeedback)
                     .presentationDetents([.medium, .large])
                     .presentationDragIndicator(.hidden)
             }
@@ -543,6 +548,25 @@ struct AnswerPartView: View {
     private func recordMark(_ context: PartContext) {
         let result = desk.mark(paper: context.paper, question: context.question,
                                part: context.part, answer: answer)
+        
+        // Generate AI feedback in background (non-blocking)
+        if aiEngine.isAvailable, !debugMode {
+            isGeneratingAI = true
+            Task { @MainActor in
+                let ocrText = lastReading?.text.isEmpty == false ? lastReading?.text : nil
+                let feedback = await aiEngine.generateFeedback(
+                    for: result,
+                    paper: context.paper,
+                    question: context.question,
+                    part: context.part,
+                    studentAnswer: answer,
+                    ocrText: ocrText
+                )
+                isGeneratingAI = false
+                if let feedback { aiFeedback = feedback }
+            }
+        }
+        
         if debugMode {
             trace = DebugTraceBuilder.build(context,
                                             answer: answer,

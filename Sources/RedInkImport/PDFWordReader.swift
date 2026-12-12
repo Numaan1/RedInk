@@ -1,5 +1,8 @@
 import Foundation
+
+#if canImport(PDFKit)
 import PDFKit
+#endif
 
 /// Turns a PDF into the word boxes the parsers read.
 ///
@@ -14,6 +17,7 @@ import PDFKit
 /// several table columns painted on one baseline, so wide lines are probed
 /// with narrow vertical selections to find the true column gaps before their
 /// words are laid out in proportion within each column.
+#if canImport(PDFKit)
 public enum PDFWordReader {
 
     public enum ReadError: LocalizedError {
@@ -51,7 +55,7 @@ public enum PDFWordReader {
                 for column in columns(of: bounds, on: page) {
                     guard let columnText = page.selection(for: column)?.string?
                         .trimmingCharacters(in: .whitespacesAndNewlines),
-                        !columnText.isEmpty else { continue }
+                          !columnText.isEmpty else { continue }
                     emitWords(columnText, in: column, page: index + 1,
                               top: box.height - column.maxY, bottom: box.height - column.minY,
                               into: &words)
@@ -175,3 +179,25 @@ public enum PDFWordReader {
     /// A line wider than this is a candidate for holding several table columns.
     private static let columnProbeWidth = 220.0
 }
+#else
+/// Stub for Linux host builds — PDFKit is not available.
+public enum PDFWordReader {
+    public enum ReadError: LocalizedError {
+        case unreadable(String)
+
+        public var errorDescription: String? {
+            switch self {
+            case .unreadable(let name): return "\(name) could not be opened as a PDF."
+            }
+        }
+    }
+
+    public static func extract(from url: URL, name: String = "The file") throws -> ImportedDocument {
+        throw ReadError.unreadable(name)
+    }
+
+    public static func extractTextLines(from url: URL, name: String = "The file") throws -> [(page: Int, text: String)] {
+        throw ReadError.unreadable(name)
+    }
+}
+#endif

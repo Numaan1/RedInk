@@ -14,6 +14,7 @@ let package = Package(
         .library(name: "RedInkCore", targets: ["RedInkCore"]),
         .library(name: "RedInkDesk", targets: ["RedInkDesk"]),
         .library(name: "RedInkImport", targets: ["RedInkImport"]),
+        .library(name: "RedInkAI", targets: ["RedInkAI"]),
     ],
     targets: [
         // Foundation-only: gradeable, testable and runnable without a device.
@@ -50,10 +51,18 @@ let package = Package(
             swiftSettings: v5
         ),
 
+        // On-device AI inference for answer feedback (P4)
+        // Foundation + MLX Swift (iOS only)
+        .target(
+            name: "RedInkAI",
+            dependencies: ["RedInkCore"],
+            swiftSettings: v5
+        ),
+
         // The SwiftUI app.
         .target(
             name: "RedInk",
-            dependencies: ["RedInkCore", "RedInkDesk", "RedInkImport"],
+            dependencies: ["RedInkCore", "RedInkDesk", "RedInkImport", "RedInkAI"],
             swiftSettings: v5
         ),
 

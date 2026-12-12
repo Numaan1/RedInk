@@ -13,11 +13,12 @@
 | | |
 |---|---|
 | **Build** | `bash tools/ipa.sh` → `xtool/RedInk.ipa` (unsigned, for LiveContainer) |
-| **Verify** | `bash tools/host-check.sh` (120+44+import tests, all green) |
+| **Verify** | `bash tools/host-check.sh` (164+61+import tests, all green) |
 | **Debug** | Shelf → 🐞 toggle → write on canvas → Mark → full trace opens |
 | **Test Q** | Demo paper Q3 (chlorine/bromine displacement) — model answers below |
 | **Mirror** | UxPlay running as `numaan-iPhone` (port 7000) |
 | **Install** | Transfer IPA → open in LiveContainer on device |
+| **AI Models** | RedInkAI module — MLX/Core ML inference, optional model download via Settings |
 
 ---
 
@@ -106,15 +107,16 @@ bash tools/host-check.sh
 |---|------|--------|----------|
 | 11 | Device gate: handwrite → mark → relaunch survive | 🔄 | IPA built, not installed on device |
 | 12 | Device loop: screenshot → fix → rebuild (batched) | 🔄 | UxPlay ready; install once, batch rebuilds |
-| 13 | UCLES importer core: `PaperAssembly → WrittenPaper` | 🔄 | Mark-sum invariant + self-assess fallback |
-| 14 | PDFKit extraction front-end | ⏳ | `page.numberOfCharacters`, `characterBounds(at:)` |
-| 15 | Import review & confirm flow | ⏳ | Copy PDFs → `DeskPaths.assets`, save JSON |
+| 13 | UCLES importer core: `PaperAssembly → WrittenPaper` | ✅ | Mark-sum invariant + self-assess fallback |
+| 14 | PDFKit extraction front-end | ✅ | `page.numberOfCharacters`, `characterBounds(at:)` |
+| 15 | Import review & confirm flow | ✅ | Copy PDFs → `DeskPaths.assets`, save JSON |
 | 16 | Topicals surface | ⏳ | Official syllabus headings → filter imported parts |
 | 17 | Printed Q + iPad split verified on device | 🔄 | Part of device loop |
 | 18 | Handwritten grading verified on device | 🔄 | Core pipeline built; needs real-device OCR quality |
 | — | Trust surfaces (bundled vs imported) | ⏳ | |
 | — | Real 9701 P2/P4/P5 imports | ⏳ | User will supply PDFs later |
 | — | Drill mode / Paper 5 timer | ⏳ | |
+| — | Local AI model system (P4) | ✅ | RedInkAI module, MLX/Core ML, integrated into marking |
 
 ---
 

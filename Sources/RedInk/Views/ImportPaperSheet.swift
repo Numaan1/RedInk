@@ -267,7 +267,11 @@ struct ImportPaperSheet: View {
 
         Section {
             Button {
-                let message = desk.papers.importAssembled(outcome.paper)
+                let message = desk.papers.importAssembled(
+                    outcome.paper,
+                    qpSourceURL: qpFile?.url,
+                    msSourceURL: msFile?.url
+                )
                 onImported(message ?? "Added \(outcome.paper.title).")
                 dismiss()
             } label: {

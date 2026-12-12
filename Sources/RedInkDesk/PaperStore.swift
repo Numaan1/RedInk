@@ -64,20 +64,25 @@ public final class PaperStore {
     /// way to delete. The printed question papers ride along too: crops render
     /// from the copy in Assets.
     private func seedBundledPaperIfNeeded() {
-        let bundled = (try? resourceBundle.urls(forResourcesWithExtension: "json",
-                                                subdirectory: nil)) ?? []
-        for source in bundled {
-            let target = DeskPaths.file(source.lastPathComponent, in: DeskPaths.papers)
-            guard let data = try? Data(contentsOf: source) else { continue }
+        let bundledJSON = (try? resourceBundle.urls(forResourcesWithExtension: "json",
+                                                    subdirectory: nil)) ?? []
+        for source in bundledJSON {
+            guard let sourceURL = source as? URL else { continue }
+            guard let fileName = sourceURL.lastPathComponent as String? else { continue }
+            let target = DeskPaths.file(fileName, in: DeskPaths.papers)
+            guard let data = try? Data(contentsOf: sourceURL) else { continue }
             if let installed = try? Data(contentsOf: target), installed == data { continue }
             try? data.write(to: target, options: .atomic)
         }
 
-        for source in (try? resourceBundle.urls(forResourcesWithExtension: "pdf",
-                                                subdirectory: nil)) ?? [] {
-            let target = DeskPaths.file(source.lastPathComponent, in: DeskPaths.assets)
+        let bundledPDF = (try? resourceBundle.urls(forResourcesWithExtension: "pdf",
+                                                   subdirectory: nil)) ?? []
+        for source in bundledPDF {
+            guard let sourceURL = source as? URL else { continue }
+            guard let fileName = sourceURL.lastPathComponent as String? else { continue }
+            let target = DeskPaths.file(fileName, in: DeskPaths.assets)
             guard !FileManager.default.fileExists(atPath: target.path),
-                  (try? FileManager.default.copyItem(at: source, to: target)) != nil else { continue }
+                  (try? FileManager.default.copyItem(at: sourceURL, to: target)) != nil else { continue }
         }
     }
 
@@ -124,9 +129,11 @@ public final class PaperStore {
     }
 
     /// A paper the importer assembled from a question paper and its mark scheme:
-    /// encode it, file it, and let the validator's verdict show on the shelf.
+    /// encode it, file it, copy the PDFs to assets, and let the validator's verdict show.
     @discardableResult
-    public func importAssembled(_ paper: WrittenPaper) -> String? {
+    public func importAssembled(_ paper: WrittenPaper,
+                                 qpSourceURL: URL? = nil,
+                                 msSourceURL: URL? = nil) -> String? {
         DeskPaths.ensureFolders()
         let data: Data
         do {
@@ -140,6 +147,21 @@ public final class PaperStore {
         } catch {
             return "Could not store \(paper.title): \(error.localizedDescription)"
         }
+
+        // Copy the source PDFs to Assets so printed question crops can render.
+        if let qpSourceURL, let qpName = paper.qpFileName, !qpName.isEmpty {
+            let qpDest = DeskPaths.file(qpName, in: DeskPaths.assets)
+            if !FileManager.default.fileExists(atPath: qpDest.path) {
+                try? FileManager.default.copyItem(at: qpSourceURL, to: qpDest)
+            }
+        }
+        if let msSourceURL, let msName = paper.msFileName, !msName.isEmpty {
+            let msDest = DeskPaths.file(msName, in: DeskPaths.assets)
+            if !FileManager.default.fileExists(atPath: msDest.path) {
+                try? FileManager.default.copyItem(at: msSourceURL, to: msDest)
+            }
+        }
+
         refresh()
 
         let issues = PaperValidator.validate(paper)

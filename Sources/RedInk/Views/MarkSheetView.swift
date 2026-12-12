@@ -1,6 +1,7 @@
 import SwiftUI
 import RedInkCore
 import RedInkDesk
+import RedInkAI
 
 /// The reward screen. One row per marking point, in the scheme's own words, with
 /// the mark written in the margin the way a teacher writes it.
@@ -14,6 +15,14 @@ struct MarkSheetView: View {
     /// showing the marks from before the tick.
     let openedResult: MarkResult
     let part: QuestionPart
+    /// Optional AI feedback to display alongside engine results.
+    let aiFeedback: AIFeedback?
+    
+    init(openedResult: MarkResult, part: QuestionPart, aiFeedback: AIFeedback? = nil) {
+        self.openedResult = openedResult
+        self.part = part
+        self.aiFeedback = aiFeedback
+    }
 
     @State private var revealed = false
     @State private var openRow: UUID?
@@ -133,6 +142,10 @@ struct MarkSheetView: View {
 
                 if !result.advice.isEmpty {
                     AdviceBlock(lines: result.advice)
+                }
+                
+                if let ai = aiFeedback {
+                    AIFeedbackBlock(feedback: ai)
                 }
             }
             .padding(.bottom, Spacing.l)
@@ -466,5 +479,89 @@ struct Chip: View {
             .padding(.vertical, 4)
             .padding(.horizontal, 8)
             .overlay(Capsule().strokeBorder(tone.color.opacity(0.45), lineWidth: 0.5))
+    }
+}
+
+/// AI Feedback section — shown when AI model is installed and generated feedback.
+private struct AIFeedbackBlock: View {
+    let feedback: AIFeedback
+    
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.m) {
+            Rule(inset: Spacing.page)
+            
+            HStack(spacing: Spacing.s) {
+                Image(systemName: "sparkles")
+                    .foregroundStyle(Ink.inkBlue)
+                MarginalLabel(text: "AI Feedback", color: Ink.inkBlue)
+                Text("(Confidence: \(Int(feedback.confidence * 100))%)")
+                    .font(PaperType.marginal)
+                    .tracking(PaperType.marginalTracking)
+                    .foregroundStyle(Ink.pencil)
+            }
+            .padding(.horizontal, Spacing.page)
+            
+            if let overall = feedback.overallComment {
+                Text(overall)
+                    .font(PaperType.stemSecondary)
+                    .foregroundStyle(Ink.graphite)
+                    .padding(.horizontal, Spacing.page)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            
+            if let suggested = feedback.suggestedMarks {
+                HStack {
+                    Text("Suggested: \(suggested)/\(feedback.perPointFeedback.map { $0.code }.joined(separator: ", "))")
+                        .font(PaperType.marginal)
+                        .tracking(PaperType.marginalTracking)
+                        .foregroundStyle(Ink.inkBlue)
+                    Spacer()
+                }
+                .padding(.horizontal, Spacing.page)
+            }
+            
+            ForEach(feedback.perPointFeedback) { fp in
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(spacing: 6) {
+                        Text(fp.code)
+                            .font(PaperType.figures)
+                            .foregroundStyle(Ink.inkBlue)
+                            .frame(width: 26, alignment: .leading)
+                        
+                        if let agrees = fp.agreesWithEngine {
+                            Image(systemName: agrees ? "checkmark.circle.fill" : "xmark.circle.fill")
+                                .foregroundStyle(agrees ? Ink.awarded : Ink.notAwarded)
+                                .font(.system(size: 12))
+                        }
+                    }
+                    
+                    Text(fp.feedback)
+                        .font(PaperType.body)
+                        .foregroundStyle(Ink.graphite)
+                        .padding(.leading, 32)
+                        .fixedSize(horizontal: false, vertical: true)
+                    
+                    if let evidence = fp.additionalEvidence {
+                        HStack(alignment: .top, spacing: 6) {
+                            Text("+")
+                                .foregroundStyle(Ink.inkBlue)
+                            Text(evidence)
+                                .font(PaperType.body)
+                                .foregroundStyle(Ink.pencil)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .padding(.leading, 32)
+                    }
+                }
+                .padding(.horizontal, Spacing.page)
+                .padding(.vertical, 6)
+            }
+            
+            Text("AI feedback is advisory. Official marks are from the marking engine.")
+                .font(PaperType.body)
+                .foregroundStyle(Ink.pencil)
+                .padding(.horizontal, Spacing.page)
+        }
+        .padding(.top, Spacing.l)
     }
 }

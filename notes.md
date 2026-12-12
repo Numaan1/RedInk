@@ -51,10 +51,10 @@ Tests/
 
 | Check | Status |
 |-------|--------|
-| EngineCheck (120) | ✅ PASS |
-| DeskCheck (44) | ✅ PASS |
+| EngineCheck (164) | ✅ PASS |
+| DeskCheck (61) | ✅ PASS |
 | ImportCheck (grammar) | ✅ PASS |
-| iOS build (`bash tools/ipa.sh`) | ✅ PASS — `xtool/RedInk.ipa` (3.6 MB, built 18:31) |
+| iOS build (`bash tools/ipa.sh`) | ✅ PASS — `xtool/RedInk.ipa` (built with RedInkAI module) |
 | Host device mirror | UxPlay running (`numaan-iPhone`, port 7000) |
 
 **IPA location:** `/home/_1/RedInk/xtool/RedInk.ipa`  
@@ -85,10 +85,13 @@ Tests/
 - Right bottom: working (PencilKit canvas + "Read" button)
 - Hairline dividers, 44% / 42% / 58% height splits
 
-### Paper Import (JSON only for now)
+### Paper Import (JSON + PDF)
 - `PaperShelf` imports `.json` built from QP + MS
-- Demo paper bundled (3 questions, 8 parts, 18 marks)
+- Two-PDF import: question paper + mark scheme → parsed → assembled → validated
+- PDFs copied to Assets for printed question crop rendering
 - `PaperValidator` rejects malformed papers at import
+- Demo paper bundled (3 questions, 8 parts, 18 marks)
+- 6 past papers as JSON (9700 Biology, 2022–2024)
 
 ### Debug Mode (NEW)
 - Shelf toolbar: 🐞 button toggles `@AppStorage("redink.debug")`
@@ -100,6 +103,17 @@ Tests/
      - **Trace** — slices with preview images, per-line confidence, normalised/canonical text, clauses, per-wording matcher rows + engine verdict
      - **Marks** — embedded `MarkSheetView` (same tick UI, "Back to writing" dismisses cover)
 - Traces failed reads too (slices preserved in `.nothingRead` failure)
+
+### Local AI Model System (P4 — Implemented)
+- `RedInkAI` Swift Package module
+- `ModelProvider` protocol with MLX (primary) + Core ML (fallback) providers
+- `ModelProviderRegistry` for dynamic provider selection
+- `ModelManager` actor: download, progress, pause, cancel, delete, select active model
+- `ModelManifest`: bundled model catalog (Qwen2.5-1.5B-q4 default, Phi-3.5-mini-q4 premium)
+- `AIFeedbackEngine`: integrates AI feedback into marking pipeline
+- AI feedback displayed in MarkSheetView (distinguishable from engine marks)
+- Graceful degradation: app works without any model installed
+- Structured JSON output with validation — never crashes on malformed output
 
 ---
 
