@@ -26,9 +26,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate Xcode project from Swift Package
-        run: swift package generate-xcodeproj
-
       - name: Build RedInk for iOS (Release, unsigned)
         run: |
           xcodebuild -scheme RedInk \
@@ -36,7 +33,8 @@ jobs:
             -configuration Release \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
-            -derivedDataPath ./build
+            -derivedDataPath ./build \
+            .
 
       - name: Create unsigned IPA
         run: |
