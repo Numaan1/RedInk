@@ -38,7 +38,7 @@ jobs:
 
       - name: Package unsigned IPA from built executable
         run: |
-          # Find the built executable (macOS find doesn't support -executable)
+          # Find the built executable
           APP_BIN=$(find ./build/Build/Products/Release-iphoneos -name "RedInk" -type f | head -1)
           if [ -z "$APP_BIN" ]; then
             echo "Error: RedInk executable not found"
@@ -90,9 +90,14 @@ jobs:
                   <string>UIInterfaceOrientationLandscapeRight</string>
                   <string>UIInterfaceOrientationPortraitUpsideDown</string>
               </array>
+              <key>UIApplicationSupportsIndirectInputEvents</key>
+              <true/>
           </dict>
           </plist>
           EOF
+
+          # Create PkgInfo
+          echo "APPL????" > "$APP_DIR/PkgInfo"
 
           # Package as IPA
           cd ./build/ipa
