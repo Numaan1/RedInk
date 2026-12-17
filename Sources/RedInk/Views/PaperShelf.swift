@@ -15,6 +15,11 @@ struct PaperShelf: View {
     /// Mark shows on every part, so it should be a deliberate switch with the papers
     /// in front of you, not a setting buried three pages deep.
     @AppStorage("redink.debug") private var debugMode = false
+    @State private var shelfWidth: CGFloat = 0
+
+    /// The largest width a paper card should stretch to. On iPhone it fills the
+    /// row; on iPad it caps so cards don't read as billboard-wide.
+    private var maxCardWidth: CGFloat { 560 }
 
     var body: some View {
         NavigationStack {
@@ -25,7 +30,12 @@ struct PaperShelf: View {
 
                 ForEach(desk.papers.papers) { loaded in
                     NavigationLink(value: loaded.id) {
-                        PaperTile(loaded: loaded, progress: desk.results.progress(loaded.id))
+                        PaperTile(
+                            loaded: loaded,
+                            progress: desk.results.progress(loaded.id),
+                            availableWidth: shelfWidth,
+                            maxWidth: maxCardWidth
+                        )
                     }
                     .listRowInsets(EdgeInsets(top: 7, leading: Spacing.page, bottom: 7, trailing: Spacing.page))
                     .listRowSeparator(.hidden)
@@ -44,6 +54,12 @@ struct PaperShelf: View {
             .listStyle(.plain)
             .onPaper()
             .navigationTitle("Red Ink")
+            .safeAreaInset(edge: .bottom) {
+                // Keeps the final card fully reachable above the tab bar,
+                // including under iOS Liquid Glass tab-bar behaviour.
+                Color.clear.frame(height: Spacing.l)
+            }
+            .readWidth { shelfWidth = $0 }
             .navigationDestination(for: UUID.self) { id in
                 if let loaded = desk.paper(id) {
                     QuestionIndexView(loaded: loaded)
@@ -140,6 +156,8 @@ struct PaperShelf: View {
 private struct PaperTile: View {
     let loaded: LoadedPaper
     let progress: PaperProgress
+    let availableWidth: CGFloat
+    let maxWidth: CGFloat
 
     private var paper: WrittenPaper { loaded.paper }
 
@@ -185,7 +203,10 @@ private struct PaperTile: View {
             }
         }
         .padding(Spacing.m)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(
+            maxWidth: availableWidth > 0 ? min(availableWidth, maxWidth) : .infinity,
+            alignment: .leading
+        )
         .background(Ink.paperRaised)
         .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
         .overlay(
