@@ -63,19 +63,37 @@ public final class PaperStore {
     /// wrote, because a bundled paper is the one the student is not offered a
     /// way to delete. The printed question papers ride along too: crops render
     /// from the copy in Assets.
+    /// URLs of bundled resources with the given extension. On Apple platforms the
+    /// resources ship inside the main bundle, which `Bundle.main` scans. On the
+    /// Linux host SwiftPM places them in a `.bundle` directory next to the
+    /// executable that `Bundle.main` does not scan, so we fall back to that
+    /// directory — otherwise the host tests would start with an empty shelf.
+    private func bundledResourceURLs(forExtension ext: String) -> [URL] {
+        // `Bundle.main.urls` returns `[NSURL]` on both platforms; bridge each to `URL`.
+        let main = (Bundle.main.urls(forResourcesWithExtension: ext, subdirectory: nil) ?? [])
+            .compactMap { $0 as? URL }
+        if !main.isEmpty { return main }
+        let execDir = Bundle.main.bundleURL
+        guard let bundleDirs = try? FileManager.default.contentsOfDirectory(
+            at: execDir, includingPropertiesForKeys: nil) else { return [] }
+        return bundleDirs
+            .filter { $0.pathExtension == "bundle" }
+            .flatMap { (try? FileManager.default.contentsOfDirectory(
+                at: $0, includingPropertiesForKeys: nil)) ?? [] }
+            .filter { $0.pathExtension == ext }
+    }
+
     private func seedBundledPaperIfNeeded() {
         // Read bundled resources from the app bundle (SwiftPM ships resources
         // inside the app bundle on iOS, not as a separate .bundle directory)
-        let bundledJSON = Bundle.main.urls(forResourcesWithExtension: "json",
-                                           subdirectory: nil) ?? []
+        let bundledJSON = bundledResourceURLs(forExtension: "json")
         for source in bundledJSON {
-            guard let sourceURL = source as? URL else { continue }
-            guard let fileName = sourceURL.lastPathComponent as String? else { continue }
+            let fileName = source.lastPathComponent
             // Validate the JSON file can be decoded as a WrittenPaper before
             // copying it to the papers folder. On macOS CI, Bundle.main may
             // find JSON files from test fixtures or other targets that aren't
             // valid WrittenPaper files.
-            guard let data = try? Data(contentsOf: sourceURL) else { continue }
+            guard let data = try? Data(contentsOf: source) else { continue }
             do {
                 _ = try decoder.decode(WrittenPaper.self, from: data)
             } catch {
@@ -86,28 +104,12 @@ public final class PaperStore {
             if let installedData = installedData, installedData == data { continue }
             try? data.write(to: target, options: .atomic)
         }
-    }
-            let target = DeskPaths.file(fileName, in: DeskPaths.papers)
-            let installedData = try? Data(contentsOf: target)
-            if let installedData = installedData, installedData == data { continue }
-            try? data.write(to: target, options: .atomic)
-        }
-    }
-
-            let target = DeskPaths.file(fileName, in: DeskPaths.papers)
-            let installedData = try? Data(contentsOf: target)
-            if let installedData = installedData, installedData == data { continue }
-            try? data.write(to: target, options: .atomic)
-        }
-
-        let bundledPDF = Bundle.main.urls(forResourcesWithExtension: "pdf",
-                                          subdirectory: nil) ?? []
+        let bundledPDF = bundledResourceURLs(forExtension: "pdf")
         for source in bundledPDF {
-            guard let sourceURL = source as? URL else { continue }
-            guard let fileName = sourceURL.lastPathComponent as String? else { continue }
+            let fileName = source.lastPathComponent
             let target = DeskPaths.file(fileName, in: DeskPaths.assets)
             guard !FileManager.default.fileExists(atPath: target.path),
-                  (try? FileManager.default.copyItem(at: sourceURL, to: target)) != nil else { continue }
+                  (try? FileManager.default.copyItem(at: source, to: target)) != nil else { continue }
         }
     }
 
