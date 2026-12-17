@@ -97,7 +97,7 @@ final class DrawingStore {
         let result = drawing(for: partID)
         guard !result.drawing.strokes.isEmpty else { return nil }
         let size = CGSize(width: 132, height: 176)
-        let image = drawing.image(from: CGRect(origin: .zero, size: size), scale: 2)
+        let image = result.drawing.image(from: CGRect(origin: .zero, size: size), scale: 2)
         DeskPaths.ensureFolders()
         let url = DeskPaths.file(name, in: DeskPaths.thumbnails)
         guard let data = image.pngData() else { return nil }

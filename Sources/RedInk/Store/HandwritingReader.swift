@@ -298,7 +298,7 @@ enum HandwritingReader {
             .filter { !$0.text.trimmingCharacters(in: .whitespaces).isEmpty }
             .sorted { $0.y < $1.y }
         let total = ordered.reduce(0.0) { $0 + $1.confidence }
-        let uncertain = ordered.filter { $0.confidence < Self.lowConfidenceThreshold }
+        let uncertain = ordered.filter { $0.confidence < Reading.lowConfidenceThreshold }
         return Reading(text: ordered.map(\.text).joined(separator: "\n"),
                        lines: ordered.count,
                        confidence: ordered.isEmpty ? 0 : total / Double(ordered.count),

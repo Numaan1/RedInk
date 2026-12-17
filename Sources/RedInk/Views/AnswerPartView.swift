@@ -567,7 +567,7 @@ struct AnswerPartView: View {
         if debugMode, context.part.answerKind != .drawing, hasInk, inkSignature != lastReadSignature {
             readingInk = true
             Task { @MainActor in
-                await performRead(on: desk.drawings.drawing(for: partID))
+                await performRead(on: desk.drawings.drawing(for: partID).drawing)
                 recordMark(context)
             }
             return
