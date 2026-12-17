@@ -86,6 +86,13 @@ public final class PaperStore {
             if let installedData = installedData, installedData == data { continue }
             try? data.write(to: target, options: .atomic)
         }
+    }
+
+            let target = DeskPaths.file(fileName, in: DeskPaths.papers)
+            let installedData = try? Data(contentsOf: target)
+            if let installedData = installedData, installedData == data { continue }
+            try? data.write(to: target, options: .atomic)
+        }
 
         let bundledPDF = Bundle.main.urls(forResourcesWithExtension: "pdf",
                                           subdirectory: nil) ?? []
