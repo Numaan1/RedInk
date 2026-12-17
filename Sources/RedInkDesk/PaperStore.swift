@@ -81,7 +81,6 @@ public final class PaperStore {
             } catch {
                 continue
             }
-            }
             let target = DeskPaths.file(fileName, in: DeskPaths.papers)
             let installedData = try? Data(contentsOf: target)
             if let installedData = installedData, installedData == data { continue }
