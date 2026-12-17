@@ -80,7 +80,8 @@ public final class PaperStore {
                 continue
             }
             let target = DeskPaths.file(fileName, in: DeskPaths.papers)
-            if let installed = try? Data(contentsOf: target), installed == data { continue }
+            let installedData = try? Data(contentsOf: target)
+            if let installedData = installedData, installedData == data { continue }
             try? data.write(to: target, options: .atomic)
         }
 
