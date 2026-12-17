@@ -55,6 +55,9 @@ struct AnswerPartView: View {
     @State private var lastReadFailure: String?
     /// The page the last read looked at, in shorthand — see `inkSignature`.
     @State private var lastReadSignature = ""
+    /// Set when a saved drawing could not be decoded; shown to the student so the
+    /// blank canvas is never mistaken for an empty page they drew on.
+    @State private var drawingProblem: String?
     @State private var aiFeedback: AIFeedback?
     @State private var isGeneratingAI = false
     @Environment(\.scenePhase) private var scenePhase
@@ -91,7 +94,12 @@ struct AnswerPartView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { saveDraft() }
         }
-        .onAppear { answer = desk.results.draft(for: partID, in: paperID) }
+        .onAppear {
+            answer = desk.results.draft(for: partID, in: paperID)
+            if case .undecodable(_, let reason) = desk.drawings.drawing(for: partID).problem {
+                drawingProblem = reason
+            }
+        }
         .onDisappear(perform: saveDraft)
         .onChange(of: partID) { _, _ in
             answer = desk.results.draft(for: partID, in: paperID)
@@ -103,6 +111,7 @@ struct AnswerPartView: View {
             lastReading = nil
             lastReadFailure = nil
             lastReadSignature = ""
+            drawingProblem = nil
         }
         .sheet(item: $sheet) { result in
             if let context {
@@ -249,11 +258,16 @@ struct AnswerPartView: View {
                     }
 
                     AnswerCanvasView(partID: partID,
-                                     initialDrawing: desk.drawings.drawing(for: partID),
+                                     initialDrawing: desk.drawings.drawing(for: partID).drawing,
                                      onInkChanged: { newDrawing in
                         desk.drawings.save(newDrawing, for: partID)
                         inkedThisSession = !newDrawing.strokes.isEmpty
                     }, edgeToEdge: true)
+                    if let drawingProblem {
+                        Caption(drawingProblem, tone: Ink.notAwarded)
+                            .padding(.horizontal, Spacing.page)
+                            .padding(.top, 6)
+                    }
                 }
 
             case .split:
@@ -296,7 +310,7 @@ struct AnswerPartView: View {
                                     }
                                 }
                                 AnswerCanvasView(partID: partID,
-                                                 initialDrawing: desk.drawings.drawing(for: partID),
+                                                 initialDrawing: desk.drawings.drawing(for: partID).drawing,
                                                  onInkChanged: { newDrawing in
                                     desk.drawings.save(newDrawing, for: partID)
                                     inkedThisSession = !newDrawing.strokes.isEmpty
@@ -411,7 +425,8 @@ struct AnswerPartView: View {
                     .accessibilityLabel("Write on a full page")
             }
 
-            AnswerCanvasView(partID: partID, initialDrawing: desk.drawings.drawing(for: partID)) { newDrawing in
+            AnswerCanvasView(partID: partID,
+                             initialDrawing: desk.drawings.drawing(for: partID).drawing) { newDrawing in
                 desk.drawings.save(newDrawing, for: partID)
                 inkedThisSession = !newDrawing.strokes.isEmpty
             }
@@ -425,6 +440,10 @@ struct AnswerPartView: View {
 
             if let readNote {
                 Caption(readNote, tone: Ink.graphite)
+            }
+
+            if let drawingProblem {
+                Caption(drawingProblem, tone: Ink.notAwarded)
             }
         }
     }
@@ -448,7 +467,13 @@ struct AnswerPartView: View {
     /// because the whole point of the run is to see the pipeline end to end.
     private func readInk() {
         guard !readingInk else { return }
-        let drawing = desk.drawings.drawing(for: partID)
+        let result = desk.drawings.drawing(for: partID)
+        if case .undecodable(_, let reason) = result.problem {
+            drawingProblem = reason
+            readNote = reason
+            return
+        }
+        let drawing = result.drawing
         guard !drawing.strokes.isEmpty else {
             readNote = "Nothing is written on this page yet."
             return
@@ -497,7 +522,7 @@ struct AnswerPartView: View {
     }
 
     private var inkSignature: String {
-        signature(of: desk.drawings.drawing(for: partID))
+        signature(of: desk.drawings.drawing(for: partID).drawing)
     }
 
     /// The transcription lands under whatever is already typed, and a second read
@@ -517,9 +542,14 @@ struct AnswerPartView: View {
         lastReading = reading
         lastReadSignature = signature
 
-        readNote = reading.confidence < 0.45
-            ? "Read \(reading.lines) line(s) and is unsure of some of them — fix what is wrong, then mark."
-            : "Read \(reading.lines) line(s) into your answer. Check them, then mark."
+        let uncertain = reading.uncertainLines.count
+        if reading.truncated {
+            readNote = "Read \(reading.lines) line(s) but the page was long — some handwriting was not transcribed. Scroll the page fully and read again."
+        } else if uncertain > 0 {
+            readNote = "Read \(reading.lines) line(s); \(uncertain) line(s) are unclear — fix them, then mark."
+        } else {
+            readNote = "Read \(reading.lines) line(s) into your answer. Check them, then mark."
+        }
 
         // The full-page canvas has no answer box on it, so the words only count once
         // the student can see them.

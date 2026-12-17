@@ -51,6 +51,15 @@ struct DebugTraceView: View {
                 Metric(name: "lines", value: "\(trace.reading?.lines ?? 0)")
                 Metric(name: "conf", value: trace.reading.map { percent($0.confidence) } ?? "—")
                 Metric(name: "slices", value: "\(trace.reading?.slices.count ?? 0)")
+                if let uncertain = trace.reading?.uncertainLines.count, uncertain > 0 {
+                    Metric(name: "unclear", value: "\(uncertain)", tone: Ink.notAwarded)
+                }
+            }
+            if trace.reading?.truncated == true {
+                Text("OCR was truncated: the page held more bands than the reader processed, so some handwriting was not transcribed.")
+                    .font(PaperType.body)
+                    .foregroundStyle(Ink.notAwarded)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
     }
@@ -80,7 +89,12 @@ struct DebugTraceView: View {
     private var inkCaption: String {
         if let failure = trace.readFailure { return failure }
         guard let reading = trace.reading else { return "No read this session" }
-        return "\(reading.slices.count) slice(s) cut on the gaps between lines, \(reading.lines) line(s) committed to."
+        let base = "\(reading.slices.count) slice(s) cut on the gaps between lines, \(reading.lines) line(s) committed to."
+        let uncertain = reading.uncertainLines.count
+        if uncertain > 0 {
+            return "\(base) \(uncertain) line(s) below the confidence threshold."
+        }
+        return base
     }
 
     // MARK: - The words
@@ -437,6 +451,7 @@ private struct DetailLine: View {
 private struct Metric: View {
     let name: String
     let value: String
+    var tone: Color = Ink.graphite
 
     var body: some View {
         VStack(alignment: .leading, spacing: 1) {
@@ -446,7 +461,7 @@ private struct Metric: View {
                 .foregroundStyle(Ink.pencil)
             Text(value)
                 .font(PaperType.figures)
-                .foregroundStyle(Ink.graphite)
+                .foregroundStyle(tone)
         }
     }
 }

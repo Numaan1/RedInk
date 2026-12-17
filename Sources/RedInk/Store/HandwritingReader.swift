@@ -28,6 +28,19 @@ enum HandwritingReader {
         let page: CGRect
         let slices: [Slice]
 
+        /// True when the page held more bands than the reader processed, so some
+        /// handwriting was omitted from transcription and the trace. Never set when
+        /// every band was read.
+        let truncated: Bool
+        /// Lines whose individual confidence fell below `lowConfidenceThreshold`. A
+        /// high page average can conceal an unreliable line; these are reported
+        /// separately so the UI can flag them individually.
+        let uncertainLines: [Line]
+
+        /// Below this per-line confidence, a line is treated as unreliable even
+        /// when the page average looks acceptable.
+        static let lowConfidenceThreshold: Double = 0.45
+
         /// One pass of the recogniser: a horizontal strip of the page, and the lines
         /// that came out of it.
         struct Slice {
@@ -55,7 +68,8 @@ enum HandwritingReader {
             let boxes = drawing.strokes.map(\.renderBounds)
             let page = boxes.isEmpty ? .zero : boxes.reduce(boxes[0]) { $0.union($1) }
             return Reading(text: "", lines: 0, confidence: 0, elapsed: 0, scale: 0,
-                           strokes: drawing.strokes.count, page: page, slices: [])
+                           strokes: drawing.strokes.count, page: page, slices: [],
+                           truncated: false, uncertainLines: [])
         }
     }
 
@@ -81,7 +95,11 @@ enum HandwritingReader {
 
     /// Slices are cut on the gaps between written lines, so this only ever bounds
     /// how long a page can get before it is split.
-    private static let maxBands = 40
+    /// A safety valve against pathological pages: an exam answer part almost never
+    /// exceeds a few dozen handwritten lines, so 500 bands is far beyond any real
+    /// answer. If a page ever exceeds it, OCR reports `truncated` rather than
+    /// silently omitting content.
+    private static let maxBands = 500
 
     /// How many slices keep a picture of themselves for the trace.
     private static let maxPreviewSlices = 8
@@ -105,7 +123,9 @@ enum HandwritingReader {
         guard page.width > 1, page.height > 1 else { return .failure(.nothingWritten) }
 
         let scale = min(6.0, max(1.0, targetWidth / page.width))
-        let bands = bands(for: boxes, scale: scale)
+        let allBands = bands(for: boxes, scale: scale)
+        let truncated = allBands.count > Self.maxBands
+        let bands = Array(allBands.prefix(Self.maxBands))
         let began = DispatchTime.now()
 
         return await withCheckedContinuation { continuation in
@@ -128,7 +148,8 @@ enum HandwritingReader {
                                       strokes: drawing.strokes.count,
                                       page: page,
                                       scale: scale,
-                                      elapsed: elapsed)
+                                      elapsed: elapsed,
+                                      truncated: truncated)
                 continuation.resume(returning: reading.lines == 0
                                             ? .failure(.nothingRead(reading))
                                             : .success(reading))
@@ -185,7 +206,7 @@ enum HandwritingReader {
             start = end + 1
         }
 
-        return Array(bands.prefix(maxBands))
+        return bands
     }
 
     // MARK: - Rasterising
@@ -272,11 +293,12 @@ enum HandwritingReader {
 
     private static func compose(_ lines: [Reading.Line], slices: [Reading.Slice],
                                 strokes: Int, page: CGRect, scale: CGFloat,
-                                elapsed: TimeInterval) -> Reading {
+                                elapsed: TimeInterval, truncated: Bool) -> Reading {
         let ordered = lines
             .filter { !$0.text.trimmingCharacters(in: .whitespaces).isEmpty }
             .sorted { $0.y < $1.y }
         let total = ordered.reduce(0.0) { $0 + $1.confidence }
+        let uncertain = ordered.filter { $0.confidence < Self.lowConfidenceThreshold }
         return Reading(text: ordered.map(\.text).joined(separator: "\n"),
                        lines: ordered.count,
                        confidence: ordered.isEmpty ? 0 : total / Double(ordered.count),
@@ -284,6 +306,8 @@ enum HandwritingReader {
                        scale: Double(scale),
                        strokes: strokes,
                        page: page,
-                       slices: slices)
+                       slices: slices,
+                       truncated: truncated,
+                       uncertainLines: uncertain)
     }
 }
