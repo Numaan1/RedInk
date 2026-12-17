@@ -64,8 +64,10 @@ public final class PaperStore {
     /// way to delete. The printed question papers ride along too: crops render
     /// from the copy in Assets.
     private func seedBundledPaperIfNeeded() {
-        let bundledJSON = (try? resourceBundle.urls(forResourcesWithExtension: "json",
-                                                    subdirectory: nil)) ?? []
+        // Read bundled resources from the app bundle (SwiftPM ships resources
+        // inside the app bundle on iOS, not as a separate .bundle directory)
+        let bundledJSON = Bundle.main.urls(forResourcesWithExtension: "json",
+                                           subdirectory: nil) ?? []
         for source in bundledJSON {
             guard let sourceURL = source as? URL else { continue }
             guard let fileName = sourceURL.lastPathComponent as String? else { continue }
@@ -75,8 +77,8 @@ public final class PaperStore {
             try? data.write(to: target, options: .atomic)
         }
 
-        let bundledPDF = (try? resourceBundle.urls(forResourcesWithExtension: "pdf",
-                                                   subdirectory: nil)) ?? []
+        let bundledPDF = Bundle.main.urls(forResourcesWithExtension: "pdf",
+                                          subdirectory: nil) ?? []
         for source in bundledPDF {
             guard let sourceURL = source as? URL else { continue }
             guard let fileName = sourceURL.lastPathComponent as String? else { continue }
