@@ -38,7 +38,6 @@ jobs:
 
       - name: Package unsigned IPA from built executable
         run: |
-          # Find the built executable
           APP_BIN=$(find ./build/Build/Products/Release-iphoneos -name "RedInk" -type f | head -1)
           if [ -z "$APP_BIN" ]; then
             echo "Error: RedInk executable not found"
@@ -46,16 +45,22 @@ jobs:
           fi
           echo "Found executable: $APP_BIN"
 
-          # Create .app bundle structure
           APP_DIR="./build/ipa/Payload/RedInk.app"
           rm -rf "./build/ipa"
           mkdir -p "$APP_DIR"
+          mkdir -p "$APP_DIR/Frameworks"
 
-          # Copy executable
           cp "$APP_BIN" "$APP_DIR/RedInk"
           chmod +x "$APP_DIR/RedInk"
 
-          # Create minimal Info.plist
+          find ./build/Build/Products/Release-iphoneos -name "*.framework" -type d -maxdepth 1 | while read fw; do
+            cp -R "$fw" "$APP_DIR/Frameworks/"
+          done
+
+          find ./build/Build/Products/Release-iphoneos -name "*.bundle" -type d -maxdepth 1 | while read b; do
+            cp -R "$b" "$APP_DIR/"
+          done
+
           cat > "$APP_DIR/Info.plist" << 'EOF'
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -96,10 +101,8 @@ jobs:
           </plist>
           EOF
 
-          # Create PkgInfo
           echo "APPL????" > "$APP_DIR/PkgInfo"
 
-          # Package as IPA
           cd ./build/ipa
           zip -r ../RedInk.ipa Payload
           cd ../..
