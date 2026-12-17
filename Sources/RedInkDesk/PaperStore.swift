@@ -63,16 +63,17 @@ public final class PaperStore {
     /// wrote, because a bundled paper is the one the student is not offered a
     /// way to delete. The printed question papers ride along too: crops render
     /// from the copy in Assets.
-    /// URLs of bundled resources with the given extension. On Apple platforms the
-    /// resources ship inside the main bundle, which `Bundle.main` scans. On the
-    /// Linux host SwiftPM places them in a `.bundle` directory next to the
-    /// executable that `Bundle.main` does not scan, so we fall back to that
-    /// directory — otherwise the host tests would start with an empty shelf.
+    /// URLs of bundled resources with the given extension. `Bundle.module`
+    /// resolves this target's own resource bundle (the 6 bundled JSON papers in
+    /// RedInkDesk's resources). `Bundle.main` is the wrong source on macOS CI:
+    /// it picks up test fixtures from other targets instead. On the Linux host
+    /// SwiftPM places resources in a `.bundle` directory next to the executable,
+    /// so we fall back to scanning that directory.
     private func bundledResourceURLs(forExtension ext: String) -> [URL] {
-        // `Bundle.main.urls` returns `[NSURL]` on both platforms; bridge each to `URL`.
-        let main = (Bundle.main.urls(forResourcesWithExtension: ext, subdirectory: nil) ?? [])
+        // `Bundle.module.urls` returns `[NSURL]` on both platforms; bridge each to `URL`.
+        let module = (Bundle.module.urls(forResourcesWithExtension: ext, subdirectory: nil) ?? [])
             .compactMap { $0 as? URL }
-        if !main.isEmpty { return main }
+        if !module.isEmpty { return module }
         let execDir = Bundle.main.bundleURL
         guard let bundleDirs = try? FileManager.default.contentsOfDirectory(
             at: execDir, includingPropertiesForKeys: nil) else { return [] }
