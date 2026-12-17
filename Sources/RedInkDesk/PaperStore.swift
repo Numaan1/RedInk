@@ -75,9 +75,12 @@ public final class PaperStore {
             // copying it to the papers folder. On macOS CI, Bundle.main may
             // find JSON files from test fixtures or other targets that aren't
             // valid WrittenPaper files.
-            guard let data = try? Data(contentsOf: sourceURL),
-                  try? decoder.decode(WrittenPaper.self, from: data) != nil else {
+            guard let data = try? Data(contentsOf: sourceURL) else { continue }
+            do {
+                _ = try decoder.decode(WrittenPaper.self, from: data)
+            } catch {
                 continue
+            }
             }
             let target = DeskPaths.file(fileName, in: DeskPaths.papers)
             let installedData = try? Data(contentsOf: target)
