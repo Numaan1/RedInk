@@ -71,8 +71,15 @@ public final class PaperStore {
         for source in bundledJSON {
             guard let sourceURL = source as? URL else { continue }
             guard let fileName = sourceURL.lastPathComponent as String? else { continue }
+            // Validate the JSON file can be decoded as a WrittenPaper before
+            // copying it to the papers folder. On macOS CI, Bundle.main may
+            // find JSON files from test fixtures or other targets that aren't
+            // valid WrittenPaper files.
+            guard let data = try? Data(contentsOf: sourceURL),
+                  try? decoder.decode(WrittenPaper.self, from: data) != nil else {
+                continue
+            }
             let target = DeskPaths.file(fileName, in: DeskPaths.papers)
-            guard let data = try? Data(contentsOf: sourceURL) else { continue }
             if let installed = try? Data(contentsOf: target), installed == data { continue }
             try? data.write(to: target, options: .atomic)
         }
