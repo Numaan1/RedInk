@@ -34,93 +34,21 @@ public enum UnitRelation: Hashable, Sendable {
 
 public enum UnitAlgebra {
 
-    // MARK: - Atoms
-
-    private struct Atom: Hashable {
-        var dimensions: [String: Double]
-        var scale: Double
-        static let dimensionless = Atom(dimensions: [:], scale: 1)
-    }
-
-    /// Gram, not kilogram, is the coherent mass base here: it is what the syllabus writes.
-    private static let atoms: [String: Atom] = [
-        "mol": Atom(dimensions: ["amount": 1], scale: 1),
-        "g": Atom(dimensions: ["mass": 1], scale: 1),
-        "u": Atom(dimensions: ["mass": 1], scale: 1.660_539_067e-24),
-        "m": Atom(dimensions: ["length": 1], scale: 1),
-        "dm": Atom(dimensions: ["length": 1], scale: 0.1),
-        "cm": Atom(dimensions: ["length": 1], scale: 0.01),
-        "mm": Atom(dimensions: ["length": 1], scale: 0.001),
-        "nm": Atom(dimensions: ["length": 1], scale: 1e-9),
-        "pm": Atom(dimensions: ["length": 1], scale: 1e-12),
-        "km": Atom(dimensions: ["length": 1], scale: 1000),
-        "l": Atom(dimensions: ["length": 3], scale: 0.001),
-        "s": Atom(dimensions: ["time": 1], scale: 1),
-        "min": Atom(dimensions: ["time": 1], scale: 60),
-        "h": Atom(dimensions: ["time": 1], scale: 3600),
-        "k": Atom(dimensions: ["temperature": 1], scale: 1),
-        "c": Atom(dimensions: ["temperature": 1], scale: 1),
-        "j": Atom(dimensions: ["energy": 1], scale: 1),
-        "kj": Atom(dimensions: ["energy": 1], scale: 1000),
-        "cal": Atom(dimensions: ["energy": 1], scale: 4.184),
-        "w": Atom(dimensions: ["energy": 1, "time": -1], scale: 1),
-        "pa": Atom(dimensions: ["mass": 1, "length": -1, "time": -2], scale: 1),
-        "kpa": Atom(dimensions: ["mass": 1, "length": -1, "time": -2], scale: 1000),
-        "atm": Atom(dimensions: ["mass": 1, "length": -1, "time": -2], scale: 101_325),
-        "a": Atom(dimensions: ["current": 1], scale: 1),
-        "%": Atom.dimensionless,
-        "ppm": Atom(dimensions: [:], scale: 1e-6),
-    ]
-
-    /// Spelled-out forms folded at string level before tokenising. Compound forms
-    /// like "mol/dm-3" are folded because a slash would otherwise flip the sign of
-    /// an exponent that already carries one.
-    private static let aliases: [(String, String)] = {
-        let raw: [String: String] = [
-            "moles": "mol", "mole": "mol",
-            "grams": "g", "gram": "g", "kilograms": "kg", "kilogram": "kg",
-            "litres": "l", "litre": "l", "liters": "l", "liter": "l",
-            "millilitres": "ml", "millilitre": "ml", "milliliter": "ml",
-            "seconds": "s", "second": "s", "secs": "s", "sec": "s",
-            "minutes": "min", "minute": "min", "mins": "min",
-            "hours": "h", "hour": "h", "hrs": "h", "hr": "h",
-            "kelvins": "k", "kelvin": "k",
-            "degrees celsius": "c", "degree celsius": "c", "deg c": "c",
-            "celsius": "c", "degrees": "c", "degree": "c", "deg": "c",
-            "joules": "j", "joule": "j", "kilojoules": "kj", "kilojoule": "kj",
-            "kj/mol": "kj mol-1", "j/mol": "j mol-1", "g/mol": "g mol-1",
-            "kjmol": "kj mol-1", "per mole": "mol-1", "per gram": "g-1",
-            "mol/dm-3": "mol dm-3", "g/cm-3": "g cm-3", "g/dm-3": "g dm-3",
-            "molar": "mol dm-3",
-            "moles per cubic decimetre": "mol dm-3",
-            "moles per cubic centimetre": "mol cm-3",
-            "per cubic decimetre": "dm-3", "per cubic centimetre": "cm-3",
-            "cubic decimetre": "dm3", "cubic centimetre": "cm3",
-            "grams per mole": "g mol-1", "per mol": "mol-1",
-            "atmospheres": "atm", "atmosphere": "atm",
-            "pascals": "pa", "pascal": "pa", "kilopascals": "kpa", "kilopascal": "kpa",
-            "amperes": "a", "ampere": "a",
-            "percent": "%", "per cent": "%",
-            "no units": "", "no unit": "", "none": "", "unitless": "", "dimensionless": "",
-        ]
-        // Longest keys first, so "deg c" folds before "deg".
-        return raw.sorted { $0.key.count > $1.key.count }
-    }()
-
-    /// SI prefixes, only ever applied when what remains is itself a known atom —
-    /// so "mmol" resolves but "mol" is never mis-read as milli-"ol".
-    private static let prefixes: [(String, Double)] = [
-        ("k", 1000), ("d", 0.1), ("c", 0.01), ("m", 0.001), ("u", 1e-6),
-        ("n", 1e-9), ("p", 1e-12), ("da", 10),
-    ]
-
     // MARK: - Parsing
 
+    /// Parse a unit string using the Chemistry subject configuration.
+    /// This preserves the original API while using SubjectConfig internally.
     public static func parse(_ raw: String?) -> UnitExpression? {
+        return parse(raw, config: ChemistrySubjectConfig.shared.config)
+    }
+
+    /// Parse a unit string using the given subject configuration.
+    /// This internal function enables future multi-subject support.
+    static func parse(_ raw: String?, config: SubjectConfig) -> UnitExpression? {
         guard let raw else { return nil }
         var s = AnswerNormaliser.normalise(raw)
         s = s.replacingOccurrences(of: "^", with: "")
-        for (from, to) in aliases where s.contains(from) {
+        for (from, to) in config.aliases where s.contains(from) {
             s = s.replacingOccurrences(of: from, with: to)
         }
         s = s.replacingOccurrences(of: "  ", with: " ").trimmingCharacters(in: .whitespaces)
@@ -137,7 +65,7 @@ public enum UnitAlgebra {
         for (index, section) in sections.enumerated() {
             let sign: Double = index == 0 ? 1 : -1
             for token in section.split(separator: " ", omittingEmptySubsequences: true).map(String.init) {
-                guard let atom = atom(for: token) else { return nil }
+                guard let atom = atom(for: token, config: config) else { return nil }
                 sawToken = true
                 scale *= pow(atom.scale, sign * atom.exponent)
                 for (d, e) in atom.dimensions {
@@ -160,15 +88,15 @@ public enum UnitAlgebra {
     /// `kj`. Trailing digits that belong to a formula (`h2o`, `so4`) must NOT be read
     /// as exponents, which is why resolution is "longest name that is a known atom",
     /// not "letters then whatever digits follow".
-    private static func atom(for token: String) -> TokenAtom? {
-        if let direct = expand(token, exponent: 1) { return direct }
+    private static func atom(for token: String, config: SubjectConfig) -> TokenAtom? {
+        if let direct = expand(token, exponent: 1, config: config) { return direct }
 
         let chars = Array(token)
         var i = chars.count
         while i > 0 {
             let head = String(chars[0..<i])
             let tail = String(chars[i...])
-            if let e = exponentLiteral(tail), let a = expand(head, exponent: e) { return a }
+            if let e = exponentLiteral(tail), let a = expand(head, exponent: e, config: config) { return a }
             i -= 1
         }
         return nil
@@ -183,11 +111,11 @@ public enum UnitAlgebra {
         return value
     }
 
-    private static func expand(_ name: String, exponent: Double) -> TokenAtom? {
-        if let a = atoms[name] { return TokenAtom(dimensions: a.dimensions, scale: a.scale, exponent: exponent) }
-        for (prefix, factor) in prefixes where name.hasPrefix(prefix) && name.count > prefix.count {
+    private static func expand(_ name: String, exponent: Double, config: SubjectConfig) -> TokenAtom? {
+        if let a = config.units[name] { return TokenAtom(dimensions: a.dimensions, scale: a.scale, exponent: exponent) }
+        for (prefix, factor) in config.prefixes where name.hasPrefix(prefix) && name.count > prefix.count {
             let rest = String(name.dropFirst(prefix.count))
-            if let a = atoms[rest] {
+            if let a = config.units[rest] {
                 return TokenAtom(dimensions: a.dimensions, scale: a.scale * factor, exponent: exponent)
             }
         }
@@ -197,7 +125,11 @@ public enum UnitAlgebra {
     // MARK: - Comparison
 
     public static func compare(found: String?, expected: String?) -> UnitRelation {
-        guard let f = parse(found), let e = parse(expected) else { return .indeterminate }
+        return compare(found: found, expected: expected, config: ChemistrySubjectConfig.shared.config)
+    }
+
+    static func compare(found: String?, expected: String?, config: SubjectConfig) -> UnitRelation {
+        guard let f = parse(found, config: config), let e = parse(expected, config: config) else { return .indeterminate }
         if f.dimensions == e.dimensions {
             return abs(f.scale - e.scale) < 1e-12 ? .equal : .scaled(by: f.scale / e.scale)
         }
@@ -206,6 +138,10 @@ public enum UnitAlgebra {
 
     /// A human-readable dimension, used in the "why was this not awarded" line.
     public static func describe(_ u: UnitExpression) -> String {
+        return describe(u, config: ChemistrySubjectConfig.shared.config)
+    }
+
+    static func describe(_ u: UnitExpression, config: SubjectConfig) -> String {
         if u.isDimensionless { return "no unit" }
         let order = ["mass", "length", "time", "amount", "temperature", "energy", "current"]
         let parts = order.compactMap { d -> String? in
@@ -217,8 +153,12 @@ public enum UnitAlgebra {
     }
 
     public static func describe(raw: String?) -> String {
-        guard let parsed = parse(raw) else { return raw ?? "no unit" }
-        return describe(parsed)
+        return describe(raw: raw, config: ChemistrySubjectConfig.shared.config)
+    }
+
+    static func describe(raw: String?, config: SubjectConfig) -> String {
+        guard let parsed = parse(raw, config: config) else { return raw ?? "no unit" }
+        return describe(parsed, config: config)
     }
 
     // MARK: - Numbers in running text
@@ -240,6 +180,10 @@ public enum UnitAlgebra {
     /// run of following words that still parses, so "of" stops the run but the
     /// space inside "mol dm-3" does not.
     public static func scanNumbers(in normalisedText: String) -> [ScannedNumber] {
+        return scanNumbers(in: normalisedText, config: ChemistrySubjectConfig.shared.config)
+    }
+
+    static func scanNumbers(in normalisedText: String, config: SubjectConfig) -> [ScannedNumber] {
         guard let re = try? NSRegularExpression(pattern: numberPattern) else { return [] }
         let text = normalisedText
         var out: [ScannedNumber] = []
@@ -256,12 +200,12 @@ public enum UnitAlgebra {
             if !words.isEmpty {
                 for limit in 1...min(3, words.count) {
                     let candidate = words[0..<limit].joined(separator: " ")
-                    guard parse(candidate) != nil, !AnswerNormaliser.normalise(candidate).isEmpty else { break }
+                    guard parse(candidate, config: config) != nil, !AnswerNormaliser.normalise(candidate).isEmpty else { break }
                     unit = candidate
                 }
             }
             out.append(ScannedNumber(value: value, literal: literal, unit: unit,
-                                     significantFigures: significantFigures(of: literal)))
+                                         significantFigures: significantFigures(of: literal)))
         }
         return out
     }

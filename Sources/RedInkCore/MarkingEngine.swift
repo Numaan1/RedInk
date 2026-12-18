@@ -22,7 +22,8 @@ public struct MarkingEngine {
                      part: QuestionPart,
                      answer: String,
                      source: MarkingSource = .practice,
-                     now: Date = Date()) -> MarkResult {
+                     now: Date = Date(),
+                     config: SubjectConfig = ChemistrySubjectConfig.shared.config) -> MarkResult {
         let trimmed = answer.trimmingCharacters(in: .whitespacesAndNewlines)
         let context: Context
         if trimmed.isEmpty {
@@ -30,10 +31,10 @@ public struct MarkingEngine {
         } else {
             let normalised = AnswerNormaliser.normalise(trimmed)
             let canonical = ChemistryLexicon.canonicalise(normalised)
-            let numbers = UnitAlgebra.scanNumbers(in: normalised)
+            let numbers = UnitAlgebra.scanNumbers(in: normalised, config: config)
             context = Context(normalised: normalised, canonical: canonical, numbers: numbers)
         }
-        let results = decideAll(in: part, context: context, answered: !trimmed.isEmpty)
+        let results = decideAll(in: part, context: context, answered: !trimmed.isEmpty, config: config)
 
         var mark = MarkResult(paperID: paper.id,
                               questionNumber: question.number,
@@ -60,10 +61,11 @@ public struct MarkingEngine {
 
     /// Convenience when the caller only has the part.
     public func mark(paper: WrittenPaper, part: QuestionPart, answer: String,
-                     source: MarkingSource = .practice) -> MarkResult? {
+                     source: MarkingSource = .practice,
+                     config: SubjectConfig = ChemistrySubjectConfig.shared.config) -> MarkResult? {
         guard let question = paper.questions.first(where: { $0.parts.contains(where: { $0.id == part.id }) })
         else { return nil }
-        return mark(paper: paper, question: question, part: part, answer: answer, source: source)
+        return mark(paper: paper, question: question, part: part, answer: answer, source: source, config: config)
     }
 
     // MARK: - Context
@@ -90,7 +92,7 @@ public struct MarkingEngine {
     /// judged from an empty text box, because the student may have answered it in
     /// ink that the engine cannot see. Those rows abstain and stay tickable;
     /// worded points are a genuine "nothing was written for this part".
-    private func decideAll(in part: QuestionPart, context: Context, answered: Bool = true) -> [MarkingPointResult] {
+    private func decideAll(in part: QuestionPart, context: Context, answered: Bool = true, config: SubjectConfig = ChemistrySubjectConfig.shared.config) -> [MarkingPointResult] {
         var decided: [UUID: MarkingPointResult] = [:]
         var ordered: [MarkingPointResult] = []
 
@@ -99,7 +101,7 @@ public struct MarkingEngine {
             if !answered && mp.gradingMode == .automatic {
                 result = empty(mp)
             } else {
-                result = decide(mp, part: part, context: context, decided: decided)
+                result = decide(mp, part: part, context: context, decided: decided, config: config)
             }
 
             // "A1 void unless M1 earned": enforced after the point has been judged
@@ -150,7 +152,7 @@ public struct MarkingEngine {
     }
 
     private func decide(_ mp: MarkingPoint, part: QuestionPart, context: Context,
-                        decided: [UUID: MarkingPointResult]) -> MarkingPointResult {
+                        decided: [UUID: MarkingPointResult], config: SubjectConfig = ChemistrySubjectConfig.shared.config) -> MarkingPointResult {
         let result = makeResult(mp)
 
         switch mp.gradingMode {
@@ -176,8 +178,8 @@ public struct MarkingEngine {
             }
         }
 
-        if part.numericTarget != nil, isNumericPoint(mp, part: part) {
-            return decideNumeric(mp, part: part, context: context, result: result)
+        if part.numericTarget != nil, isNumericPoint(mp, part: part, config: config) {
+            return decideNumeric(mp, part: part, context: context, result: result, config: config)
         }
         return decidePhrase(mp, context: context, result: result)
     }
@@ -239,16 +241,16 @@ public struct MarkingEngine {
 
     // MARK: - Numeric points
 
-    private func isNumericPoint(_ mp: MarkingPoint, part: QuestionPart) -> Bool {
+    private func isNumericPoint(_ mp: MarkingPoint, part: QuestionPart, config: SubjectConfig = ChemistrySubjectConfig.shared.config) -> Bool {
         if part.numericTarget == nil { return false }
         let code = mp.code.uppercased()
-        if code.hasPrefix("M") || code.hasPrefix("A") { return true }
+        for prefix in config.numericRowPrefixes where code.hasPrefix(prefix) { return true }
         let s = mp.statement.lowercased()
         return s.contains("value") || s.contains("calculate") || s.contains("answer is")
     }
 
     private func decideNumeric(_ mp: MarkingPoint, part: QuestionPart, context: Context,
-                               result: Verdict) -> MarkingPointResult {
+                               result: Verdict, config: SubjectConfig = ChemistrySubjectConfig.shared.config) -> MarkingPointResult {
         guard let target = part.numericTarget else {
             return decidePhrase(mp, context: context, result: result)
         }
