@@ -196,33 +196,6 @@ public final actor MLXModelProvider: ModelProvider {
         return nil
         #endif
     }
-    
-    private func buildPrompt(for input: AIFeedbackInput) -> String {
-        """
-        You are an expert chemistry teacher evaluating a student's answer.
-        
-        QUESTION: \(input.question.text)
-        PART: \(input.part.label) (\(input.part.marks) marks)
-        MARKING POINTS:
-        \(input.markingPoints.map { "\($0.code): \($0.statement) [\($0.marks) marks]" }.joined(separator: "\n"))
-        
-        STUDENT ANSWER: \(input.studentAnswer)
-        \(input.ocrText.map { "OCR TEXT: \($0)" } ?? "")
-        
-        ENGINE RESULTS:
-        \(input.engineResults.map { "\($0.code): \($0.verdict.rawValue) - \($0.reason ?? "no reason")" }.joined(separator: "\n"))
-        
-        Provide feedback as JSON matching this schema:
-        \(AIFeedbackSchema.jsonSchemaString)
-        
-        Rules:
-        - Be encouraging but accurate
-        - If engine verdict is unclear, explain what's missing
-        - If engine verdict is earned/notEarned, agree or explain discrepancy
-        - Confidence: 0.9+ for clear cases, 0.5-0.8 for ambiguous, <0.5 if uncertain
-        - Never suggest marks exceeding part maximum
-        """
-    }
 }
 
 /// Core ML provider (fallback for compatibility).
@@ -294,6 +267,35 @@ public final actor CoreMLModelProvider: ModelProvider {
         throw ModelProviderError.unsupportedFormat
         #endif
     }
+}
+
+/// Build the AI feedback prompt from marking input.
+/// Shared by both MLXModelProvider and CoreMLModelProvider.
+private func buildPrompt(for input: AIFeedbackInput) -> String {
+    """
+    You are an expert chemistry teacher evaluating a student's answer.
+    
+    QUESTION: \(input.question.text)
+    PART: \(input.part.label) (\(input.part.marks) marks)
+    MARKING POINTS:
+    \(input.markingPoints.map { "\($0.code): \($0.statement) [\($0.marks) marks]" }.joined(separator: "\n"))
+    
+    STUDENT ANSWER: \(input.studentAnswer)
+    \(input.ocrText.map { "OCR TEXT: \($0)" } ?? "")
+    
+    ENGINE RESULTS:
+    \(input.engineResults.map { "\($0.code): \($0.verdict.rawValue) - \($0.reason ?? "no reason")" }.joined(separator: "\n"))
+    
+    Provide feedback as JSON matching this schema:
+    \(AIFeedbackSchema.jsonSchemaString)
+    
+    Rules:
+    - Be encouraging but accurate
+    - If engine verdict is unclear, explain what's missing
+    - If engine verdict is earned/notEarned, agree or explain discrepancy
+    - Confidence: 0.9+ for clear cases, 0.5-0.8 for ambiguous, <0.5 if uncertain
+    - Never suggest marks exceeding part maximum
+    """
 }
 
 /// Placeholder for MLX model container (replace with actual MLX Swift API).

@@ -115,7 +115,7 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
 
     private var backgroundSession: URLSession!
     
-    private init() {
+    private override init() {
         let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
         self.downloadDirectory = appSupport.appendingPathComponent("AIModels", isDirectory: true)
         try? FileManager.default.createDirectory(at: downloadDirectory, withIntermediateDirectories: true)
@@ -363,7 +363,7 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
 
     /// URLSession invokes these on a background queue, so they are nonisolated and
     /// hop back to the main actor for state access.
-    nonisolated func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
+    public nonisolated func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
         Task { @MainActor in
             guard let modelID = self.taskToModelID[downloadTask.taskIdentifier] else { return }
             self.taskExpectedBytes[downloadTask.taskIdentifier] = totalBytesExpectedToWrite
@@ -375,7 +375,7 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
         }
     }
 
-    nonisolated func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
+    public nonisolated func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
         // Identify the model from the task→modelID map, not the URL path.
         Task { @MainActor in
             guard let modelID = self.taskToModelID[downloadTask.taskIdentifier] else { return }
@@ -394,7 +394,7 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
         }
     }
 
-    nonisolated func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+    public nonisolated func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
         if let error = error {
             Task { @MainActor in
                 guard let modelID = self.taskToModelID[task.taskIdentifier] else { return }
