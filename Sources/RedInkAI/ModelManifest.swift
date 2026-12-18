@@ -259,15 +259,16 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
     /// Asynchronously checks whether the current network path uses WiFi.
     /// Uses NWPathMonitor for accurate interface detection.
     /// Returns false if status cannot be determined within 2s (fail-closed for cellular safety).
-    /// Cancellation-safe: monitor is cancelled and continuation resumed if calling task is cancelled.
+    /// Cancellation-safe: all state access serialized on a dedicated queue.
     private func isOnWiFi() async -> Bool {
 #if canImport(Network)
-        // Shared state accessible to both operation and cancellation handler
+        // Shared state with all mutable fields accessed only on `queue`
         final class State {
             let monitor = NWPathMonitor()
             let queue = DispatchQueue(label: "com.chemp1.redink.wifi-check")
             var hasResumed = false
             var continuation: CheckedContinuation<Bool, Never>?
+            var monitorStarted = false
         }
         let state = State()
 
@@ -276,14 +277,17 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
                 await withCheckedContinuation { continuation in
                     state.continuation = continuation
 
-                    let resume: (Bool) -> Void = { result in
-                        guard !state.hasResumed else { return }
-                        state.hasResumed = true
-                        state.monitor.cancel()
-                        continuation.resume(returning: result)
+                    let resume: @Sendable (Bool) -> Void = { result in
+                        state.queue.async {
+                            guard !state.hasResumed else { return }
+                            state.hasResumed = true
+                            state.monitor.cancel()
+                            continuation.resume(returning: result)
+                        }
                     }
 
                     state.monitor.pathUpdateHandler = { path in
+                        // This callback runs on `state.queue` because monitor.start(queue:)
                         if path.status == .satisfied {
                             resume(path.usesInterfaceType(.wifi))
                         } else if path.status == .unsatisfied {
@@ -298,13 +302,15 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
                         }
                     }
 
+                    state.monitorStarted = true
                     state.monitor.start(queue: state.queue)
                 }
             },
             onCancel: {
-                // Explicitly cancel monitor and resume continuation if not already done
-                // This runs on the calling task's context, so access state safely
-                if !state.hasResumed {
+                // Dispatch all cancellation work to the same serial queue
+                // to avoid races with pathUpdateHandler and timeout.
+                state.queue.async {
+                    guard !state.hasResumed else { return }
                     state.hasResumed = true
                     state.monitor.cancel()
                     state.continuation?.resume(returning: false)
