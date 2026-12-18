@@ -52,7 +52,7 @@ public final class DownloadState: ObservableObject {
 
 /// Actor-based model manager handling downloads, persistence, and active model.
 @MainActor
-public final class ModelManager: ObservableObject, URLSessionDownloadDelegate {
+public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadDelegate {
     public static let shared = ModelManager()
 
     @Published public private(set) var activeModelID: String?
@@ -336,7 +336,7 @@ public final class ModelManager: ObservableObject, URLSessionDownloadDelegate {
 
     /// URLSession invokes these on a background queue, so they are nonisolated and
     /// hop back to the main actor before touching model state.
-    nonisolated func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
+    public nonisolated func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
         Task { @MainActor in
             guard let modelID = self.taskToModelID[downloadTask.taskIdentifier] else { return }
             self.taskExpectedBytes[downloadTask.taskIdentifier] = totalBytesExpectedToWrite
@@ -348,7 +348,7 @@ public final class ModelManager: ObservableObject, URLSessionDownloadDelegate {
         }
     }
 
-    nonisolated func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
+    public nonisolated func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
         // Identify the model from the task→modelID map, not the URL path.
         Task { @MainActor in
             guard let modelID = self.taskToModelID[downloadTask.taskIdentifier] else { return }
@@ -367,7 +367,7 @@ public final class ModelManager: ObservableObject, URLSessionDownloadDelegate {
         }
     }
 
-    nonisolated func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+    public nonisolated func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
         if let error = error {
             Task { @MainActor in
                 guard let modelID = self.taskToModelID[task.taskIdentifier] else { return }
