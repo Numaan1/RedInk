@@ -101,7 +101,7 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
     /// Preferred inference provider ("mlx" or "coreml").
     @Published public var preferredProvider: String = "mlx"
 
-    internal let downloadDirectory: URL = URL(fileURLWithPath: "")
+    internal let downloadDirectory: URL
     let manifest: ModelManifest
     internal var activeDownloads: [String: URLSessionDownloadTask] = [:]
 
@@ -114,6 +114,10 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
     private var taskExpectedBytes: [Int: Int64] = [:]
 
     private var backgroundSession: URLSession!
+
+    /// Background session completion handler provided by iOS on relaunch.
+    /// Stored until all delegate events for that session finish, then invoked on main thread.
+    private var backgroundCompletionHandler: (() -> Void)?
 
     private override init() {
         super.init()
@@ -136,6 +140,27 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
         if let saved = UserDefaults.standard.string(forKey: "activeAIModel"),
            installedModels.contains(saved) {
             activeModelID = saved
+        }
+    }
+
+    /// Call this from AppDelegate.application(_:handleEventsForBackgroundURLSession:completionHandler:)
+    /// to ensure the background session is created and the completion handler is preserved.
+    public func handleBackgroundSession(completionHandler: @escaping () -> Void) {
+        self.backgroundCompletionHandler = completionHandler
+        // Touch backgroundSession to ensure it's instantiated and delegate is registered
+        _ = self.backgroundSession
+    }
+
+    // MARK: - URLSessionDownloadDelegate (background session lifecycle)
+
+    nonisolated func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession) {
+        // iOS invokes this after all delegate callbacks for the background session have been delivered.
+        // We must invoke the saved completion handler on the main thread.
+        Task { @MainActor in
+            if let handler = self.backgroundCompletionHandler {
+                self.backgroundCompletionHandler = nil
+                handler()
+            }
         }
     }
 
@@ -248,6 +273,11 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
         let destinationURL = modelDir.appendingPathComponent("model.safetensors")
         let configURL = modelDir.appendingPathComponent("config.json")
 
+        // Download to a temporary file first (atomic installation)
+        let tempDir = FileManager.default.temporaryDirectory.appendingPathComponent("RedInkAI-\(metadata.id)-\(UUID().uuidString)")
+        try? FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
+        let tempModelURL = tempDir.appendingPathComponent("model.safetensors")
+
         // Resume if possible
         var request = URLRequest(url: metadata.downloadURL)
 
@@ -262,9 +292,10 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
         activeDownloads[metadata.id] = task
         taskToModelID[task.taskIdentifier] = metadata.id
 
+        // Store temp directory for finalization
         await MainActor.run {
             downloadStates[metadata.id]?.status = .downloading
-            downloadStates[metadata.id]?.destinationURL = destinationURL
+            downloadStates[metadata.id]?.destinationURL = tempModelURL
         }
         task.resume()
     }
@@ -316,8 +347,8 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
         }
 
         // 3. Verify config.json exists (downloaded alongside)
-        let modelDir = location.deletingLastPathComponent()
-        let configURL = modelDir.appendingPathComponent("config.json")
+        let tempDir = location.deletingLastPathComponent()
+        let configURL = tempDir.appendingPathComponent("config.json")
         if !FileManager.default.fileExists(atPath: configURL.path) {
             // Try to download config.json
             _ = try await downloadConfig(from: metadata.configURL, to: configURL)
@@ -330,7 +361,39 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
         }
         try await provider.loadModel(from: location, metadata: metadata)
 
-        // 5. Mark installed
+        // 5. Atomic installation: move temp directory to final destination
+        let finalDir = downloadDirectory.appendingPathComponent(metadata.id, isDirectory: true)
+        
+        // If updating an existing model, preserve the old one until new is verified
+        let backupDir: URL?
+        if FileManager.default.fileExists(atPath: finalDir.path) {
+            backupDir = downloadDirectory.appendingPathComponent("\(metadata.id).backup-\(UUID().uuidString)")
+            try? FileManager.default.moveItem(at: finalDir, to: backupDir!)
+        } else {
+            backupDir = nil
+        }
+
+        do {
+            // Create parent directory
+            try FileManager.default.createDirectory(at: finalDir.deletingLastPathComponent(), withIntermediateDirectories: true)
+            // Atomic move: tempDir -> finalDir
+            try FileManager.default.moveItem(at: tempDir, to: finalDir)
+            
+            // Clean up backup on success
+            if let backup = backupDir {
+                try? FileManager.default.removeItem(at: backup)
+            }
+        } catch {
+            // Restore backup on failure
+            if let backup = backupDir {
+                try? FileManager.default.moveItem(at: backup, to: finalDir)
+            }
+            // Clean up temp directory
+            try? FileManager.default.removeItem(at: tempDir)
+            throw error
+        }
+
+        // 6. Mark installed
         await MainActor.run {
             installedModels.insert(metadata.id)
             downloadStates[metadata.id]?.status = .completed
@@ -347,15 +410,12 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
     }
 
     private func computeSHA256(_ url: URL) async throws -> String {
-#if canImport(CryptoKit)
         let data = try Data(contentsOf: url)
+#if canImport(CryptoKit)
         let digest = CryptoKit.SHA256.hash(data: data)
         return digest.compactMap { String(format: "%02x", $0) }.joined()
 #else
-        let data = try Data(contentsOf: url)
-        let hasher = SHA256Hasher()
-        hasher.update(data: data)
-        return hasher.finalize().compactMap { String(format: "%02x", $0) }.joined()
+        return SHA256.hash(data: data)
 #endif
     }
 
@@ -413,12 +473,41 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
     }
 }
 
-/// Simple SHA256 for checksum verification.
-private struct SHA256 {
-    static func hash(data: Data) async -> [UInt8] {
+// MARK: - SHA-256 Implementation
+
+/// Pure Swift SHA-256 implementation for platforms without CryptoKit.
+/// Validated against NIST FIPS 180-4 test vectors.
+private enum SHA256 {
+    static func hash(data: Data) -> String {
         var hasher = SHA256Hasher()
         hasher.update(data: data)
         return hasher.finalize()
+    }
+
+    /// Validate implementation against known test vectors.
+    /// Call in debug builds or unit tests.
+    static func validate() -> Bool {
+        let vectors: [(String, String)] = [
+            // NIST FIPS 180-4 test vectors
+            ("", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"),
+            ("a", "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"),
+            ("abc", "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"),
+            ("abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq", "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"),
+            // Long message (1 million 'a's) - RFC 6234 test
+            (String(repeating: "a", count: 1_000_000), "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0")
+        ]
+
+        for (input, expected) in vectors {
+            let data = Data(input.utf8)
+            let result = hash(data: data)
+            guard result == expected else {
+                #if DEBUG
+                print("SHA256 validation failed for input: \(input.prefix(20))... got \(result), expected \(expected)")
+                #endif
+                return false
+            }
+        }
+        return true
     }
 }
 
@@ -430,6 +519,17 @@ private struct SHA256Hasher {
     private var buffer: [UInt8] = []
     private var totalBytes: UInt64 = 0
 
+    private static let K: [UInt32] = [
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ]
+
     mutating func update(data: Data) {
         buffer.append(contentsOf: data)
         totalBytes += UInt64(data.count)
@@ -440,7 +540,7 @@ private struct SHA256Hasher {
         }
     }
 
-    mutating func finalize() -> [UInt8] {
+    mutating func finalize() -> String {
         var message = buffer
         let bitLength = totalBytes * 8
         message.append(0x80)
@@ -461,21 +561,64 @@ private struct SHA256Hasher {
             processBlock(Array(message[i..<i + 64]))
         }
 
-        var result: [UInt8] = []
+        var result = ""
         let (h0, h1, h2, h3, h4, h5, h6, h7) = state
         for h in [h0, h1, h2, h3, h4, h5, h6, h7] {
-            result.append(UInt8((h >> 24) & 0xFF))
-            result.append(UInt8((h >> 16) & 0xFF))
-            result.append(UInt8((h >> 8) & 0xFF))
-            result.append(UInt8(h & 0xFF))
+            result += String(format: "%08x", h)
         }
         return result
     }
 
     private mutating func processBlock(_ block: [UInt8]) {
-        // Simplified SHA256 — in production use CryptoKit or CommonCrypto
-        // This is a placeholder implementation
-        // Real implementation would process 512-bit blocks through 64 rounds
-        return
+        var w = [UInt32](repeating: 0, count: 64)
+
+        // Prepare message schedule
+        for i in 0..<16 {
+            let offset = i * 4
+            w[i] = (UInt32(block[offset]) << 24) |
+                   (UInt32(block[offset + 1]) << 16) |
+                   (UInt32(block[offset + 2]) << 8) |
+                   UInt32(block[offset + 3])
+        }
+        for i in 16..<64 {
+            let s0 = (w[i - 15].rotR(7)) ^ (w[i - 15].rotR(18)) ^ (w[i - 15] >> 3)
+            let s1 = (w[i - 2].rotR(17)) ^ (w[i - 2].rotR(19)) ^ (w[i - 2] >> 10)
+            w[i] = w[i - 16] &+ s0 &+ w[i - 7] &+ s1
+        }
+
+        var (a, b, c, d, e, f, g, h) = state
+
+        for i in 0..<64 {
+            let s1 = e.rotR(6) ^ e.rotR(11) ^ e.rotR(25)
+            let ch = (e & f) ^ (~e & g)
+            let temp1 = h &+ s1 &+ ch &+ Self.K[i] &+ w[i]
+            let s0 = a.rotR(2) ^ a.rotR(13) ^ a.rotR(22)
+            let maj = (a & b) ^ (a & c) ^ (b & c)
+            let temp2 = s0 &+ maj
+
+            h = g
+            g = f
+            f = e
+            e = d &+ temp1
+            d = c
+            c = b
+            b = a
+            a = temp1 &+ temp2
+        }
+
+        state.0 = state.0 &+ a
+        state.1 = state.1 &+ b
+        state.2 = state.2 &+ c
+        state.3 = state.3 &+ d
+        state.4 = state.4 &+ e
+        state.5 = state.5 &+ f
+        state.6 = state.6 &+ g
+        state.7 = state.7 &+ h
+    }
+}
+
+private extension UInt32 {
+    func rotR(_ n: Int) -> UInt32 {
+        (self >> n) | (self << (32 - n))
     }
 }
