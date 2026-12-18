@@ -255,12 +255,19 @@ public struct MarkingEngine {
             return decidePhrase(mp, context: context, result: result)
         }
         let code = mp.code.uppercased()
+        let isMethodMark = config.numericRowPrefixes.contains { code.hasPrefix($0) && code.hasPrefix("M") }
 
-        if code.hasPrefix("M") {
+        if isMethodMark {
             // A visible calculation is the evidence Cambridge wants for a method mark;
             // the scheme's own wording is only consulted when nothing was worked.
-            if context.hasWorkingSignal {
-                return result(.earned, mp.marks, nil, "Working shown.", nil)
+            if config.methodMarkRequiresWorking {
+                if context.hasWorkingSignal {
+                    return result(.earned, mp.marks, nil, "Working shown.", nil)
+                }
+            } else {
+                if context.hasWorkingSignal {
+                    return result(.earned, mp.marks, nil, "Working shown.", nil)
+                }
             }
             if PhraseMatcher.requiredWords(phrase: mp.statement, ignores: mp.ignores).count >= 2 {
                 let phrase = decidePhrase(mp, context: context, result: result)
@@ -274,7 +281,7 @@ public struct MarkingEngine {
             return result(.notEarned, 0, nil, "No numerical value in your answer.", nil)
         }
         guard valueMatches(candidate.value, target: target) else {
-            if mp.ecfAllowed {
+            if config.ecfEnabled && mp.ecfAllowed {
                 return result(.unclear, 0, candidate.literal, nil,
                               "Your value (\(candidate.literal)) is not the scheme's (\(trimmed(target.value))). The row says allow ecf — if your method was right, this mark is yours.")
             }
@@ -284,7 +291,7 @@ public struct MarkingEngine {
 
         switch unitOutcome(candidate: candidate, target: target, part: part) {
         case .earned(let evidence):
-            if let minSF = target.minSigFigs, candidate.significantFigures < minSF {
+            if config.significantFiguresRequired, let minSF = target.minSigFigs, candidate.significantFigures < minSF {
                 return result(.notEarned, 0, candidate.literal,
                               "Right value, wrong precision: you gave \(candidate.significantFigures) significant figures, the scheme asks for \(minSF).", nil)
             }
