@@ -52,7 +52,7 @@ public final class DownloadState: ObservableObject {
 
 /// Actor-based model manager handling downloads, persistence, and active model.
 @MainActor
-public final class ModelManager: ObservableObject {
+public final class ModelManager: ObservableObject, URLSessionDownloadDelegate {
     public static let shared = ModelManager()
 
     @Published public private(set) var activeModelID: String?
@@ -89,11 +89,13 @@ public final class ModelManager: ObservableObject {
 
         self.manifest = ModelManifest.bundled()
 
-        // Background session for persistent downloads
+        // Background session for persistent downloads. ModelManager is its own
+        // delegate; URLSession invokes delegate methods on a background queue, so
+        // they are nonisolated and hop back to the main actor for state access.
         let config = URLSessionConfiguration.background(withIdentifier: "com.chemp1.redink.aimodels.download")
         config.isDiscretionary = true
         config.sessionSendsLaunchEvents = true
-        self.backgroundSession = URLSession(configuration: config, delegate: DownloadDelegate(manager: self), delegateQueue: nil)
+        self.backgroundSession = URLSession(configuration: config, delegate: self, delegateQueue: nil)
 
         // Scan existing models on disk
         scanInstalledModels()
@@ -132,14 +134,11 @@ public final class ModelManager: ObservableObject {
         activeDownloads[modelID]?.cancel(byProducingResumeData: { data in
             resumeData = data
         })
-        // Process resume data on MainActor
-        Task { @MainActor in
-            self.downloadStates[modelID]?.resumeData = resumeData
-            self.downloadStates[modelID]?.status = .paused
-            self.taskToModelID.removeValue(forKey: activeDownloads[modelID]?.taskIdentifier ?? -1)
-            self.taskExpectedBytes.removeValue(forKey: activeDownloads[modelID]?.taskIdentifier ?? -1)
-            self.activeDownloads.removeValue(forKey: modelID)
-        }
+        taskToModelID.removeValue(forKey: activeDownloads[modelID]?.taskIdentifier ?? -1)
+        taskExpectedBytes.removeValue(forKey: activeDownloads[modelID]?.taskIdentifier ?? -1)
+        activeDownloads.removeValue(forKey: modelID)
+        downloadStates[modelID]?.resumeData = resumeData
+        downloadStates[modelID]?.status = .paused
     }
 
     /// Cancel a download and clean up partial file.
@@ -332,19 +331,16 @@ public final class ModelManager: ObservableObject {
             downloadStates[modelID]?.status = .failed(error.localizedDescription)
         }
     }
-}
 
-/// Download delegate for background URLSession.
-private final class DownloadDelegate: NSObject, URLSessionDownloadDelegate {
-    weak var manager: ModelManager?
+    // MARK: - URLSessionDownloadDelegate
 
-    init(manager: ModelManager) { self.manager = manager }
-
-    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
+    /// URLSession invokes these on a background queue, so they are nonisolated and
+    /// hop back to the main actor before touching model state.
+    nonisolated func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
         Task { @MainActor in
-            guard let modelID = manager?.taskToModelID[downloadTask.taskIdentifier] else { return }
-            manager?.taskExpectedBytes[downloadTask.taskIdentifier] = totalBytesExpectedToWrite
-            manager?.downloadStates[modelID]?.updateProgress(
+            guard let modelID = self.taskToModelID[downloadTask.taskIdentifier] else { return }
+            self.taskExpectedBytes[downloadTask.taskIdentifier] = totalBytesExpectedToWrite
+            self.downloadStates[modelID]?.updateProgress(
                 completed: totalBytesWritten,
                 total: totalBytesExpectedToWrite,
                 speed: 0 // Simplified
@@ -352,34 +348,33 @@ private final class DownloadDelegate: NSObject, URLSessionDownloadDelegate {
         }
     }
 
-    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
+    nonisolated func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
         // Identify the model from the task→modelID map, not the URL path.
-        guard let modelID = manager?.taskToModelID[downloadTask.taskIdentifier] else { return }
-        // Remove task tracking now that it is complete.
-        manager?.taskToModelID.removeValue(forKey: downloadTask.taskIdentifier)
-        manager?.taskExpectedBytes.removeValue(forKey: downloadTask.taskIdentifier)
-        manager?.activeDownloads.removeValue(forKey: modelID)
-        Task {
-            guard let mgr = manager else { return }
+        Task { @MainActor in
+            guard let modelID = self.taskToModelID[downloadTask.taskIdentifier] else { return }
+            // Remove task tracking now that it is complete.
+            self.taskToModelID.removeValue(forKey: downloadTask.taskIdentifier)
+            self.taskExpectedBytes.removeValue(forKey: downloadTask.taskIdentifier)
+            self.activeDownloads.removeValue(forKey: modelID)
             do {
-                try await mgr.validateAndInstall(
-                    mgr.manifest.model(for: modelID)!,
+                try await self.validateAndInstall(
+                    self.manifest.model(for: modelID)!,
                     at: location
                 )
             } catch {
-                await mgr.downloadFailed(modelID, error: error)
+                await self.downloadFailed(modelID, error: error)
             }
         }
     }
 
-    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+    nonisolated func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
         if let error = error {
             Task { @MainActor in
-                guard let modelID = manager?.taskToModelID[task.taskIdentifier] else { return }
-                manager?.taskToModelID.removeValue(forKey: task.taskIdentifier)
-                manager?.taskExpectedBytes.removeValue(forKey: task.taskIdentifier)
-                manager?.activeDownloads.removeValue(forKey: modelID)
-                manager?.downloadStates[modelID]?.status = .failed(error.localizedDescription)
+                guard let modelID = self.taskToModelID[task.taskIdentifier] else { return }
+                self.taskToModelID.removeValue(forKey: task.taskIdentifier)
+                self.taskExpectedBytes.removeValue(forKey: task.taskIdentifier)
+                self.activeDownloads.removeValue(forKey: modelID)
+                self.downloadStates[modelID]?.status = .failed(error.localizedDescription)
             }
         }
     }
