@@ -8,18 +8,18 @@ public struct ModelManifest: Sendable, Codable {
     public let models: [ModelMetadata]
     public let version: Int
     public let lastUpdated: Date
-    
+
     public init(models: [ModelMetadata], version: Int = 1, lastUpdated: Date = Date()) {
         self.models = models
         self.version = version
         self.lastUpdated = lastUpdated
     }
-    
+
     /// Get model metadata by ID.
     public func model(for id: String) -> ModelMetadata? {
         models.first { $0.id == id }
     }
-    
+
     /// Default bundled manifest with recommended models.
     /// Models are NOT bundled in the app — this manifest only contains metadata.
     /// Downloads happen on-demand from Hugging Face Hub.
@@ -46,20 +46,20 @@ public final class DownloadState: ObservableObject {
     @Published public var bytesPerSecond: Double = 0
     @Published public var resumeData: Data?
     @Published public var destinationURL: URL?
-    
+
     public let metadata: ModelMetadata
-    
+
     public init(metadata: ModelMetadata) {
         self.metadata = metadata
     }
-    
+
     public var isFinished: Bool {
         switch status {
         case .completed, .failed, .cancelled: return true
         default: return false
         }
     }
-    
+
     public enum Status: Equatable {
         case notStarted
         case downloading
@@ -68,7 +68,7 @@ public final class DownloadState: ObservableObject {
         case completed
         case failed(String)
         case cancelled
-        
+
         public var isActive: Bool {
             switch self {
             case .downloading, .paused, .validating: return true
@@ -76,7 +76,7 @@ public final class DownloadState: ObservableObject {
             }
         }
     }
-    
+
     public func updateProgress(completed: Int64, total: Int64, speed: Double = 0) {
         progress = total > 0 ? Double(completed) / Double(total) : 0
         bytesPerSecond = speed
@@ -85,22 +85,22 @@ public final class DownloadState: ObservableObject {
 
 /// Actor-based model manager handling downloads, persistence, and active model.
 @MainActor
-public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadDelegate {
+public final class ModelManager: ObservableObject {
     public static let shared = ModelManager()
-    
+
     @Published public private(set) var activeModelID: String?
     @Published public private(set) var downloadStates: [String: DownloadState] = [:]
     @Published public private(set) var installedModels: Set<String> = []
-    
+
     /// Whether AI feedback is globally enabled.
     @Published public var isEnabled: Bool = true
-    
+
     /// WiFi-only downloads (cellular capped at ~200 MB by iOS).
     @Published public var wifiOnly: Bool = true
-    
+
     /// Preferred inference provider ("mlx" or "coreml").
     @Published public var preferredProvider: String = "mlx"
-    
+
     internal let downloadDirectory: URL
     let manifest: ModelManifest
     internal var activeDownloads: [String: URLSessionDownloadTask] = [:]
@@ -114,52 +114,51 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
     private var taskExpectedBytes: [Int: Int64] = [:]
 
     private var backgroundSession: URLSession!
-    
-    private override init() {
-        super.init()
+
+    private init() {
         let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
         self.downloadDirectory = appSupport.appendingPathComponent("AIModels", isDirectory: true)
         try? FileManager.default.createDirectory(at: downloadDirectory, withIntermediateDirectories: true)
-        
+
         self.manifest = ModelManifest.bundled()
-        
+
         // Background session for persistent downloads
         let config = URLSessionConfiguration.background(withIdentifier: "com.chemp1.redink.aimodels.download")
         config.isDiscretionary = true
         config.sessionSendsLaunchEvents = true
-        self.backgroundSession = URLSession(configuration: config, delegate: self, delegateQueue: nil)
-        
+        self.backgroundSession = URLSession(configuration: config, delegate: DownloadDelegate(manager: self), delegateQueue: nil)
+
         // Scan existing models on disk
         scanInstalledModels()
-        
+
         // Restore active model from UserDefaults
         if let saved = UserDefaults.standard.string(forKey: "activeAIModel"),
            installedModels.contains(saved) {
             activeModelID = saved
         }
     }
-    
+
     // MARK: - Public API
-    
+
     /// Start downloading a model.
     public func startDownload(_ metadata: ModelMetadata) {
         guard downloadStates[metadata.id] == nil || downloadStates[metadata.id]?.isFinished == true else { return }
-        
+
         // Cellular check
         if wifiOnly, !isOnWiFi() {
             downloadStates[metadata.id] = DownloadState(metadata: metadata)
             downloadStates[metadata.id]?.status = .failed("WiFi required for downloads >200 MB. Enable cellular in Settings or connect to WiFi.")
             return
         }
-        
+
         let state = DownloadState(metadata: metadata)
         downloadStates[metadata.id] = state
-        
+
         Task {
             await performDownload(metadata)
         }
     }
-    
+
     /// Pause an active download (preserves resume data).
     public func pauseDownload(_ modelID: String) {
         var resumeData: Data?
@@ -172,7 +171,7 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
             self.downloadStates[modelID]?.status = .paused
         }
     }
-    
+
     /// Cancel a download and clean up partial file.
     public func cancelDownload(_ modelID: String) {
         activeDownloads[modelID]?.cancel()
@@ -182,7 +181,7 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
             try? FileManager.default.removeItem(at: url)
         }
     }
-    
+
     /// Delete an installed model from disk.
     public func deleteModel(_ modelID: String) {
         guard installedModels.contains(modelID) else { return }
@@ -192,7 +191,7 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
         if activeModelID == modelID { activeModelID = nil }
         downloadStates[modelID] = DownloadState(metadata: manifest.model(for: modelID)!)
     }
-    
+
     /// Select a model as the active one for inference.
     public func selectModel(_ modelID: String) {
         guard installedModels.contains(modelID) else { return }
@@ -200,18 +199,18 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
         UserDefaults.standard.set(modelID, forKey: "activeAIModel")
         Task { await loadActiveModel() }
     }
-    
+
     // MARK: - Progress Accessors
-    
+
     public func downloadProgress(for modelID: String) -> Double {
         downloadStates[modelID]?.progress ?? 0
     }
-    
+
     public func downloadSpeed(for modelID: String) -> String {
         guard let state = downloadStates[modelID], state.bytesPerSecond > 0 else { return "—" }
         return ByteCountFormatter.string(fromByteCount: Int64(state.bytesPerSecond), countStyle: .file) + "/s"
     }
-    
+
     public func eta(for modelID: String) -> String {
         guard let state = downloadStates[modelID],
               state.bytesPerSecond > 0,
@@ -221,36 +220,36 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
         let seconds = remaining / Int64(state.bytesPerSecond)
         return formatETA(seconds)
     }
-    
+
     // MARK: - Private
-    
+
     private func isOnWiFi() -> Bool {
         // Simplified — in production, use Network framework
         true
     }
-    
+
     private func estimateTotalBytes(for modelID: String) -> Int64? {
         // Rough estimate based on parameter count
         guard let meta = manifest.model(for: modelID) else { return nil }
         return Int64(Double(meta.parameterCount) * 0.5) // 4-bit ≈ 0.5 bytes/param
     }
-    
+
     private func formatETA(_ seconds: Int64) -> String {
         if seconds < 60 { return "\(seconds)s" }
         if seconds < 3600 { return "\(seconds / 60)m \(seconds % 60)s" }
         return "\(seconds / 3600)h \(seconds % 3600 / 60)m"
     }
-    
+
     private func performDownload(_ metadata: ModelMetadata) async {
         let modelDir = downloadDirectory.appendingPathComponent(metadata.id, isDirectory: true)
         try? FileManager.default.createDirectory(at: modelDir, withIntermediateDirectories: true)
-        
+
         let destinationURL = modelDir.appendingPathComponent("model.safetensors")
         let configURL = modelDir.appendingPathComponent("config.json")
-        
+
         // Resume if possible
         var request = URLRequest(url: metadata.downloadURL)
-        
+
         // Use a unique task identifier based on model ID
         let task: URLSessionDownloadTask
         if let resumeData = downloadStates[metadata.id]?.resumeData {
@@ -268,7 +267,7 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
         }
         task.resume()
     }
-    
+
     private func scanInstalledModels() {
         let contents = try? FileManager.default.contentsOfDirectory(at: downloadDirectory, includingPropertiesForKeys: nil)
         for dir in contents ?? [] {
@@ -280,17 +279,17 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
             }
         }
     }
-    
+
     private func loadActiveModel() async {
         guard let modelID = activeModelID,
               let metadata = manifest.model(for: modelID) else { return }
-        
+
         let modelDir = downloadDirectory.appendingPathComponent(modelID)
         let modelURL = modelDir.appendingPathComponent("model.safetensors")
-        
+
         let providerID = await ModelProviderRegistry.shared.bestProviderID(for: metadata) ?? "mlx"
         guard let provider = await ModelProviderRegistry.shared.provider(for: providerID) else { return }
-        
+
         do {
             try await provider.loadModel(from: modelURL, metadata: metadata)
             // Provider loaded successfully — keep reference if needed
@@ -298,49 +297,54 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
             print("Failed to load AI model \(modelID): \(error)")
         }
     }
-    
+
     internal func validateAndInstall(_ metadata: ModelMetadata, at location: URL) async throws {
         await MainActor.run {
             downloadStates[metadata.id]?.status = .validating
         }
-        
-        // 1. Verify SHA256
+
+        // 1. Reject unverified manifests: no checksum means we cannot trust the artifact.
+        guard !metadata.sha256.isEmpty else {
+            throw ModelProviderError.checksumMismatch
+        }
+
+        // 2. Verify SHA256
         let hash = try await computeSHA256(location)
         guard hash == metadata.sha256 else {
             throw ModelProviderError.checksumMismatch
         }
-        
-        // 2. Verify config.json exists (downloaded alongside)
+
+        // 3. Verify config.json exists (downloaded alongside)
         let modelDir = location.deletingLastPathComponent()
         let configURL = modelDir.appendingPathComponent("config.json")
         if !FileManager.default.fileExists(atPath: configURL.path) {
             // Try to download config.json
             _ = try await downloadConfig(from: metadata.configURL, to: configURL)
         }
-        
-        // 3. Test load with provider
+
+        // 4. Test load with provider
         let providerID = await ModelProviderRegistry.shared.bestProviderID(for: metadata) ?? "mlx"
         guard let provider = await ModelProviderRegistry.shared.provider(for: providerID) else {
             throw ModelProviderError.unsupportedFormat
         }
         try await provider.loadModel(from: location, metadata: metadata)
-        
-        // 4. Mark installed
+
+        // 5. Mark installed
         await MainActor.run {
             installedModels.insert(metadata.id)
             downloadStates[metadata.id]?.status = .completed
-            
+
             // Auto-select if first model
             if activeModelID == nil { selectModel(metadata.id) }
         }
     }
-    
+
     private func downloadConfig(from url: URL, to destination: URL) async throws -> Bool {
         let (data, _) = try await URLSession.shared.data(from: url)
         try data.write(to: destination, options: .atomic)
         return true
     }
-    
+
     private func computeSHA256(_ url: URL) async throws -> String {
 #if canImport(CryptoKit)
         let data = try Data(contentsOf: url)
@@ -353,7 +357,7 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
         return hasher.finalize().compactMap { String(format: "%02x", $0) }.joined()
 #endif
     }
-    
+
     internal func downloadFailed(_ modelID: String, error: Error) async {
         await MainActor.run {
             downloadStates[modelID]?.status = .failed(error.localizedDescription)
@@ -364,7 +368,7 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
 
     /// URLSession invokes these on a background queue, so they are nonisolated and
     /// hop back to the main actor for state access.
-    public nonisolated func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
+    nonisolated func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
         Task { @MainActor in
             guard let modelID = self.taskToModelID[downloadTask.taskIdentifier] else { return }
             self.taskExpectedBytes[downloadTask.taskIdentifier] = totalBytesExpectedToWrite
@@ -376,7 +380,7 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
         }
     }
 
-    public nonisolated func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
+    nonisolated func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
         // Identify the model from the task→modelID map, not the URL path.
         Task { @MainActor in
             guard let modelID = self.taskToModelID[downloadTask.taskIdentifier] else { return }
@@ -395,7 +399,7 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
         }
     }
 
-    public nonisolated func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+    nonisolated func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
         if let error = error {
             Task { @MainActor in
                 guard let modelID = self.taskToModelID[task.taskIdentifier] else { return }
@@ -407,7 +411,6 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
         }
     }
 }
-
 
 /// Simple SHA256 for checksum verification.
 private struct SHA256 {
@@ -425,26 +428,26 @@ private struct SHA256Hasher {
     )
     private var buffer: [UInt8] = []
     private var totalBytes: UInt64 = 0
-    
+
     mutating func update(data: Data) {
         buffer.append(contentsOf: data)
         totalBytes += UInt64(data.count)
-        
+
         while buffer.count >= 64 {
             processBlock(Array(buffer[0..<64]))
             buffer.removeFirst(64)
         }
     }
-    
+
     mutating func finalize() -> [UInt8] {
         var message = buffer
         let bitLength = totalBytes * 8
         message.append(0x80)
-        
+
         while (message.count % 64) != 56 {
             message.append(0x00)
         }
-        
+
         var lengthBytes = [UInt8](repeating: 0, count: 8)
         var temp = bitLength
         for i in (0..<8).reversed() {
@@ -452,11 +455,11 @@ private struct SHA256Hasher {
             temp >>= 8
         }
         message.append(contentsOf: lengthBytes)
-        
+
         for i in stride(from: 0, to: message.count, by: 64) {
-            processBlock(Array(message[i..<i+64]))
+            processBlock(Array(message[i..<i + 64]))
         }
-        
+
         var result: [UInt8] = []
         let (h0, h1, h2, h3, h4, h5, h6, h7) = state
         for h in [h0, h1, h2, h3, h4, h5, h6, h7] {
@@ -467,7 +470,7 @@ private struct SHA256Hasher {
         }
         return result
     }
-    
+
     private mutating func processBlock(_ block: [UInt8]) {
         // Simplified SHA256 — in production use CryptoKit or CommonCrypto
         // This is a placeholder implementation
