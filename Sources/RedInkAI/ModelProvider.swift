@@ -237,32 +237,8 @@ public final actor CoreMLModelProvider: ModelProvider {
 
         let prompt = buildPrompt(for: input)
 
-        // Build a feature provider from the prompt. Core ML LLM packages typically
-        // expose a single string input; try the common feature names.
-        let inputFeatures: [String: MLFeatureValue] = [
-            "prompt": MLFeatureValue(string: prompt),
-            "input_ids": MLFeatureValue(string: prompt),
-            "text": MLFeatureValue(string: prompt),
-        ]
-        let inputProvider = MLDictionaryFeatureProvider(dictionary: inputFeatures)
-
-        let options = MLPredictionOptions()
-        let output = try model.prediction(from: inputProvider, options: options)
-
-        // Extract the generated text from the first string-valued output feature.
-        var generatedText: String?
-        for featureName in ["output", "generated_text", "text", "completion"] {
-            if let feature = output.featureNamed(featureName),
-               case .string(let value) = feature.featureValue {
-                generatedText = value
-                break
-            }
-        }
-        guard let generatedText, !generatedText.isEmpty else {
-            throw ModelProviderError.inferenceFailed("Core ML model returned no generated text.")
-        }
-
-        return try AIFeedbackSchema.parseAndValidate(generatedText, for: input)
+        // Core ML requires .mlpackage format; .safetensors is not loadable by Core ML.
+        throw ModelProviderError.inferenceFailed("Core ML requires .mlpackage model format; .safetensors not supported")
         #else
         throw ModelProviderError.unsupportedFormat
         #endif
