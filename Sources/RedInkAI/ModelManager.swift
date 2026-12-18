@@ -82,7 +82,8 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
 
     private var backgroundSession: URLSession!
 
-    private init() {
+    private override init() {
+        super.init()
         let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
         self.downloadDirectory = appSupport.appendingPathComponent("AIModels", isDirectory: true)
         try? FileManager.default.createDirectory(at: downloadDirectory, withIntermediateDirectories: true)
