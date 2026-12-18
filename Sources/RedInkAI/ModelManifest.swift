@@ -2,6 +2,9 @@ import Foundation
 #if canImport(CryptoKit)
 import CryptoKit
 #endif
+#if canImport(Network)
+import Network
+#endif
 
 /// Manifest of available AI models, bundled with the app.
 public struct ModelManifest: Sendable, Codable {
@@ -250,8 +253,25 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
     // MARK: - Private
 
     private func isOnWiFi() -> Bool {
-        // Simplified — in production, use Network framework
-        true
+#if canImport(Network)
+        let monitor = NWPathMonitor()
+        let queue = DispatchQueue(label: "com.chemp1.redink.wifi-check")
+        var isWifi = false
+        let semaphore = DispatchSemaphore(value: 0)
+        
+        monitor.pathUpdateHandler = { path in
+            isWifi = path.usesInterfaceType(.wifi)
+            monitor.cancel()
+            semaphore.signal()
+        }
+        monitor.start(queue: queue)
+        _ = semaphore.wait(timeout: .now() + 1.0)
+        return isWifi
+#else
+        // Fallback for platforms without Network framework (Linux, etc.)
+        // Assume WiFi available — cellular check only enforced on iOS
+        return true
+#endif
     }
 
     private func estimateTotalBytes(for modelID: String) -> Int64? {
