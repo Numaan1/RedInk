@@ -20,44 +20,18 @@ public struct ModelManifest: Sendable, Codable {
     /// Default bundled manifest with recommended models.
     /// Models are NOT bundled in the app — this manifest only contains metadata.
     /// Downloads happen on-demand from Hugging Face Hub.
+    ///
+    /// IMPORTANT: No model entries are published here. A model may only be added
+    /// to this list after its artifact has been converted to a loadable Core ML
+    /// package, hosted at a stable URL, and its SHA-256 checksum verified against
+    /// the actual file. Publishing an unverified checksum would cause every
+    /// download to fail validation, and publishing a model that cannot be loaded
+    /// would advertise AI Overview on devices where it cannot run.
+    ///
+    /// Until a real model artifact is verified, this list is empty and Local AI
+    /// remains unavailable. Basic Marking is fully functional without it.
     public static func bundled() -> ModelManifest {
-        let models: [ModelMetadata] = [
-            // Qwen2.5-1.5B-Instruct 4-bit (q4_k_s) — Default/Recommended
-            ModelMetadata(
-                id: "qwen2.5-1.5b-q4",
-                name: "Qwen 2.5 1.5B (4-bit)",
-                description: "Fast, compact model optimized for chemistry evaluation. Recommended for most iPads.",
-                quantization: "q4_k_s",
-                parameterCount: 1_500_000_000,
-                license: "Apache-2.0",
-                format: .mlx,
-                minRAM: 3_000_000_000,      // 3 GB minimum
-                recommendedRAM: 4_000_000_000, // 4 GB recommended
-                sha256: "PLACEHOLDER_SHA256_QWEN_1_5B_Q4",
-                downloadURL: URL(string: "https://huggingface.co/mlx-community/Qwen2.5-1.5B-Instruct-4bit/resolve/main/model.safetensors")!,
-                configURL: URL(string: "https://huggingface.co/mlx-community/Qwen2.5-1.5B-Instruct-4bit/resolve/main/config.json")!,
-                tags: ["chemistry", "fast", "compact", "recommended"]
-            ),
-            
-            // Phi-3.5-mini-instruct 4-bit — High Quality Option
-            ModelMetadata(
-                id: "phi-3.5-mini-q4",
-                name: "Phi-3.5-mini (4-bit)",
-                description: "Higher quality reasoning for complex chemistry answers. Requires 4 GB+ RAM.",
-                quantization: "q4_k_s",
-                parameterCount: 3_800_000_000,
-                license: "MIT",
-                format: .mlx,
-                minRAM: 5_000_000_000,      // 5 GB minimum
-                recommendedRAM: 8_000_000_000, // 8 GB recommended
-                sha256: "PLACEHOLDER_SHA256_PHI_3_5_MINI_Q4",
-                downloadURL: URL(string: "https://huggingface.co/mlx-community/Phi-3.5-mini-instruct-4bit/resolve/main/model.safetensors")!,
-                configURL: URL(string: "https://huggingface.co/mlx-community/Phi-3.5-mini-instruct-4bit/resolve/main/config.json")!,
-                tags: ["chemistry", "high-quality", "reasoning", "premium"]
-            ),
-        ]
-        
-        return ModelManifest(models: models, version: 1, lastUpdated: Date())
+        ModelManifest(models: [], version: 1, lastUpdated: Date())
     }
 }
 

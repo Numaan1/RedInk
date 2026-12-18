@@ -261,12 +261,37 @@ public final actor CoreMLModelProvider: ModelProvider {
     public func generateFeedback(for input: AIFeedbackInput) async throws -> AIFeedback? {
         #if canImport(CoreML)
         guard let model = model else { throw ModelProviderError.modelNotLoaded }
-        
-        // Core ML inference would go here
-        // For now, return nil as placeholder
-        return nil
+
+        let prompt = buildPrompt(for: input)
+
+        // Build a feature provider from the prompt. Core ML LLM packages typically
+        // expose a single string input; try the common feature names.
+        let inputFeatures: [String: MLFeatureValue] = [
+            "prompt": MLFeatureValue(string: prompt),
+            "input_ids": MLFeatureValue(string: prompt),
+            "text": MLFeatureValue(string: prompt),
+        ]
+        let inputProvider = MLDictionaryFeatureProvider(dictionary: inputFeatures)
+
+        let options = MLPredictionOptions()
+        let output = try model.prediction(from: inputProvider, options: options)
+
+        // Extract the generated text from the first string-valued output feature.
+        var generatedText: String?
+        for featureName in ["output", "generated_text", "text", "completion"] {
+            if let feature = output.featureNamed(featureName),
+               case .string(let value) = feature.featureValue {
+                generatedText = value
+                break
+            }
+        }
+        guard let generatedText, !generatedText.isEmpty else {
+            throw ModelProviderError.inferenceFailed("Core ML model returned no generated text.")
+        }
+
+        return try AIFeedbackSchema.parseAndValidate(generatedText, for: input)
         #else
-        return nil
+        throw ModelProviderError.unsupportedFormat
         #endif
     }
 }
