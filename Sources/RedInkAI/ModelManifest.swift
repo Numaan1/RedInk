@@ -173,17 +173,21 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
     public func startDownload(_ metadata: ModelMetadata) {
         guard downloadStates[metadata.id] == nil || downloadStates[metadata.id]?.isFinished == true else { return }
 
-        // Cellular check
-        if wifiOnly, !isOnWiFi() {
-            downloadStates[metadata.id] = DownloadState(metadata: metadata)
-            downloadStates[metadata.id]?.status = .failed("WiFi required for downloads >200 MB. Enable cellular in Settings or connect to WiFi.")
-            return
-        }
-
-        let state = DownloadState(metadata: metadata)
-        downloadStates[metadata.id] = state
-
         Task {
+            // Cellular check (async)
+            if wifiOnly, !(await isOnWiFi()) {
+                await MainActor.run {
+                    downloadStates[metadata.id] = DownloadState(metadata: metadata)
+                    downloadStates[metadata.id]?.status = .failed("WiFi required for downloads >200 MB. Enable cellular in Settings or connect to WiFi.")
+                }
+                return
+            }
+
+            let state = DownloadState(metadata: metadata)
+            await MainActor.run {
+                downloadStates[metadata.id] = state
+            }
+
             await performDownload(metadata)
         }
     }
@@ -252,24 +256,48 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
 
     // MARK: - Private
 
-    private func isOnWiFi() -> Bool {
+    /// Asynchronously checks whether the current network path uses WiFi.
+    /// Uses NWPathMonitor for accurate interface detection.
+    /// Returns false if status cannot be determined (fail-closed for cellular safety).
+    private func isOnWiFi() async -> Bool {
 #if canImport(Network)
-        let monitor = NWPathMonitor()
-        let queue = DispatchQueue(label: "com.chemp1.redink.wifi-check")
-        var isWifi = false
-        let semaphore = DispatchSemaphore(value: 0)
-        
-        monitor.pathUpdateHandler = { path in
-            isWifi = path.usesInterfaceType(.wifi)
-            monitor.cancel()
-            semaphore.signal()
+        return await withCheckedContinuation { continuation in
+            let monitor = NWPathMonitor()
+            let queue = DispatchQueue(label: "com.chemp1.redink.wifi-check")
+            var hasResumed = false
+            
+            let resume: (Bool) -> Void = { result in
+                guard !hasResumed else { return }
+                hasResumed = true
+                monitor.cancel()
+                continuation.resume(returning: result)
+            }
+            
+            monitor.pathUpdateHandler = { path in
+                // Only resume on first meaningful update
+                // If status is unsatisfied or requires connection, wait for better signal
+                if path.status == .satisfied {
+                    resume(path.usesInterfaceType(.wifi))
+                } else if path.status == .unsatisfied {
+                    // No network at all — definitely not WiFi
+                    resume(false)
+                }
+                // If .requiresConnection, wait for next update
+            }
+            
+            // Safety timeout: if no satisfied path within 2s, fail closed
+            queue.asyncAfter(deadline: .now() + 2.0) {
+                if !hasResumed {
+                    resume(false)
+                }
+            }
+            
+            monitor.start(queue: queue)
         }
-        monitor.start(queue: queue)
-        _ = semaphore.wait(timeout: .now() + 1.0)
-        return isWifi
 #else
-        // Fallback for platforms without Network framework (Linux, etc.)
-        // Assume WiFi available — cellular check only enforced on iOS
+        // Fallback for platforms without Network framework (Linux CI)
+        // On actual iOS/macOS, Network framework is always available.
+        // This branch only executes on Linux where the check is not enforced.
         return true
 #endif
     }
