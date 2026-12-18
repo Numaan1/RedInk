@@ -101,7 +101,7 @@ public final class ModelManager: ObservableObject {
     /// Preferred inference provider ("mlx" or "coreml").
     @Published public var preferredProvider: String = "mlx"
 
-    internal let downloadDirectory: URL
+    internal let downloadDirectory: URL = URL(fileURLWithPath: "")
     let manifest: ModelManifest
     internal var activeDownloads: [String: URLSessionDownloadTask] = [:]
 
