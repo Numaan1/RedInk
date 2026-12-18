@@ -262,47 +262,53 @@ public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadD
     /// Cancellation-safe: monitor is cancelled and continuation resumed if calling task is cancelled.
     private func isOnWiFi() async -> Bool {
 #if canImport(Network)
+        // Shared state accessible to both operation and cancellation handler
+        final class State {
+            let monitor = NWPathMonitor()
+            let queue = DispatchQueue(label: "com.chemp1.redink.wifi-check")
+            var hasResumed = false
+            var continuation: CheckedContinuation<Bool, Never>?
+        }
+        let state = State()
+
         return await withTaskCancellationHandler(
             operation: {
                 await withCheckedContinuation { continuation in
-                    let monitor = NWPathMonitor()
-                    let queue = DispatchQueue(label: "com.chemp1.redink.wifi-check")
-                    var hasResumed = false
-                    
+                    state.continuation = continuation
+
                     let resume: (Bool) -> Void = { result in
-                        guard !hasResumed else { return }
-                        hasResumed = true
-                        monitor.cancel()
+                        guard !state.hasResumed else { return }
+                        state.hasResumed = true
+                        state.monitor.cancel()
                         continuation.resume(returning: result)
                     }
-                    
-                    monitor.pathUpdateHandler = { path in
-                        // Only resume on first meaningful update
-                        // .satisfied = network available, check if WiFi
-                        // .unsatisfied = no network at all
-                        // .requiresConnection = waiting for user action (e.g. VPN), wait for next update
+
+                    state.monitor.pathUpdateHandler = { path in
                         if path.status == .satisfied {
                             resume(path.usesInterfaceType(.wifi))
                         } else if path.status == .unsatisfied {
                             resume(false)
                         }
                     }
-                    
+
                     // Safety timeout: if no satisfied/unsatisfied path within 2s, fail closed
-                    queue.asyncAfter(deadline: .now() + 2.0) {
-                        if !hasResumed {
+                    state.queue.asyncAfter(deadline: .now() + 2.0) {
+                        if !state.hasResumed {
                             resume(false)
                         }
                     }
-                    
-                    monitor.start(queue: queue)
+
+                    state.monitor.start(queue: state.queue)
                 }
             },
             onCancel: {
-                // This runs if the awaiting task is cancelled
-                // Note: we can't easily access monitor here, but the continuation
-                // will be cancelled by Swift, and the monitor will be cleaned up
-                // when the queue drains. The hasResumed check prevents double-resume.
+                // Explicitly cancel monitor and resume continuation if not already done
+                // This runs on the calling task's context, so access state safely
+                if !state.hasResumed {
+                    state.hasResumed = true
+                    state.monitor.cancel()
+                    state.continuation?.resume(returning: false)
+                }
             }
         )
 #else
