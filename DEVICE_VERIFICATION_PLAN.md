@@ -87,7 +87,7 @@ Verify the complete handwriting→marking pipeline on a real iOS device using th
 |---------|--------|------------|
 | **UxPlay window must be raised** before `tools/screen.sh` capture works | Screenshots fail (black/empty) | Click UxPlay window to focus before running screenshot |
 | **No auto-signing** — `xtool --sign` revokes certs | Must stay unsigned for LiveContainer | Never add `--sign` to `tools/ipa.sh` |
-| **Certificate revocation is user's decision** | 3 live "[REDACTED_APPLE_CERT_OWNER]" certs in developer.apple.com | Do not auto-accept revocation prompts |
+| **Certificate revocation is user's decision** | 3 live Apple signing certs in developer.apple.com | Do not auto-accept revocation prompts |
 | **LiveContainer method unknown** | Install path differs (App Store vs SideStore) | User must confirm which variant is on device |
 | **Device must be trusted** | `pymobiledevice3` fails without trust | Unlock device, tap "Trust" on first USB connect |
 
