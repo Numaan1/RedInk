@@ -39,6 +39,10 @@ public struct SubjectConfig: Sendable {
     /// Chemistry uses ["M", "A"] for method/accuracy marks.
     public let numericRowPrefixes: Set<String>
 
+    /// Row code prefixes that indicate a method mark specifically.
+    /// Chemistry uses ["M"] for method marks.
+    public let methodMarkPrefixes: Set<String>
+
     /// Whether significant figures are checked against `minSigFigs`.
     public let significantFiguresRequired: Bool
 
@@ -53,6 +57,7 @@ public struct SubjectConfig: Sendable {
         aliases: [(String, String)],
         prefixes: [(String, Double)],
         numericRowPrefixes: Set<String> = ["M", "A"],
+        methodMarkPrefixes: Set<String> = ["M"],
         significantFiguresRequired: Bool = true,
         ecfEnabled: Bool = true,
         methodMarkRequiresWorking: Bool = true
@@ -61,6 +66,7 @@ public struct SubjectConfig: Sendable {
         self.aliases = aliases
         self.prefixes = prefixes
         self.numericRowPrefixes = numericRowPrefixes
+        self.methodMarkPrefixes = methodMarkPrefixes
         self.significantFiguresRequired = significantFiguresRequired
         self.ecfEnabled = ecfEnabled
         self.methodMarkRequiresWorking = methodMarkRequiresWorking

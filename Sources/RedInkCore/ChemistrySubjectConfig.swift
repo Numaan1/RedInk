@@ -20,6 +20,7 @@ public struct ChemistrySubjectConfig {
             aliases: Self.aliases,
             prefixes: Self.prefixes,
             numericRowPrefixes: ["M", "A"],
+            methodMarkPrefixes: ["M"],
             significantFiguresRequired: true,
             ecfEnabled: true,
             methodMarkRequiresWorking: true

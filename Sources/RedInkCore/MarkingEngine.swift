@@ -255,7 +255,7 @@ public struct MarkingEngine {
             return decidePhrase(mp, context: context, result: result)
         }
         let code = mp.code.uppercased()
-        let isMethodMark = config.numericRowPrefixes.contains { code.hasPrefix($0) && code.hasPrefix("M") }
+        let isMethodMark = config.methodMarkPrefixes.contains { code.hasPrefix($0) }
 
         if isMethodMark {
             // A visible calculation is the evidence Cambridge wants for a method mark;
@@ -265,9 +265,16 @@ public struct MarkingEngine {
                     return result(.earned, mp.marks, nil, "Working shown.", nil)
                 }
             } else {
-                if context.hasWorkingSignal {
-                    return result(.earned, mp.marks, nil, "Working shown.", nil)
+                // Method mark does not require working - check the marking point's wording
+                if PhraseMatcher.requiredWords(phrase: mp.statement, ignores: mp.ignores).count >= 2 {
+                    let phrase = decidePhrase(mp, context: context, result: result)
+                    if phrase.verdict == .earned { return phrase }
                 }
+                // No working required, but still need some match
+                let phrase = decidePhrase(mp, context: context, result: result)
+                if phrase.verdict == .earned { return phrase }
+                return result(.notEarned, 0, nil,
+                              "No method is visible on the page — a correct answer with no working does not earn the method mark.", nil)
             }
             if PhraseMatcher.requiredWords(phrase: mp.statement, ignores: mp.ignores).count >= 2 {
                 let phrase = decidePhrase(mp, context: context, result: result)
@@ -289,7 +296,7 @@ public struct MarkingEngine {
                           "Value was \(candidate.literal); the scheme's answer is \(trimmed(target.value)).", nil)
         }
 
-        switch unitOutcome(candidate: candidate, target: target, part: part) {
+        switch unitOutcome(candidate: candidate, target: target, part: part, config: config) {
         case .earned(let evidence):
             if config.significantFiguresRequired, let minSF = target.minSigFigs, candidate.significantFigures < minSF {
                 return result(.notEarned, 0, candidate.literal,
@@ -311,8 +318,9 @@ public struct MarkingEngine {
 
     private func unitOutcome(candidate: UnitAlgebra.ScannedNumber,
                              target: NumericExpectation,
-                             part: QuestionPart) -> UnitOutcome {
-        let expected = expectedRaw(part: part, target: target)
+                             part: QuestionPart,
+                             config: SubjectConfig = ChemistrySubjectConfig.shared.config) -> UnitOutcome {
+        let expected = expectedRaw(part: part, target: target, config: config)
         let expectsNoUnit = expected == nil || (target.unitDimension.isEmpty || target.unitDimension == "none")
 
         guard let found = candidate.unit else {
@@ -321,7 +329,7 @@ public struct MarkingEngine {
                               evidence: candidate.literal)
         }
 
-        switch UnitAlgebra.compare(found: found, expected: expected) {
+        switch UnitAlgebra.compare(found: found, expected: expected, config: config) {
         case .equal:
             return .earned(evidence: "\(candidate.literal) \(found)")
         case .scaled(let factor):
@@ -337,8 +345,8 @@ public struct MarkingEngine {
     }
 
     /// A unit string beats a dimension name: the algebra works on what a student writes.
-    private func expectedRaw(part: QuestionPart, target: NumericExpectation) -> String? {
-        if let unit = part.expectedUnit, UnitAlgebra.parse(unit) != nil { return unit }
+    private func expectedRaw(part: QuestionPart, target: NumericExpectation, config: SubjectConfig = ChemistrySubjectConfig.shared.config) -> String? {
+        if let unit = part.expectedUnit, UnitAlgebra.parse(unit, config: config) != nil { return unit }
         let dim = target.unitDimension
         if dim.isEmpty || dim == "none" { return nil }
         return dim
