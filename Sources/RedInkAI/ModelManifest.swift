@@ -126,7 +126,7 @@ public final class ModelManager: ObservableObject {
         let config = URLSessionConfiguration.background(withIdentifier: "com.chemp1.redink.aimodels.download")
         config.isDiscretionary = true
         config.sessionSendsLaunchEvents = true
-        self.backgroundSession = URLSession(configuration: config, delegate: self, delegateQueue: nil)
+        self.backgroundSession = URLSession(configuration: config)
 
         // Scan existing models on disk
         scanInstalledModels()
