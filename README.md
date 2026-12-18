@@ -168,7 +168,7 @@ RedInk/
 
 - **No shared code with Paper 1 app** (`com.chemp1.app`) — separate tree
 - **Unsigned IPA only** — `xtool --sign` would revoke certs; LiveContainer installs unsigned
-- **Certificate revocation is your decision** — three live "[REDACTED_APPLE_CERT_OWNER]" certs in developer.apple.com
+- **Certificate revocation is your decision** — three live Apple signing certs in developer.apple.com
 - **PDF importer not wired yet** — PaperShelf imports `.json` only (tasks 13–15)
 - **UxPlay window must be raised** before `iphone-shot` capture works
 

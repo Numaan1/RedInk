@@ -211,7 +211,7 @@ ImportCheck:   PASS    ✅ PASS (includes real Cambridge fixture validation)
 |---------|----------|---------|
 | Physical iPad access | P1 | Required for real-device handwriting/OCR/marking verification |
 | Genuine examination PDFs | P2 | User will supply 9701 P2/P4/P5 PDFs later |
-| Apple signing certificates | P7 | Three live "[REDACTED_APPLE_CERT_OWNER]" certs; revocation decision is user's |
+| Apple signing certificates | P7 | Three live Apple signing certs; revocation decision is user's |
 | GitHub Actions macOS runner quota | P7 | Need to verify availability |
 
 ---

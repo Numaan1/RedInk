@@ -162,7 +162,7 @@ bash tools/host-check.sh
 ## Known Gotchas (Don't Trip on These)
 
 - **No auto-signing** — `xtool --sign` would revoke certs; stay unsigned for LiveContainer
-- **Certificate revocation is YOUR decision** — three live "[REDACTED_APPLE_CERT_OWNER]" certs in developer.apple.com; do NOT auto-accept
+- **Certificate revocation is YOUR decision** — three live Apple signing certs in developer.apple.com; do NOT auto-accept
 - **UxPlay window must be raised** before `iphone-shot` capture works
 - **SearchWorkspace tool CANNOT see `/home/_1/RedInk`** — use Read/Grep/Glob/Bash directly there
 - **PaperShelf only imports `.json`** — PDF importer (tasks 13–15) not wired yet

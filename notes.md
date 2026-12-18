@@ -211,7 +211,7 @@ bash tools/screen.sh /tmp/shot.png
 ## Known Gotchas
 
 - **No auto-signing** — `xtool --sign` would revoke certs; we deliberately stay unsigned for LiveContainer
-- **Certificate revocation decision is yours** — three live "[REDACTED_APPLE_CERT_OWNER]" certs in developer.apple.com; do not auto-accept
+- **Certificate revocation decision is yours** — three live Apple signing certs in developer.apple.com; do not auto-accept
 - **UxPlay window must be raised** before `iphone-shot` capture works
 - **SearchWorkspace tool cannot see `/home/_1/RedInk`** — use Read/Grep/Glob/Bash directly there
 - **PaperShelf only imports `.json`** — PDF importer (tasks 13–15) not wired yet
