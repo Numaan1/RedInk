@@ -85,7 +85,7 @@ public final class DownloadState: ObservableObject {
 
 /// Actor-based model manager handling downloads, persistence, and active model.
 @MainActor
-public final class ModelManager: ObservableObject {
+public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadDelegate {
     public static let shared = ModelManager()
 
     @Published public private(set) var activeModelID: String?
@@ -115,7 +115,8 @@ public final class ModelManager: ObservableObject {
 
     private var backgroundSession: URLSession!
 
-    private init() {
+    private override init() {
+        super.init()
         let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
         self.downloadDirectory = appSupport.appendingPathComponent("AIModels", isDirectory: true)
         try? FileManager.default.createDirectory(at: downloadDirectory, withIntermediateDirectories: true)
@@ -126,7 +127,7 @@ public final class ModelManager: ObservableObject {
         let config = URLSessionConfiguration.background(withIdentifier: "com.chemp1.redink.aimodels.download")
         config.isDiscretionary = true
         config.sessionSendsLaunchEvents = true
-        self.backgroundSession = URLSession(configuration: config)
+        self.backgroundSession = URLSession(configuration: config, delegate: self, delegateQueue: nil)
 
         // Scan existing models on disk
         scanInstalledModels()
