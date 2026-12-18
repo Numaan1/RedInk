@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(CryptoKit)
+import CryptoKit
+#endif
 
 /// Manifest of available AI models, bundled with the app.
 public struct ModelManifest: Sendable, Codable {
@@ -82,7 +85,7 @@ public final class DownloadState: ObservableObject {
 
 /// Actor-based model manager handling downloads, persistence, and active model.
 @MainActor
-public final class ModelManager: ObservableObject {
+public final class ModelManager: NSObject, ObservableObject, URLSessionDownloadDelegate {
     public static let shared = ModelManager()
     
     @Published public private(set) var activeModelID: String?
@@ -101,6 +104,15 @@ public final class ModelManager: ObservableObject {
     internal let downloadDirectory: URL
     let manifest: ModelManifest
     internal var activeDownloads: [String: URLSessionDownloadTask] = [:]
+
+    /// Maps URLSession task identifiers to model IDs so background delegate
+    /// callbacks can identify which model a task belongs to.
+    private var taskToModelID: [Int: String] = [:]
+
+    /// Expected total bytes per task, learned from the delegate's
+    /// totalBytesExpectedToWrite callbacks.
+    private var taskExpectedBytes: [Int: Int64] = [:]
+
     private var backgroundSession: URLSession!
     
     private init() {
@@ -114,7 +126,7 @@ public final class ModelManager: ObservableObject {
         let config = URLSessionConfiguration.background(withIdentifier: "com.chemp1.redink.aimodels.download")
         config.isDiscretionary = true
         config.sessionSendsLaunchEvents = true
-        self.backgroundSession = URLSession(configuration: config, delegate: DownloadDelegate(manager: self), delegateQueue: nil)
+        self.backgroundSession = URLSession(configuration: config, delegate: self, delegateQueue: nil)
         
         // Scan existing models on disk
         scanInstalledModels()
@@ -245,9 +257,10 @@ public final class ModelManager: ObservableObject {
         } else {
             task = backgroundSession.downloadTask(with: request)
         }
-        // Store task with model ID as key (using taskIdentifier after resume)
+        // Track the task so delegate callbacks identify the model.
         activeDownloads[metadata.id] = task
-        
+        taskToModelID[task.taskIdentifier] = metadata.id
+
         await MainActor.run {
             downloadStates[metadata.id]?.status = .downloading
             downloadStates[metadata.id]?.destinationURL = destinationURL
@@ -328,9 +341,16 @@ public final class ModelManager: ObservableObject {
     }
     
     private func computeSHA256(_ url: URL) async throws -> String {
+#if canImport(CryptoKit)
         let data = try Data(contentsOf: url)
-        let hash = await SHA256.hash(data: data)
-        return hash.compactMap { String(format: "%02x", $0) }.joined()
+        let digest = CryptoKit.SHA256.hash(data: data)
+        return digest.compactMap { String(format: "%02x", $0) }.joined()
+#else
+        let data = try Data(contentsOf: url)
+        let hasher = SHA256Hasher()
+        hasher.update(data: data)
+        return hasher.finalize().compactMap { String(format: "%02x", $0) }.joined()
+#endif
     }
     
     internal func downloadFailed(_ modelID: String, error: Error) async {
@@ -338,48 +358,55 @@ public final class ModelManager: ObservableObject {
             downloadStates[modelID]?.status = .failed(error.localizedDescription)
         }
     }
-}
 
-/// Download delegate for background URLSession.
-private final class DownloadDelegate: NSObject, URLSessionDownloadDelegate {
-    weak var manager: ModelManager?
-    
-    init(manager: ModelManager) { self.manager = manager }
-    
-    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
+    // MARK: - URLSessionDownloadDelegate
+
+    /// URLSession invokes these on a background queue, so they are nonisolated and
+    /// hop back to the main actor for state access.
+    nonisolated func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
         Task { @MainActor in
-            manager?.downloadStates[downloadTask.taskIdentifier.description]?.updateProgress(
+            guard let modelID = self.taskToModelID[downloadTask.taskIdentifier] else { return }
+            self.taskExpectedBytes[downloadTask.taskIdentifier] = totalBytesExpectedToWrite
+            self.downloadStates[modelID]?.updateProgress(
                 completed: totalBytesWritten,
                 total: totalBytesExpectedToWrite,
                 speed: 0 // Simplified
             )
         }
     }
-    
-    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
-        // Find model ID from task (simplified — in production use task context)
-        guard let modelID = downloadTask.originalRequest?.url?.lastPathComponent else { return }
-        Task {
-            guard let mgr = manager else { return }
+
+    nonisolated func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
+        // Identify the model from the task→modelID map, not the URL path.
+        Task { @MainActor in
+            guard let modelID = self.taskToModelID[downloadTask.taskIdentifier] else { return }
+            // Remove task tracking now that it is complete.
+            self.taskToModelID.removeValue(forKey: downloadTask.taskIdentifier)
+            self.taskExpectedBytes.removeValue(forKey: downloadTask.taskIdentifier)
+            self.activeDownloads.removeValue(forKey: modelID)
             do {
-                try await mgr.validateAndInstall(
-                    mgr.manifest.model(for: modelID)!,
+                try await self.validateAndInstall(
+                    self.manifest.model(for: modelID)!,
                     at: location
                 )
             } catch {
-                await mgr.downloadFailed(modelID, error: error)
+                await self.downloadFailed(modelID, error: error)
             }
         }
     }
-    
-    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+
+    nonisolated func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
         if let error = error {
             Task { @MainActor in
-                manager?.downloadStates[task.taskIdentifier.description]?.status = .failed(error.localizedDescription)
+                guard let modelID = self.taskToModelID[task.taskIdentifier] else { return }
+                self.taskToModelID.removeValue(forKey: task.taskIdentifier)
+                self.taskExpectedBytes.removeValue(forKey: task.taskIdentifier)
+                self.activeDownloads.removeValue(forKey: modelID)
+                self.downloadStates[modelID]?.status = .failed(error.localizedDescription)
             }
         }
     }
 }
+
 
 /// Simple SHA256 for checksum verification.
 private struct SHA256 {
