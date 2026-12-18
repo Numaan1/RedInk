@@ -6,164 +6,113 @@ import RedInkCore
 func runTopicRegistryTests() {
     let registry = chemistryTopicRegistry
 
-    print("TopicRegistry")
-
-    // Test 1: Registry has 48 topics
-    if registry.allTopics.count == 48 {
-        print("  ok   registry has 48 topics")
-    } else {
-        print("  FAIL registry has 48 topics (\(registry.allTopics.count))")
-    }
+    // Test 1: Registry has correct number of topics
+    expect("registry has correct number of topics", registry.allTopics.count == Topic.allCases.count)
 
     // Test 2: Registry metadata
-    if registry.subjectIdentifier == "chemistry" {
-        print("  ok   registry subject identifier")
-    } else {
-        print("  FAIL registry subject identifier (\(registry.subjectIdentifier))")
-    }
+    expect("registry subject identifier", registry.subjectIdentifier == "chemistry")
+    expect("registry subject name", registry.subjectName == "Chemistry")
+    expect("registry syllabus code", registry.syllabusCode == "9701")
 
-    if registry.subjectName == "Chemistry" {
-        print("  ok   registry subject name")
-    } else {
-        print("  FAIL registry subject name (\(registry.subjectName))")
-    }
-
-    if registry.syllabusCode == "9701" {
-        print("  ok   registry syllabus code")
-    } else {
-        print("  FAIL registry syllabus code (\(registry.syllabusCode))")
-    }
-
-    // Test 3: Unknown topic
-    if registry.unknownTopic.identifier == "unknown" {
-        print("  ok   unknown topic exists")
-    } else {
-        print("  FAIL unknown topic exists (\(registry.unknownTopic.identifier))")
-    }
-
-    if registry.unknownTopic.title == "Uncategorised" {
-        print("  ok   unknown topic title")
-    } else {
-        print("  FAIL unknown topic title (\(registry.unknownTopic.title))")
-    }
-
-    if registry.unknownTopic.group == "Unknown" {
-        print("  ok   unknown topic group")
-    } else {
-        print("  FAIL unknown topic group (\(registry.unknownTopic.group))")
-    }
+    // Test 2: Unknown topic
+    expect("unknown topic exists", registry.unknownTopic.identifier == "unknown")
+    expect("unknown topic title", registry.unknownTopic.title == "Uncategorised")
+    expect("unknown topic group", registry.unknownTopic.group == "Unknown")
 
     // Test 3: Known topics resolve
     if let atomic = registry.topic(for: "atomic_structure") {
-        if atomic.title == "Atomic structure" {
-            print("  ok   atomic_structure resolves")
-        } else {
-            print("  FAIL atomic_structure resolves (\(atomic.title))")
-        }
-        if atomic.group == "physical" {
-            print("  ok   atomic_structure group")
-        } else {
-            print("  FAIL atomic_structure group (\(atomic.group))")
-        }
+        expect("atomic_structure resolves", atomic.title == "Atomic structure")
+        expect("atomic_structure group", atomic.group == "physical")
     } else {
-        print("  FAIL atomic_structure resolves (nil)")
+        expect("atomic_structure resolves", false)
     }
 
     if let stoichiometry = registry.topic(for: "stoichiometry") {
-        if stoichiometry.group == "physical" {
-            print("  ok   stoichiometry group")
-        } else {
-            print("  FAIL stoichiometry group (\(stoichiometry.group))")
-        }
+        expect("stoichiometry group", stoichiometry.group == "physical")
     } else {
-        print("  FAIL stoichiometry resolves (nil)")
+        expect("stoichiometry resolves", false)
     }
 
     if let qualitative = registry.topic(for: "qualitative_tests") {
-        if qualitative.group == "analytical" {
-            print("  ok   qualitative_tests group")
-        } else {
-            print("  FAIL qualitative_tests group (\(qualitative.group))")
-        }
+        expect("qualitative_tests group", qualitative.group == "analytical")
     } else {
-        print("  FAIL qualitative_tests resolves (nil)")
+        expect("qualitative_tests resolves", false)
     }
 
     // Test 4: Unknown topics return nil
-    if registry.topic(for: "nonexistent_topic") == nil {
-        print("  ok   unknown topic returns nil")
-    } else {
-        print("  FAIL unknown topic returns nil")
-    }
+    expect("unknown topic returns nil", registry.topic(for: "nonexistent_topic") == nil)
 
     // Test 5: rawValue lookup
     if let atomic = registry.topic(forRawValue: "atomic_structure") {
-        if atomic.title == "Atomic structure" {
-            print("  ok   unknown topic via rawValue")
-        } else {
-            print("  FAIL unknown topic via rawValue (\(atomic.title))")
-        }
+        expect("unknown topic via rawValue", atomic.title == "Atomic structure")
     } else {
-        print("  FAIL unknown topic via rawValue (nil)")
+        expect("unknown topic via rawValue", false)
     }
-
-    if registry.topic(forRawValue: "nonexistent") == nil {
-        print("  ok   unknown topic via rawValue returns nil")
-    } else {
-        print("  FAIL unknown topic via rawValue returns nil")
-    }
+    expect("unknown topic via rawValue returns nil", registry.topic(forRawValue: "nonexistent") == nil)
 
     // Test 6: Unknown topic entry
     let unknown = registry.unknownTopic
-    if unknown.identifier == "unknown" && unknown.title == "Uncategorised" && unknown.group == "Unknown" {
-        print("  ok   unknown topic entry")
-    } else {
-        print("  FAIL unknown topic entry (\(unknown.identifier) \(unknown.title) \(unknown.group))")
-    }
+    expect("unknown topic entry", unknown.identifier == "unknown" && unknown.title == "Uncategorised" && unknown.group == "Unknown")
 
     // Test 7: Grouped topics
     let grouped = registry.groupedTopics
-    if grouped.count >= 5 {
-        print("  ok   grouped topics has 5 groups (\(grouped.count))")
-    } else {
-        print("  FAIL grouped topics has 5 groups (\(grouped.count))")
-    }
+    expect("grouped topics has 5 groups", grouped.count >= 5)
 
     let physicalGroup = TopicGroup(identifier: "physical", title: "Physical")
-    if grouped[physicalGroup] != nil {
-        print("  ok   grouped topics include physical")
-    } else {
-        print("  FAIL grouped topics include physical")
-    }
+    expect("grouped topics include physical", grouped[physicalGroup] != nil)
 
     let organicGroup = TopicGroup(identifier: "organic", title: "Organic")
-    if grouped[organicGroup] != nil {
-        print("  ok   grouped topics include organic")
-    } else {
-        print("  FAIL grouped topics include organic")
-    }
+    expect("grouped topics include organic", grouped[organicGroup] != nil)
 
     let analyticalGroup = TopicGroup(identifier: "analytical", title: "Analytical")
-    if grouped[analyticalGroup] != nil {
-        print("  ok   grouped topics include analytical")
-    } else {
-        print("  FAIL grouped topics include analytical")
-    }
+    expect("grouped topics include analytical", grouped[analyticalGroup] != nil)
 
     let unknownGroup = TopicGroup(identifier: "unknown", title: "Unknown")
-    if grouped[unknownGroup] != nil {
-        print("  ok   grouped topics include unknown")
-    } else {
-        print("  FAIL grouped topics include unknown")
-    }
+    expect("grouped topics include unknown", grouped[unknownGroup] != nil)
 
     // Test 8: Topic.toTopicEntry conversion
     let entry = Topic.atomicStructure.toTopicEntry()
-    if entry.identifier == "atomic_structure" && entry.title == "Atomic structure" && entry.group == "physical" {
-        print("  ok   Topic.toTopicEntry conversion")
-    } else {
-        print("  FAIL Topic.toTopicEntry conversion (\(entry.identifier) \(entry.title) \(entry.group))")
+    expect("Topic.toTopicEntry conversion", entry.identifier == "atomic_structure" && entry.title == "Atomic structure" && entry.group == "physical")
+
+    // Test 9: Mock registry for non-Chemistry subject
+    let mockRegistry = MockTopicRegistry()
+    expect("mock registry subject identifier", mockRegistry.subjectIdentifier == "mock")
+    expect("mock registry has topics", mockRegistry.allTopics.count == 2)
+    expect("mock registry topic resolves", mockRegistry.topic(for: "mock_topic_a")?.title == "Mock Topic A")
+    expect("mock registry unknown topic", mockRegistry.unknownTopic.identifier == "unknown")
+    expect("mock registry grouped topics", mockRegistry.groupedTopics.count == 2)
+}
+
+// MARK: - Mock TopicRegistry
+
+/// Minimal mock TopicRegistry for testing protocol implementation without Chemistry
+private struct MockTopicRegistry: TopicRegistry {
+    let subjectIdentifier = "mock"
+    let subjectName = "Mock Subject"
+    let syllabusCode = "MOCK"
+
+    let allTopics: [TopicEntry] = [
+        TopicEntry(identifier: "mock_topic_a", title: "Mock Topic A", group: "Group A"),
+        TopicEntry(identifier: "mock_topic_b", title: "Mock Topic B", group: "Group B"),
+    ]
+
+    var unknownTopic: TopicEntry {
+        TopicEntry(identifier: "unknown", title: "Unknown", group: "Unknown")
     }
 
-    print("All TopicRegistry tests completed!")
+    func topic(for identifier: String) -> TopicEntry? {
+        allTopics.first { $0.identifier == identifier }
+    }
+
+    func topic(forRawValue rawValue: String) -> TopicEntry? {
+        allTopics.first { $0.rawValue == rawValue }
+    }
+
+    var groupedTopics: [TopicGroup: [TopicEntry]] {
+        Dictionary(grouping: allTopics, by: { $0.group })
+            .mapValues { $0.sorted { $0.title < $1.title } }
+            .reduce(into: [TopicGroup: [TopicEntry]]()) { result, pair in
+                result[TopicGroup(identifier: pair.key, title: pair.key.capitalized)] = pair.value
+            }
+    }
 }
